@@ -1,0 +1,9 @@
+node_modules/
+recording-*/
+*.log
+/Trump-Simulator.html
+/*-master.mp4
+/Trump-Simulator-*.mp4
+.DS_Store
+.env*
+.wrangler/

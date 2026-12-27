@@ -1,0 +1,65 @@
+# Donald Trump Simulator
+
+An original three-lane endless runner in Three.js. Play as Donald Trump while Barack Obama chases him. The animated caricatures are adapted from the supplied portraits. This is a fictional arcade chase. Select Skyline Express or Capitol Run before pressing Play.
+
+## Play
+
+Open Trump-Simulator.html in a current browser. The artwork, fonts, sound effects and code are embedded. Best distance and mute preference are saved when the browser allows local storage.
+
+- Steer with Left and Right or A and D.
+- Jump striped barriers with Up, W or Space. Slide under blue signs with Down or S. Switch lanes to avoid train fronts, freight crates and vehicles.
+- On Skyline Express, take the teal arrow ramps to reach the roofs. Jump just before a roof ends to follow an arch of coins, or move sideways to a parallel roof. A horn warns of an approaching train. Trains on the two lower tracks are scenery.
+- Press B, double-tap the play area or use the Board button for a skateboard. It adds 8.5% of base speed and absorbs one crash before your coin shield is used. A board save keeps the chase from restarting. The board lasts up to 12 seconds and recharges in 9 seconds. The button shows the time remaining.
+- On a touchscreen, swipe in the matching direction. Tap the pause icon or press P or Escape to pause and resume.
+- Both runners appear at the start. Once Trump pulls ahead, the camera moves closer and Obama leaves the frame. Obama only returns when an obstacle slows Trump down.
+- The red meter in the lower left shows the gap during danger. An unshielded hit while it is red ends the run. Clear the danger and the meter disappears.
+- A clean stretch gives you the lead again. Coins and successful jumps or slides shorten the recovery time. A boost gets you out of danger immediately.
+- Collect 15 coins for a one-hit shield. The shield prevents a catch and shortens the slowdown and chase. Collect another 15 to recharge it.
+- Both routes are endless. There are no missions or finish lines.
+- Fill the three chevrons by clearing barriers or signs with jumps and slides. Star Rush lasts 3.2 seconds, adds up to 34% speed, pulls in coins and smashes obstacles. A shield hit resets the chevrons.
+
+Base speed begins at 20 m/s and rises to 32 m/s. Skyline Express cycles through a New York-inspired elevated railway, station, suspension bridge and Midtown every 1,024 meters. Capitol Run passes through Capitol Avenue, Liberty Bridge and Blossom Park every 864 meters. The first three rows are consistent, with randomized patterns after that.
+
+## Build and test
+
+Use Node.js 22 or newer. In the game folder, run `npm ci` and `npm run build`. The standalone HTML appears in the parent folder. The file index.html in the game folder is a build template.
+
+Use `npm test` to check the mechanics with a controlled clock, including phone and desktop layouts and a 2,450-meter elevated run and a 1,600-meter street run. On Linux, `GPU=1 npm test` forces the WebGL path for testing even in Chromium's software emulation. Set CHROME to a Chromium executable if it is installed somewhere other than /usr/bin/chromium. Snapshots go to /tmp.
+
+Run `node touch-test.cjs` to check the packaged HTML with network access disabled and touch input enabled.
+
+Use `node sound-test.cjs` to render each action cue separately and check its attack, peak level and duration. Web Audio synthesizes 14 effects locally, including horn warnings, train passes, coins, metal footsteps, skateboard sounds, jumping, sliding and impacts.
+
+For a real-time benchmark run `node bench.cjs ../Trump-Simulator.html` from the game folder. The benchmark uses a 960 by 540 headless Chromium viewport and samples animation frame callbacks over about 5.4 seconds. Results depend on hardware and load.
+
+## Project files
+
+- main.js controls the game clock, input, obstacle placement, boosts, rendering and camera.
+- chase.js follows the player’s route by distance, matches the timing of jumps and slides, and handles the pursuit gap and recovery.
+- showcase.js draws the menu stage and animates the dancer. reaction.js plays the catch line.
+- models.js and head.js build both articulated runners, vehicles, barriers and collectibles.
+- express.js builds the elevated tracks, lower railway, bridge, station and facades.
+- rail.js builds commuter trains and ramps, generates roof crossings, tracks approaching trains, and resolves contact with each rail surface.
+- course.js and asphalt.js create the rolling landscape and roadway.
+- software.js draws the Three.js scene with a CPU depth buffer when hardware acceleration is unavailable. On accelerated devices Three.js uses WebGL 2 with dynamic shadows.
+- effects.js and sound.js provide glints, lighting effects, leaves, speed streaks and procedural audio.
+- index.html and style.css define menus, HUD and touch layout.
+- build.cjs packages the HTML and includes font and Three.js license notices.
+
+The skylines, brick facade and the portrait textures were generated for this project. The reference video is not embedded. The project uses Three.js under the MIT license and Anton and Barlow under the SIL Open Font License.
+
+## One-minute recording
+
+After building, run `node capture.cjs` in the game folder with Chromium and FFmpeg installed. The script writes Gameplay-master.mp4 in the parent folder, replacing any earlier recording with that name. It starts a single game of Skyline Express and drives keyboard inputs using the generated lane plan and roof sections. The game runs on a fixed simulation clock with a seeded random sequence. The software renderer gets a 720 × 1280 capture budget. The game logic, collisions, HUD and scoring are unchanged.
+
+The script records every other 60 Hz game tick at 30 fps. All 1,800 frames are consecutive. It schedules the in-game effects against the same clock in a Web Audio offline context, then muxes the audio with the original video stream. No music, overlays, cuts, retiming or menu shots are added. Set CHECK=1 for a quicker simulation and audio check without video encoding.
+
+## Menu dance and catch reaction
+
+The title screen renders a separate instance of the runner. The fists alternate, the shoulders turn against the hips, and a two-segment leg solver keeps the feet on the platform. The menu uses a stationary pose when the operating system requests reduced motion. Returning to the main menu resumes the dance.
+
+The catch uses a short speech sample from [Trump saying No on Myinstants](https://www.myinstants.com/en/instant/trump-saying-no-4834/) ([audio source](https://www.myinstants.com/media/sounds/no-trump.mp3)). The uploader's voice attribution is unverified. Four timed repetitions of the word, with a longer final beat, are embedded as mono 24 kHz PCM from four-no.wav. The clip is an edit made for this fictional game. No voice cloning was used. Confirm reuse rights before distributing the third-party sample commercially.
+
+The game plays the reaction once on capture and stops it on mute, restart or return to the menu. A stumble, a spent shield or a skateboard save alone does not trigger it. Run `node moments.cjs` after building to capture the 13-second menu-to-catch demonstration. It uses the standalone build and checks that the catch voice plays exactly once.
+
+Run `node menu-test.cjs` to verify the dance loop, mute, single catch trigger, return to the menu and replay.

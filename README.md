@@ -1,0 +1,74 @@
+# Donald Trump Simulator
+
+[**Watch the full 60-second run**](site/gameplay.mp4?raw=true) · [**Play offline**](#play) · [**Build your own**](#make-your-own-runner)
+
+![Donald Trump Simulator title screen with the dancing runner and the US Capitol](media/title.jpg)
+
+A fictional 3D endless runner built with Three.js. Play as Donald Trump and try to outrun Barack Obama. One mistake brings the chase back. A second unprotected hit while the gap is red ends the run.
+
+## Gameplay
+
+[![Short animated preview of a jump between train roofs. Select to open the full minute.](media/roof-run.gif)](site/gameplay.mp4?raw=true)
+
+**1,881 meters · 551 coins · 60 seconds.** The [full MP4 with sound](site/gameplay.mp4) follows one uninterrupted Skyline Express run. A script sends keyboard inputs to the game on a fixed clock so every frame can be recorded. All collisions, shield saves and scores use the normal game rules.
+
+## Play
+
+Download the repository ZIP, extract it, and open [site/index.html](site/index.html) in a browser. The game includes its own artwork, fonts and sound. You can play offline.
+
+| Action | Keyboard | Touch |
+| --- | --- | --- |
+| Change lane | ← or →, A or D | Swipe left or right |
+| Jump | ↑, W or Space | Swipe up |
+| Slide or drop quickly | ↓ or S | Swipe down |
+| Use the skateboard | B | Double-tap or tap Board |
+| Pause or resume | P or Escape | Tap Pause or Resume |
+
+**Skyline Express** runs through stations and over bridges. Climb a teal ramp to reach a train roof. Jump along the high arc of coins or move sideways to a parallel roof. **Capitol Run** puts you on a street with cars, barriers and overhead signs.
+
+A board absorbs one hit. Fifteen coins charge a shield. Clear three barriers or signs with timed jumps and slides to trigger Star Rush.
+
+## Make your own runner
+
+1. Fork this repository and clone your fork, or download and extract the ZIP.
+2. Install Node.js 22 or newer. In a terminal opened at the project root, run the commands below.
+3. Open the generated `site/index.html` in a browser. After each edit, run `npm run build` from the `game` directory and refresh the page.
+
+```sh
+cd game
+npm ci
+npm run build
+```
+
+### Try one change first
+
+In [game/main.js](game/main.js), find the line that starts with `const pace=`. For a gentler practice route, replace the whole line with this function.
+
+```js
+const pace = meters => Math.min(26, 16 + meters * 0.01)
+```
+
+Your runner will start at 16 meters per second and reach 26 after 1,000 meters. Rebuild, jump over the first barrier, and check whether the next sign gives you enough time to slide. The recording and test scripts assume the original pace, so check their timing after you tune it.
+
+| To change | Start here |
+| --- | --- |
+| Game name and logo | Edit the page title, accessible heading and SVG lettering in [game/index.html](game/index.html). Update both copies of the large lettering to keep the outlines aligned. |
+| Characters | Use your own artwork for the front and back views. Match the layout of the two portrait textures. [head.js](game/head.js) maps those views to the head and [models.js](game/models.js) controls the suit, limbs and dance. |
+| Train sequences | Adjust the ramp and roof sections in [rail.js](game/rail.js). Keep one accessible lane and leave time for a jump between roofs. |
+| City and route | Edit [express.js](game/express.js) for the railway or [course.js](game/course.js) for the streets. |
+| Pursuit | Change the recovery timers in [chase.js](game/chase.js). Test a clean escape and two consecutive hits. |
+| Sound | Edit [sound.js](game/sound.js). For your own catch line, use a 24 kHz mono 16-bit PCM WAV named `four-no.wav` and adjust [reaction.js](game/reaction.js) if needed. |
+
+### Record and share
+
+With Chromium and FFmpeg installed, run `npm test` and `npm run capture` from the game directory. Set `CHROME` to your Chromium executable if it lives outside `/usr/bin/chromium`. The capture creates `Gameplay-master.mp4` at the project root. To prepare your own web copy, run the following command from that root.
+
+```sh
+ffmpeg -i Gameplay-master.mp4 -c:v libx264 -b:v 2630k -maxrate 2850k -bufsize 4200k -pix_fmt yuv420p -c:a aac -b:a 128k -movflags +faststart site/gameplay.mp4
+```
+
+For a free Cloudflare Pages address, choose **Workers & Pages → Create application → Pages → Direct Upload** in the Cloudflare dashboard. Choose a unique project name and upload the contents of `site/` with `index.html` at the top level. Cloudflare shows the assigned `pages.dev` URL after deployment. Update the video links and screenshots in your fork before sharing it.
+
+[Technical notes, recording instructions and credits](game/README.md) · [Railway design notes](game/Rail-Notes.md)
+
+This game is fictional satire. The game includes Three.js and font license notices. The catch reaction uses a third-party speech sample credited in the technical notes. Use artwork and recordings you have permission to publish.

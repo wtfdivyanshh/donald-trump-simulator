@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>Donald Trump Simulator</title><meta name="description" content="Run from Obama on the Skyline Express or through Capitol Run in a fictional 3D arcade chase. Play on a phone or with the arrow keys."><style>/*CSS*/</style></head>
+<body data-view="home">
+<svg id="symbols" aria-hidden="true"><defs>
+<path id="star" d="M0 -25 7 -8 25 -7 11 5 15 23 0 13 -15 23 -11 5 -25 -7 -7 -8Z"/>
+<path id="play" d="M6 4Q6 1 9 3L22 11Q24 12 22 14L9 22Q6 24 6 21Z"/>
+<g id="volume"><path fill="currentColor" stroke="none" d="M2 8H6L12 3V21L6 16H2Z"/><path d="M15 8q4 4 0 8m3-11q7 7 0 14"/></g>
+<g id="mute"><path fill="currentColor" stroke="none" d="M2 8H6L12 3V21L6 16H2Z"/><path d="m16 9 6 6m0-6-6 6"/></g>
+<path id="expand" d="M3 9V4H9M15 4H21V9M3 15V20H9M15 20H21V15"/>
+<path id="shrink" d="M9 3V9H3M15 3V9H21M3 15H9V21M15 21V15H21"/>
+<path id="shield" d="M12 2L3 5q0 13 9 17 9-4 9-17Z"/>
+<path id="up" d="M12 20V4M5 11L12 4 19 11"/>
+</defs></svg>
+<img hidden id="brick" src="BRICK_IMG"><img hidden id="sun" src="SUN_IMG"><img hidden id="portrait" src="FACE_IMG">
+<main id="world"><div id="river"></div><img id="sky" src="SKYLINE" alt=""></main>
+<section id="home">
+<div id="panorama"></div>
+<div id="stage" aria-hidden="true"><canvas id="platform"></canvas><div id="performer"></div></div>
+<div id="confetti" aria-hidden="true"></div>
+<div id="splash">
+<h1 aria-label="Donald Trump Simulator">
+<svg viewBox="0 -26 620 394" aria-hidden="true">
+<defs>
+<linearGradient id="ice" x2="0" y2="1"><stop stop-color="#fff" offset=".48"/><stop stop-color="#d8ecff" offset=".52"/><stop stop-color="#fff" offset="1"/></linearGradient>
+<linearGradient id="gold" x2="0" y2="1"><stop stop-color="#fff691"/><stop stop-color="#ffe43b" offset=".48"/><stop stop-color="#ffc224" offset=".5"/><stop stop-color="#ff9e04" offset="1"/></linearGradient>
+<g id="letters" font-family="Display" text-anchor="middle"><text x="310" y="213" font-size="176" textLength="550" lengthAdjust="spacingAndGlyphs">TRUMP</text><text x="310" y="326" font-size="111" textLength="544" lengthAdjust="spacingAndGlyphs">SIMULATOR</text></g>
+<g id="wing" stroke="#081d49" stroke-width="8" paint-order="stroke" stroke-linejoin="round"><path fill="#fa2641" d="M201 41H54L85 54H201Z"/><path fill="white" d="M201 59H98L127 70H201Z"/></g>
+</defs>
+<g transform="translate(23 0) skewX(-7)" stroke-linejoin="round">
+<g transform="translate(0 -25)" stroke="#081c45" stroke-width="9" paint-order="stroke" fill="white">
+<use href="#wing" transform="translate(17 2) scale(.67 .95)"/><use href="#wing" transform="translate(603 2) scale(-.67 .95)"/>
+<use href="#star" transform="translate(180 46) scale(.94)" fill="url(#gold)"/>
+<text font-family="Display" font-size="61" letter-spacing="3" x="310" y="69" text-anchor="middle" textLength="188" lengthAdjust="spacingAndGlyphs">DONALD</text>
+<use href="#star" transform="translate(440 46) scale(.94)" fill="url(#gold)"/>
+</g>
+<use href="#letters" stroke="#081b42" stroke-width="29" y="13"/>
+<use href="#letters" stroke="#081b42" stroke-width="28"/>
+<use href="#letters" stroke="#2358a5" stroke-width="6" y="8"/>
+<use href="#letters" stroke="#071c47" stroke-width="7"/>
+<text x="310" y="213" font-family="Display" text-anchor="middle" font-size="176" textLength="550" lengthAdjust="spacingAndGlyphs" fill="url(#ice)">TRUMP</text>
+<text x="310" y="326" font-family="Display" text-anchor="middle" font-size="111" textLength="544" lengthAdjust="spacingAndGlyphs" fill="url(#gold)">SIMULATOR</text>
+</g></svg></h1>
+<div id="routes" role="group" aria-label="Choose route"><button id="rail" aria-pressed="true">Skyline Express</button><button id="street" aria-pressed="false">Capitol Run</button></div>
+<button id="start" class="primary"><svg viewBox="0 0 24 24"><use href="#play"/></svg>PLAY</button>
+<div class="guide keys">
+<span><kbd class="left"></kbd><kbd class="right"></kbd>Move</span><span><kbd></kbd>Jump</span><span><kbd class="down"></kbd>Slide</span>
+</div>
+<div class="guide touch">Swipe to run · Double-tap to skate</div>
+</div></section>
+<section id="hud">
+<button id="board" aria-label="Activate skateboard" title="Skateboard · B or double-tap">
+<svg viewBox="0 0 76 42" aria-hidden="true"><g transform="rotate(-19 38 22)">
+<g fill="#32dafa" stroke="#041531" stroke-width="3"><circle cx="18" cy="31" r="6"/><circle cx="57" cy="31" r="6"/></g>
+<path d="M3 13Q8 21 16 21H60Q68 21 73 13L71 21Q65 28 59 28H17Q10 28 5 21Z" fill="#ef3748" stroke="#fff" stroke-width="3"/>
+<path d="M38 1L41 7L48 8L43 13L44 19L38 16L32 19L33 13L28 8L35 7Z" fill="#ffdf56"/></g></svg>
+<span id="boardTime">BOARD</span><i id="boardFill"></i></button>
+<div id="pursuit"><div id="avatar"><img alt="" id="obama" src="OBAMA_IMG"></div>
+<div id="gapText"><strong>OBAMA</strong><span id="gap">3.0 m</span><div id="lead"><div></div></div></div></div>
+<div id="stats"><div id="meter"><b id="distance">0</b> M</div><div id="wallet"><svg viewBox="-32 -32 64 64"><circle r="29" fill="#ffac00" stroke="#fff488" stroke-width="4"/><use href="#star" fill="#fff791" transform="scale(.8)"/></svg><b id="coins">0</b></div></div>
+<div id="power"><svg viewBox="0 0 24 24"><use href="#shield"/></svg><div id="track"><div id="fill"></div></div></div>
+<div id="speed" aria-label="Boost charge"><i></i><i></i><i></i></div><div id="rush" hidden>STAR RUSH<div id="rushTime"></div></div><div id="toast"></div>
+</section>
+<section id="overlay">
+<div id="card"><div id="stars">★ <em>★</em> ★</div>
+<h2 id="heading"></h2><div class="scores"><div>Distance<strong id="result"></strong></div><div>Coins<strong id="total"></strong></div><div>Best<strong id="best"></strong></div></div>
+<p id="tip"></p>
+<button id="again" class="primary"></button><button id="back">Main menu</button></div>
+</section>
+<nav>
+<button id="sound" aria-label="Mute sound" class="round"><svg viewBox="0 0 24 24"><use href="#volume"/></svg></button>
+<button id="full" aria-label="Full screen" class="round"><svg viewBox="0 0 24 24"><use href="#expand"/></svg></button>
+<button id="pause" aria-label="Pause" class="round"><svg viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M5 4h5v16H5zm9 0h5v16h-5z"/></svg></button>
+</nav>
+<span hidden id="reaction">VOICE_PCM</span>
+<script>/*GAME*/</script><!--LICENSES--></body></html>

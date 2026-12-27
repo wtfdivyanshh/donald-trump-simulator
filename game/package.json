@@ -1,0 +1,20 @@
+{
+  "name": "trump-simulator",
+  "version": "1.0.0",
+  "description": "Three.js rail and street runner with a stylized American city setting.",
+  "scripts": {
+    "capture": "npm run build && node capture.cjs",
+    "test": "npm run build && node smoke.cjs",
+    "build": "node build.cjs"
+  },
+  "type": "commonjs",
+  "dependencies": {
+    "@fontsource/anton": "^6.0.1",
+    "@fontsource/barlow": "^6.0.1",
+    "esbuild": "^0.28.2",
+    "three": "^0.175.0"
+  },
+  "devDependencies": {
+    "playwright": "1.62.1"
+  }
+}
