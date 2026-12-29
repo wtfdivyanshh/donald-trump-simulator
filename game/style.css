@@ -108,3 +108,9 @@ h2{font:400 12cqw/1.1 Display;margin:2cqw 0 6cqw;transform:rotate(-3deg);text-sh
 #board[data-state=active]{border-color:#41ebff;box-shadow:0 0 .65em #3ef3ff;background:#063772}
 #board[data-state=reloading]{filter:saturate(.25);opacity:.82}
 @media (pointer:fine){#board[data-state=ready] span:before{content:'B · ';color:#ffd05d}}
+[data-view=run] #music,#music[aria-pressed=true] #slash{display:none}
+#music[aria-pressed=true]{color:#ffdb54}
+#music[aria-pressed=false] #slash{stroke:#ff5a69;stroke-width:3.4;filter:drop-shadow(0 -1px 0 #061234)}
+#magnet:not([hidden]){position:absolute;right:3.3vmin;bottom:calc(max(3.5vmin,env(safe-area-inset-bottom)) + 3.86em);display:flex;align-items:center;justify-content:center;gap:.15em;width:3.35em;padding:.14em 0;background:#091e47f5;border:.1em solid #6efbff;border-radius:1.3em;box-shadow:0 .14em .3em #081a4088}
+#magnet svg{width:1.26em}
+#magTime{font-size:.8em}

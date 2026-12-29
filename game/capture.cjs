@@ -86,7 +86,7 @@ const fs=require('fs'),{chromium}=require('playwright'),{spawn}=require('node:ch
   return
  }
  const base=fs.mkdtempSync('../recording-')
- const ff=spawn('ffmpeg',['-loglevel','error','-y','-f','image2pipe','-r','30','-vcodec','mjpeg','-i','-','-an','-c:v','libx264','-threads','2','-preset','veryfast','-crf','20','-pix_fmt','yuv420p',base+'/run.mp4'],{stdio:['pipe','inherit','inherit']})
+ const ff=spawn('ffmpeg',['-loglevel','error','-y','-f','image2pipe','-r','30','-vcodec','mjpeg','-i','-','-an','-c:v','libx264','-threads','2','-preset','veryfast','-b:v','2640k','-maxrate','2900k','-bufsize','4200k','-pix_fmt','yuv420p',base+'/run.mp4'],{stdio:['pipe','inherit','inherit']})
  const done=once(ff,'close')
  try{
  for(let i=0;i<1800;i++){
@@ -107,7 +107,7 @@ const fs=require('fs'),{chromium}=require('playwright'),{spawn}=require('node:ch
   const b=await page.evaluate(i=>btoa(String.fromCharCode(...window.samples.subarray(i,i+32768))),offset)
   fs.appendFileSync(base+'/run.f32',Buffer.from(b,'base64'))
  }
- const mix=spawn('ffmpeg',['-loglevel','error','-y','-i',base+'/run.mp4','-f','f32le','-ar','48000','-ac','1','-i',base+'/run.f32','-c:v','copy','-c:a','aac','-b:a','128k','-movflags','+faststart','../Gameplay-master.mp4'],{stdio:'inherit'})
+ const mix=spawn('ffmpeg',['-loglevel','error','-y','-i',base+'/run.mp4','-f','f32le','-ar','48000','-ac','1','-i',base+'/run.f32','-c:v','copy','-c:a','aac','-b:a','128k','-metadata','title=Donald Trump Simulator','-movflags','+faststart','../Gameplay-master.mp4'],{stdio:'inherit'})
  assert.equal((await once(mix,'close'))[0],0)
  console.log('Finished 1800 consecutive frames and 60 seconds of game audio.')
  }finally{await browser.close()}

@@ -316,3 +316,21 @@ export function car(c){
  else {box(g,black,0,1.925,0,1.32,.096,.38);for(let s of [-1,1])box(g,s>0?'#037dff':'#ff1635',s*.35,2.035,0,.625,.185,.32,.06)}
  weld(g);shadow(p,3.75,6.15);return p
 }
+
+// Enamel horseshoe with bright metal tips, baked once for each renderer.
+export function magnetModel(){
+ const p=group(),body=group(p)
+ for(let i=0;i<12;i++){
+  const a=(i+.5)*pi/12
+  box(body,'#e91133',.43*Math.cos(a),-.07-.43*Math.sin(a),0,.32,.16,.32).rotation.z=-a
+ }
+ for(const s of [-1,1]){
+  box(body,'#fa1936',s*.43,.11,0,.318,.39,.32)
+  box(body,'#f9ffff',s*.43,.46,0,.324,.32,.333,.028)
+  box(body,'#83efff',s*.43,.34,0,.338,.066,.343)
+  box(body,'#ff8762',s*.49,.12,.162,.052,.31,.012)
+ }
+ star(body,'#ffdf63',0,-.49,.172,.152)
+ body.rotation.z=-.41
+ return weld(p)
+}

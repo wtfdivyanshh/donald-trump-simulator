@@ -1,3 +1,4 @@
+import {playTheme,stopTheme,duckTheme} from './music.js'
 import {caught,stopReaction} from './reaction.js'
 import {showcase} from './showcase.js'
 import {railway} from './rail.js'
@@ -8,15 +9,18 @@ import {noise,actionSound} from './sound.js'
 import {softwareRenderer} from './software.js'
 document.querySelectorAll("kbd").forEach(k=>k.innerHTML='<svg viewBox="0 0 24 24"><use href="#up"/></svg>')
 import * as T from 'three'
-import {runner,hurdle,car,token,box,group} from './models.js'
+import {runner,hurdle,car,token,magnetModel,box,group} from './models.js'
 import {course} from './course.js'
 const $=id=>document.getElementById(id)
 const get=(key)=>{try{return +localStorage.getItem('ts-run-'+key)||0}catch{return 0}}
 const save=(key,val)=>{try{localStorage.setItem('ts-run-'+key,val)}catch{}}
-let mute=get('mute'),ac
+let mute=get('mute'),silentMusic=get('silentMusic'),ac
 function cue(event,object){if(!mute)actionSound(ac,event,object)}
 function foley(...args){if(!mute)noise(ac,...args)}
 function toggleSound(){
+ $('music').setAttribute('aria-pressed',!silentMusic)
+ $('music').title=silentMusic?'Enable running music':'Turn off running music'
+ $('sound').title=mute?'Enable all sound':'Mute all sound'
  $('sound').querySelector('use').setAttribute('href',mute?'#mute':'#volume')
  $('sound').setAttribute('aria-label',mute?'Enable sound':'Mute sound')
 }
@@ -30,6 +34,7 @@ function effect(from,to,length,vol=.05,wave='sine'){
  o.connect(g).connect(ac.destination);o.start(t);o.stop(t+length)
 }
 toggleSound()
+$('music').onclick=()=>{silentMusic=+!silentMusic;save('silentMusic',silentMusic);toggleSound()}
 $('sound').onclick=()=>{mute=+!mute;if(mute)stopReaction();save('mute',mute);toggleSound();effect(440,660,.15)}
 if(!document.fullscreenEnabled)$('full').style.display='none'
 $('full').onclick=async()=>{try{document.fullscreenElement?await document.exitFullscreen():await document.documentElement.requestFullscreen()}catch{$('full').style.display='none'}}
@@ -41,11 +46,11 @@ document.onfullscreenchange=()=>{
 let chase,stumble=0,camera,scene,renderer,player,scroll,templates,particles,items=[],mode='home',best=get('best')
 let lane,x,meters,time,phase,coins,stacks,inv,air,duck,speed,mark,pattern,toastClock,hit=0,hitType,last=0,oldZone
 let line,height=0,vertical=0,ground=0,lift=0,camLift=0,board=0,reload=0,ride=0,tap=0,jolt=0
-const duration=12,cooldown=9,span=.86,gravity=8*1.95/(span**2)
-let fx,charge=0,rush=0,boost=0,steps=0,grace=0
+const duration=12,cooldown=9,span=.76,slideSpan=.65,gravity=8*1.95/(span**2)
+let magnet=0,fx,charge=0,rush=0,boost=0,steps=0,grace=0
 const lanes=2.64,clamp=T.MathUtils.clamp,random=arr=>arr[Math.floor(Math.random()*arr.length)]
 let pixelLimit=1920000,stalls=0,slow=0,camX=0,lean=0,land=0,queue=0
-const pace=m=>Math.min(32,20+m*.013)
+const pace=m=>Math.min(38,24+m*.017)
 const originalSky=$('sky').src,tracks={}
 let riverShowing=false,rail=!get('street')
 function choose(value){
@@ -110,7 +115,7 @@ function init(){
  Object.assign(key.shadow.camera,{left:-21,right:21,top:21,bottom:-21,near:.5,far:70})
  key.shadow.normalBias=.023;key.shadow.bias=-.00028;scene.add(key,key.target)
  player=runner(scene);chase=pursuit(scene);line=railway(scene,add,cue)
- templates={jump:hurdle(false),slide:hurdle(true),coin:token()}
+ templates={jump:hurdle(false),slide:hurdle(true),coin:token(),magnet:magnetModel()}
  particles=Array.from({length:42},(_,i)=>{
   const m=box(scene,['#ffc000','#fff0a4','#ff7d09'][i%3],0,0,0,.084,.117,.044)
   m.visible=m.castShadow=m.receiveShadow=false;return m
@@ -152,9 +157,16 @@ function row(){
  const origin=pattern===0?6:d-14
  for(let a=origin;a<=d+6;a+=2.7){
   let h=.94
-  if(jump)h+=1.65*Math.max(0,1-((a-d)/(pace(d)*.405))**2)
+  if(jump)h+=1.65*Math.max(0,1-((a-d)/(pace(d)*span*.47))**2)
   if(slide&&Math.abs(a-d)<4)h=.54
   add('coin',path,a,h)
+ }
+ // Offer the first magnet before the second hurdle. Later drops follow
+ // the coin line, with alternate-lane caches on open stretches.
+ if(pattern%6===1)add('magnet',path,d-17,1.34)
+ if(pattern>2&&pattern%6<4){
+  const side=path===0?(pattern%2?1:-1):0
+  for(let a=d-18;a<=d-8;a+=2.7)add('coin',side,a,1.12)
  }
  pattern++
  if(rail&&pattern%3===0){
@@ -163,7 +175,12 @@ function row(){
  }
  mark+=pattern<4?32:random([26,29,31,33])+Math.min(8,d/180)
 }
-function set(v){mode=v;document.body.dataset.view=v;document.activeElement?.blur()}
+function set(v){
+ mode=v;document.body.dataset.view=v;document.activeElement?.blur()
+ if(v==='run'){
+  if(!mute&&!silentMusic)playTheme(ac)
+ }else stopTheme(v==='paused')
+}
 let shownDist=-1,shownCoins=-1,shownCharge=-1,shownStacks=-1
 function hud(){
  const label=board?Math.ceil(board)+'s':reload?Math.ceil(reload)+'s':'BOARD'
@@ -175,6 +192,8 @@ function hud(){
   shownCharge=charge
   for(let i=0;i<3;i++)$('speed').children[i].classList.toggle('lit',i<charge)
  }
+ $('magnet').hidden=!magnet
+ if(magnet)$('magTime').textContent=Math.ceil(magnet)+'s'
  $('rush').hidden=!rush
  if(rush)$('rushTime').style.transform='scaleX('+rush/3.2+')'
  if(Math.floor(meters)!==shownDist){shownDist=Math.floor(meters)
@@ -202,7 +221,7 @@ function start(){
  for(const a of items)scene.remove(a.m)
  for(const a of particles)a.visible=false
  items=[];lane=x=meters=time=phase=coins=stacks=inv=air=duck=pattern=hit=toastClock=oldZone=0
- charge=rush=boost=steps=grace=camX=land=lean=queue=0;mark=35;speed=pace(0);player.root.visible=true;player.root.rotation.set(0,0,0)
+ magnet=charge=rush=boost=steps=grace=camX=land=lean=queue=0;mark=35;speed=pace(0);player.root.visible=true;player.root.rotation.set(0,0,0)
  $('toast').textContent=''
  while(mark<148)row()
  hud();set('run');render();last=performance.now()
@@ -217,7 +236,7 @@ function panel(paused){
  $('again').textContent=paused?'RESUME':'PLAY AGAIN'
 }
 function pause(){if(mode==='run'&&!hit)panel(true)}
-function resume(){if(mode==='paused'){set('run');last=performance.now()}}
+function resume(){if(mode==='paused'){if(!mute&&ac?.state==='suspended')ac.resume().catch(()=>{});set('run');last=performance.now()}}
 $('start').onclick=start;$('pause').onclick=pause
 $('again').onclick=()=>mode==='paused'?resume():start()
 $('back').onclick=()=>{stopReaction();set('home');$('toast').textContent=''}
@@ -231,7 +250,7 @@ function input(action){
  }
  if(action==='jump'&&air>0&&air<.13)queue=.14
  if(action==='jump'&&!air){duck=0;air=span;vertical=gravity*span/2;cue('jump')}
- if(action==='slide'){queue=0;if(air)vertical=-19;duck=.76;cue('slide')}
+ if(action==='slide'){queue=0;if(air)vertical=-19;duck=slideSpan;cue('slide')}
 }
 window.addEventListener('keydown',e=>{
  const k=e.key.toLowerCase()
@@ -264,7 +283,7 @@ window.addEventListener('pointerup',e=>{
 window.addEventListener('pointercancel',()=>gesture=null)
 function impact(type){
  if(rush||grace||inv||hit)return
- jolt=1
+ jolt=1;duckTheme()
  if(board){
   board=0;reload=cooldown;inv=1.35;burst(x,height+.25,0,28)
   toast('BOARD SAVED YOU');cue('break',type);return
@@ -275,7 +294,7 @@ function impact(type){
   inv=.79;stumble=.72;charge=0;burst(x,height+1,0,15)
   toast('OBAMA IS CLOSE!');cue('impact',type)
  }else{
-  hit=.001;hitType=type;cue('catch',type);if(!mute)caught(ac);burst(x,height+1,0,23)
+  stopTheme();hit=.001;hitType=type;cue('catch',type);if(!mute)caught(ac);burst(x,height+1,0,23)
  }
 }
 function moveVertical(dt){
@@ -298,7 +317,7 @@ function moveVertical(dt){
 }
 function update(dt){
  if(hit){hit+=dt;if(hit>.94)panel(false);return}
- time+=dt
+ time+=dt;magnet=Math.max(0,magnet-dt)
  if(board){
   board=Math.max(0,board-dt)
   if(!board){reload=cooldown;cue('escape')}
@@ -315,7 +334,7 @@ function update(dt){
  speed=pace(meters)*(1+boost*.34+ride*.085)*(1-stumble*.62)
  meters+=speed*dt;phase+=dt*(10.1+speed*.202)
  const delta=lane*lanes-x
- x+=clamp(delta,-dt*20.8,dt*20.8)
+ x+=clamp(delta,-dt*25,dt*25)
  camX+=(x-camX)*(1-Math.exp(-dt*14))
  lean+=(clamp(delta*1.8,-1,1)-lean)*(1-Math.exp(-dt*19))
  land*=Math.exp(-16*dt)
@@ -337,22 +356,30 @@ function update(dt){
  while(mark<meters+127)row()
  const y=height
  const inFrame=chase.focus>0
- chase.advance(dt,meters,x,y,Math.min(1,duck*10,(.76-duck)*16),lean,speed,boost,lift)
+ chase.advance(dt,meters,x,y,Math.min(1,duck*10,(slideSpan-duck)*16),lean,speed,boost,lift)
  if(inFrame&&!chase.focus&&meters>60)cue('escape')
  for(const a of items){
   const {type,l,d,h,m}=a,z=meters-d,dx=Math.abs(l*lanes-x)
   m.position.z=z
   m.visible=z> -79&&z<5.6
   if(z>10){scene.remove(m);a.done=true;continue}
-  if(type==='coin'){
-   const pull=rush?clamp((z+10)*.11,0,1):0
+  if(type==='magnet'){
+   m.position.y=h+Math.sin(time*5)*.12
+   m.rotation.y=.6*Math.sin(time*4)
+   m.rotation.z=.14*Math.cos(time*4)
+   if(Math.abs(z)<1&&dx<1.1&&Math.abs(y+.94-h)<1.86){
+    a.done=true;scene.remove(m);magnet=8
+    burst(x,y+1.4,0,16);cue('magnet');toast('COIN MAGNET')
+   }
+  }else if(type==='coin'){
+   if((rush||magnet)&&z>=-12&&z<=0)a.magnetic=true
+   const pull=a.magnetic?T.MathUtils.smoothstep(z,-12,-.55):0
    m.position.x=l*lanes+(x-l*lanes)*pull
    m.rotation.y=Math.sin(time*4+d*.08)*.95;m.position.y=h+Math.sin(time*5+d)*.079+pull*(1+y-h)
-   if(pull>.1)a.magnetic=true
    if(Math.abs(z)<.86&&(a.magnetic||(dx<.91&&Math.abs(h-((duck?.52:1.05)+y))<1.22))){
     a.done=true;scene.remove(m);coins++;chase.reward(.055);burst(m.position.x,m.position.y,z)
     cue('coin',coins%5)
-    if(stacks<15&&++stacks===15){if(!rush)toast('SHIELD READY');effect(380,1400,.53,.083,'triangle')}
+    if(stacks<15&&++stacks===15){if(!rush&&magnet<7.2)toast('SHIELD READY');effect(380,1400,.53,.083,'triangle')}
    }
   }else if((rush||grace)&&dx<1.28&&Math.abs(z)<(type==='jump'||type==='slide'?.64:2.55)){
    a.done=true;scene.remove(m);burst(x,1.4,z,17);foley(1760,122,.24,.16)
@@ -375,7 +402,7 @@ function update(dt){
 function render(dt=0){
  scroll(meters)
  if(rail)line.lights(scene.userData.lights)
- const narrow=clamp((.99-camera.aspect)*1.9,0,1),slide=Math.min(1,duck*10,(.76-duck)*16)
+ const narrow=clamp((.99-camera.aspect)*1.9,0,1),slide=Math.min(1,duck*10,(slideSpan-duck)*16)
  const y=height
  const intro=1-T.MathUtils.smoothstep(time,.46,1.11)
  const caught=T.MathUtils.smoothstep(hit,.02,.58)
@@ -391,7 +418,7 @@ function render(dt=0){
  camera.position.y+=-intro*2.31-.28*slide-.58*caught-solo*(.38-.62*narrow)+sway
  camera.position.z-=intro*(5.19-.11*narrow)+2.27*caught+solo*(2.13-.19*narrow)+.61*jolt
  chase.draw(time,meters,x,narrow,hit,camera.position.z)
- const fov=(camera.aspect<.83?65:58)+boost*6+ride*3+jump*1.3-jolt*3+2.2*clamp((speed-20)/12,0,1)
+ const fov=(camera.aspect<.83?65:58)+boost*6+ride*3+jump*1.3-jolt*3+2.2*clamp((speed-24)/14,0,1)
  if(Math.abs(camera.fov-fov)>.012){camera.fov=fov;camera.updateProjectionMatrix()}
  const fp=.5/Math.tan(camera.fov*Math.PI/360)
  const pitch=.265+.064*narrow+.011*jump+.029*camLift-.086*intro-.028*slide-(.026+.036*narrow)*solo
@@ -415,7 +442,7 @@ function render(dt=0){
   m.rotation.z+=9*dt;m.rotation.y+=6*dt;m.scale.set(.084,.117,.044).multiplyScalar(Math.min(1,a.life*6))
  }
  hud();renderer.render(scene,camera)
- fx.draw(camera,items,meters,time,x,y,boost,hit,land,inv,scene.userData,board)
+ fx.draw(camera,items,meters,time,x,y,boost,hit,land,inv,scene.userData,board,magnet)
 }
 function loop(now){
  requestAnimationFrame(loop)

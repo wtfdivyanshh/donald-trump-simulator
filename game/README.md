@@ -4,7 +4,7 @@ An original three-lane endless runner in Three.js. Play as Donald Trump while Ba
 
 ## Play
 
-Open Trump-Simulator.html in a current browser. The artwork, fonts, sound effects and code are embedded. Best distance and mute preference are saved when the browser allows local storage.
+Open Trump-Simulator.html in a current browser. The artwork, fonts, sound effects and code are embedded. Best distance and audio preferences are saved when the browser allows local storage.
 
 - Steer with Left and Right or A and D.
 - Jump striped barriers with Up, W or Space. Slide under blue signs with Down or S. Switch lanes to avoid train fronts, freight crates and vehicles.
@@ -14,11 +14,19 @@ Open Trump-Simulator.html in a current browser. The artwork, fonts, sound effect
 - Both runners appear at the start. Once Trump pulls ahead, the camera moves closer and Obama leaves the frame. Obama only returns when an obstacle slows Trump down.
 - The red meter in the lower left shows the gap during danger. An unshielded hit while it is red ends the run. Clear the danger and the meter disappears.
 - A clean stretch gives you the lead again. Coins and successful jumps or slides shorten the recovery time. A boost gets you out of danger immediately.
+- Grab the red magnet at 50 m and along later coin trails. It pulls in coins from all lanes for eight seconds. The timer above the board button shows how much time remains.
+- Use the music note on the title or pause screen to control the track separately. The speaker mutes all sound.
 - Collect 15 coins for a one-hit shield. The shield prevents a catch and shortens the slowdown and chase. Collect another 15 to recharge it.
 - Both routes are endless. There are no missions or finish lines.
 - Fill the three chevrons by clearing barriers or signs with jumps and slides. Star Rush lasts 3.2 seconds, adds up to 34% speed, pulls in coins and smashes obstacles. A shield hit resets the chevrons.
 
-Base speed begins at 20 m/s and rises to 32 m/s. Skyline Express cycles through a New York-inspired elevated railway, station, suspension bridge and Midtown every 1,024 meters. Capitol Run passes through Capitol Avenue, Liberty Bridge and Blossom Park every 864 meters. The first three rows are consistent, with randomized patterns after that.
+Base speed begins at 24 m/s and rises to 38 m/s. A jump on flat ground lasts 0.76 seconds and a slide lasts 0.65 seconds. Skyline Express cycles through a New York-inspired elevated railway, station, suspension bridge and Midtown every 1,024 meters. Capitol Run passes through Capitol Avenue, Liberty Bridge and Blossom Park every 864 meters. The first three rows are consistent, with randomized patterns after that.
+
+## Running theme
+
+The eight-second loop in `theme.wav` uses audio from the supplied video. The source includes a few effects mixed into the beat. A 100 ms crossfade joins the ends on a 16-beat boundary. The loop starts with the run, ducks on impacts, pauses at the current playback position and fades out at capture. The game embeds the PCM data for offline playback.
+
+To change the music, use a loop you have permission to share. Convert it to mono PCM with `ffmpeg -i your-loop.wav -ar 24000 -ac 1 -c:a pcm_s16le theme.wav`, then rebuild. The 120 BPM pulse in `effects.js` drives the coin glints, warning lights and skateboard trails. If your loop length changes, update the duration and expected offset in `music-test.cjs`.
 
 ## Build and test
 
@@ -28,6 +36,8 @@ Use `npm test` to check the mechanics with a controlled clock, including phone a
 
 Run `node touch-test.cjs` to check the packaged HTML with network access disabled and touch input enabled.
 
+Run `node music-test.cjs` to check the playback offset after a pause, both audio switches and restart behavior.
+
 Use `node sound-test.cjs` to render each action cue separately and check its attack, peak level and duration. Web Audio synthesizes the effects locally, including horn warnings, train passes, coins, metal footsteps, skateboard sounds, jumping, sliding and impacts. A direct train collision uses a short, damped metal thud. The passing sound only plays when a train clears the runner.
 
 For a real-time benchmark run `node bench.cjs ../Trump-Simulator.html` from the game folder. The benchmark uses a 960 by 540 headless Chromium viewport and samples animation frame callbacks over about 5.4 seconds. Results depend on hardware and load.
@@ -36,6 +46,7 @@ For a real-time benchmark run `node bench.cjs ../Trump-Simulator.html` from the 
 
 - main.js controls the game clock, input, obstacle placement, boosts, rendering and camera.
 - chase.js follows the player’s route by distance, matches the timing of jumps and slides, and handles the pursuit gap and recovery.
+- music.js loads the two embedded PCM clips and manages the running loop.
 - showcase.js draws the menu stage and animates the dancer. reaction.js plays the catch line.
 - models.js and head.js build both articulated runners, vehicles, barriers and collectibles.
 - express.js builds the elevated tracks, lower railway, bridge, station and facades.
@@ -46,13 +57,13 @@ For a real-time benchmark run `node bench.cjs ../Trump-Simulator.html` from the 
 - index.html and style.css define menus, HUD and touch layout.
 - build.cjs packages the HTML and includes font and Three.js license notices.
 
-The skylines, brick facade and the portrait textures were generated for this project. The reference video is not embedded. The project uses Three.js under the MIT license and Anton and Barlow under the SIL Open Font License.
+The skylines, brick facade and the portrait textures were generated for this project. Only the edited audio from the running-theme clip is included. The project uses Three.js under the MIT license and Anton and Barlow under the SIL Open Font License.
 
 ## One-minute recording
 
 After building, run `node capture.cjs` in the game folder with Chromium and FFmpeg installed. The script writes Gameplay-master.mp4 in the parent folder, replacing any earlier recording with that name. It starts a single game of Skyline Express and drives keyboard inputs using the generated lane plan and roof sections. The game runs on a fixed simulation clock with a seeded random sequence. The software renderer gets a 720 × 1280 capture budget. The game logic, collisions, HUD and scoring are unchanged.
 
-The script records every other 60 Hz game tick at 30 fps. All 1,800 frames are consecutive. It schedules the in-game effects against the same clock in a Web Audio offline context, then muxes the audio with the original video stream. No music, overlays, cuts, retiming or menu shots are added. Set CHECK=1 for a quicker simulation and audio check without video encoding.
+The script records every other 60 Hz game tick at 30 fps. All 1,800 frames are consecutive. It schedules the theme and in-game effects against the same clock in a Web Audio offline context, then muxes the audio with the original video stream. The recording uses the live game mix with no added overlays, cuts, retiming or menu shots. Set CHECK=1 for a quicker simulation and audio check without video encoding.
 
 ## Menu dance and catch reaction
 

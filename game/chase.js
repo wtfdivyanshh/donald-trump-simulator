@@ -12,7 +12,7 @@ export function pursuit(scene){
  let side,lead,close,phase,offset,previous,opening,presence
  function reset(){
   trail.length=0;lead=2.65;close=0;phase=1.9;side=1;offset=1.04;previous=''
-  opening=1.5;presence=1;actor.root.visible=true
+  opening=1.14;presence=1;actor.root.visible=true
   chip.style.display='none';chip.classList.remove('close')
  }
  function advance(dt,meters,x,y,slide,tilt,speed,boost,lift){
@@ -21,7 +21,7 @@ export function pursuit(scene){
   opening=Math.max(0,opening-dt)
   close=Math.max(0,close-dt)
   if(close)presence=Math.min(1,presence+dt/.42)
-  else if(!opening)presence=Math.max(0,presence-dt*(1+boost*.9)/1.05)
+  else if(!opening)presence=Math.max(0,presence-dt*(1+boost*.9)/.94)
   if(x>2.02)side=-1
   if(x< -2.02)side=1
   offset=lerp(offset,side*(close?.83:1.02),1-Math.exp(-dt*11))

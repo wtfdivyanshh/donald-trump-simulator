@@ -21,7 +21,7 @@ const assert=require('node:assert/strict')
   createBufferSource(){
    const src=super.createBufferSource()
    src.start=new Proxy(src.start,{apply(f,o,args){
-    if(o.buffer?.sampleRate===24000)voices++
+    if(!o.loop&&o.buffer?.sampleRate===24000)voices++
     return Reflect.apply(f,o,args)
    }})
    return src

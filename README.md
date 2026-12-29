@@ -10,7 +10,7 @@ A fictional 3D endless runner built with Three.js. Play as Donald Trump and try 
 
 [![Short animated preview of a jump between train roofs. Select to open the full minute.](media/roof-run.gif)](site/gameplay.mp4?raw=true)
 
-**1,881 meters · 551 coins · 60 seconds.** The [full MP4 with sound](site/gameplay.mp4) follows one uninterrupted Skyline Express run. A script sends keyboard inputs to the game on a fixed clock so every frame can be recorded. All collisions, shield saves and scores use the normal game rules.
+**2,284 meters · 748 coins · 60 seconds.** The [full MP4 with sound](site/gameplay.mp4) follows one uninterrupted Skyline Express run. A script sends keyboard inputs to the game on a fixed clock so every frame can be recorded. All collisions, shield saves and scores use the normal game rules.
 
 ## Play
 
@@ -25,6 +25,10 @@ Download the repository ZIP, extract it, and open [site/index.html](site/index.h
 | Pause or resume | P or Escape | Tap Pause or Resume |
 
 **Skyline Express** runs through stations and over bridges. Climb a teal ramp to reach a train roof. Jump along the high arc of coins or move sideways to a parallel roof. **Capitol Run** puts you on a street with cars, barriers and overhead signs.
+
+The run starts at 24 m/s and builds to 38 m/s before boosts. Follow the gold coins through the first jump, then grab the red magnet near 50 m. For eight seconds, coins fly to you from all three lanes. The countdown is just above the board button.
+
+Use the **music note** on the title or pause screen to switch the running theme on or off. The speaker controls all sound.
 
 A board absorbs one hit. Fifteen coins charge a shield. Clear three barriers or signs with timed jumps and slides to trigger Star Rush.
 
@@ -57,18 +61,15 @@ Your runner will start at 16 meters per second and reach 26 after 1,000 meters. 
 | Train sequences | Adjust the ramp and roof sections in [rail.js](game/rail.js). Keep one accessible lane and leave time for a jump between roofs. |
 | City and route | Edit [express.js](game/express.js) for the railway or [course.js](game/course.js) for the streets. |
 | Pursuit | Change the recovery timers in [chase.js](game/chase.js). Test a clean escape and two consecutive hits. |
-| Sound | Edit [sound.js](game/sound.js). For your own catch line, use a 24 kHz mono 16-bit PCM WAV named `four-no.wav` and adjust [reaction.js](game/reaction.js) if needed. |
+| Running theme | Replace `game/theme.wav` with your own loop in mono 16-bit PCM at 24 kHz. Adjust the level in [music.js](game/music.js) and the light pulse in [effects.js](game/effects.js) to match your recording. |
+| Sound effects | Edit [sound.js](game/sound.js). For your own catch line, use a 24 kHz mono 16-bit PCM WAV named `four-no.wav` and adjust [reaction.js](game/reaction.js) if needed. |
 
 ### Record and share
 
-With Chromium and FFmpeg installed, run `npm test` and `npm run capture` from the game directory. Set `CHROME` to your Chromium executable if it lives outside `/usr/bin/chromium`. The capture creates `Gameplay-master.mp4` at the project root. To prepare your own web copy, run the following command from that root.
-
-```sh
-ffmpeg -i Gameplay-master.mp4 -c:v libx264 -b:v 2630k -maxrate 2850k -bufsize 4200k -pix_fmt yuv420p -c:a aac -b:a 128k -movflags +faststart site/gameplay.mp4
-```
+With Chromium and FFmpeg installed, run `npm test` and `npm run capture` from the game directory. Set `CHROME` to your Chromium executable if it lives outside `/usr/bin/chromium`. The capture creates `Gameplay-master.mp4` at the project root. Copy it to `site/gameplay.mp4` to update the preview. The encoder targets about 21 MB for the minute.
 
 For a free Cloudflare Pages address, choose **Workers & Pages → Create application → Pages → Direct Upload** in the Cloudflare dashboard. Choose a unique project name and upload the contents of `site/` with `index.html` at the top level. Cloudflare shows the assigned `pages.dev` URL after deployment. Update the video links and screenshots in your fork before sharing it.
 
 [Technical notes, recording instructions and credits](game/README.md) · [Railway design notes](game/Rail-Notes.md)
 
-This game is fictional satire. The game includes Three.js and font license notices. The catch reaction uses a third-party speech sample credited in the technical notes. Use artwork and recordings you have permission to publish.
+This game is fictional satire. The game includes Three.js and font license notices. The running loop comes from a user-supplied recording. The technical notes credit the third-party catch sample. Use artwork and recordings you have permission to publish.

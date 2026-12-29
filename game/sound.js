@@ -1,4 +1,4 @@
-// Short procedural Foley, no soundtrack or network requests.
+// Short procedural Foley mixed with the embedded soundtrack.
 let air
 export function noise(ac,start,end,length,volume){
  if(!ac)return
@@ -50,7 +50,7 @@ export function actionSound(ac,event,object){
  switch(event){
  case 'coin':{
   const f=1160+object*57
-  sweep(ac,0,.146,.072,'sine',[f,f*1.48,f*1.46],.002)
+  sweep(ac,0,.146,.054,'sine',[f,f*1.48,f*1.46],.002)
   sweep(ac,.01,.16,.022,'sine',[f*2.29,f*2.5])
   break
  }
@@ -70,6 +70,11 @@ export function actionSound(ac,event,object){
   noise(ac,2130,610,.096,.144)
   sweep(ac,0,.109,.072,'triangle',[215,82,62])
   sweep(ac,.005,.13,.019,'sine',[889,797])
+  break
+ case 'magnet':
+  noise(ac,380,4050,.41,.135)
+  sweep(ac,0,.34,.099,'sine',[265,485,1310,1050],.044)
+  sweep(ac,.095,.32,.043,'triangle',[550,1620,1290],.024)
   break
  case 'board':
   noise(ac,240,3460,.64,.27)

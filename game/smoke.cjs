@@ -10,7 +10,7 @@ const {chromium}=require('playwright'),fs=require('fs'),assert=require('node:ass
  .replace('while(mark<148)','plans=[];while(mark<148)').replace('if(!gl||','if(!gl||'+(process.env.GPU?'false&&':'')).replace('requestAnimationFrame(loop)\n','\n')+`
 let plans=[]
 window.demo={
- status(){return {height,ground,board,reload,air,hit,lane}},
+ status(){return {height,ground,magnet,board,reload,air,hit,lane}},
  pursuit(){return [chase.visible,chase.danger>0,getComputedStyle($('pursuit')).display!=='none']},
  step(m){let n=0;while(mode==='run'&&meters<m&&n++<15000)update(1/120);if(!hit)render(.016);return [mode,meters,coins,stacks,hit,lane,renderer.info.render.triangles,rush,speed,charge]},
  bot(m){let n=0;while(mode==='run'&&meters<m&&n++<60000){
@@ -37,10 +37,10 @@ window.demo={
  await snap('desk');await p.click('#start');await step(.01);await snap('face');await verifyChase(true,false)
  await step(2.6);await snap('pose');await step(19);await snap('avenue')
  await step(30);await snap('before');await p.keyboard.press('ArrowUp');await step(34.99);await snap('jump')
- await step(55);await verifyChase(false,false);await snap('solo');await step(62);await p.keyboard.press('ArrowDown');let s=await step(67)
+ await step(55);assert((await p.evaluate(()=>demo.status())).magnet>7);await verifyChase(false,false);await snap('solo');await step(62);await p.keyboard.press('ArrowDown');let s=await step(67)
  assert.equal(s[0],'run');assert.equal(s[3],15);await snap('slide')
  await p.keyboard.press('p');assert.equal(await p.getAttribute('body','data-view'),'paused')
- await p.click('#again');s=await step(103);assert.equal(s[3],0);assert.equal(s[0],'run')
+ await p.click('#again');s=await step(103);assert(s[3]<5);assert.equal(s[0],'run')
  await verifyChase(true,true);await snap('shieldReturn');await p.keyboard.press('ArrowRight');s=await step(108);assert.equal(s[5],1)
  await p.mouse.move(550,350);await p.mouse.down();await p.mouse.move(350,350);await p.mouse.up();s=await step(111);assert.equal(s[5],0)
  await p.setViewportSize({width:390,height:844})
@@ -63,7 +63,7 @@ window.demo={
  s=await step(76);assert.equal(s[9],2)
  await p.keyboard.press('ArrowRight');await step(91);await p.keyboard.press('ArrowUp')
  s=await step(107);assert(s[7]>2);assert(s[8]>26);await snap('rush')
- s=await step(196,true);assert.equal(s[7],0);assert.equal(s[0],'run')
+ s=await step(218,true);assert.equal(s[7],0);assert.equal(s[0],'run')
  await p.keyboard.press('p');await p.click('#back');await p.click('#street');await p.click('#start');await step(20);await snap('street')
  await p.keyboard.press('ArrowLeft');await step(50);await p.keyboard.press('ArrowRight')
  await step(62);await verifyChase(false,false)

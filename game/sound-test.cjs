@@ -8,7 +8,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict')
   const code=require('esbuild').buildSync({entryPoints:['sound.js'],bundle:true,globalName:'sfx',write:false}).outputFiles[0].text
   await page.addScriptTag({content:code})
   const results=await page.evaluate(async()=>{
-   const events=['jump','land','slide','impact','shield','catch','escape','horn','pass','metal','board','roll','break','coin','train-impact','train-shield','train-catch','train-break']
+   const events=['jump','land','slide','impact','shield','catch','escape','horn','pass','metal','board','roll','break','magnet','coin','train-impact','train-shield','train-catch','train-break']
    let measurements=[]
    for(const event of events){
     const ac=new OfflineAudioContext(1,48000,48000)

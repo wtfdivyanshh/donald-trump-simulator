@@ -13,7 +13,7 @@ export function effects(){
  const rays=Array.from({length:46},(_,i)=>({angle:i*2.39996,p:(i*.763)%1,length:.07+.14*Math.random()}))
  const leaves=Array.from({length:42},()=>({x:(Math.random()-.5)*13,y:Math.random()*6.5,z:Math.random()*31,a:Math.random()*10}))
  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
- function draw(camera,items,meters,time,x,y,boost,hit,land,inv,world,board){
+ function draw(camera,items,meters,time,x,y,boost,hit,land,inv,world,board,magnet){
   const w=canvas.width,h=canvas.height,cx=w*.5,cy=h*(.5+camera.projectionMatrix.elements[5]*.5*Math.tan(camera.rotation.x))
   g.clearRect(0,0,w,h)
   function project(xx,yy,zz){
@@ -24,13 +24,15 @@ export function effects(){
   function flare(tex,x,y,r){g.drawImage(tex,x-r,y-r,2*r,2*r)}
   const radius=project(x,y+1.53,0)
   const heroX=pos.x,heroY=pos.y
+  // Two beats per second, with the first transient 125 ms into the clip.
+  const pulse=reduced?0:Math.pow(.5+.5*Math.cos((time-.125)*4*Math.PI),4)
   if(board){
    g.globalCompositeOperation='lighter'
    for(const s of [-1,1]){
     for(let i=0;i<14;i++){
      const d=i/14
      const r=project(x+s*(.26+d*.1),y+.19+.034*Math.sin(time*42+i),.85+d*1.65)
-     g.globalAlpha=.63*(1-d)
+     g.globalAlpha=(.57+.27*pulse)*(1-d)
      flare(blue,pos.x,pos.y,r*(.28-d*.11))
      g.fillStyle='#65faff';g.fillRect(pos.x-r*.028,pos.y,r*.055,r*.075)
     }
@@ -55,10 +57,22 @@ export function effects(){
    const z=meters-a.d
    if(z>1||z< -42||a.done||!a.m.visible)continue
    const xx=a.m.position.x
-   if(a.type==='coin'){
+   if(a.type==='magnet'){
+    const r=project(xx,a.m.position.y,z)
+    g.globalAlpha=.53+.23*pulse;flare(blue,pos.x,pos.y,r*1.55)
+    g.strokeStyle='#b0ffff';g.lineWidth=Math.max(1,r*.04)
+    g.beginPath();g.arc(pos.x,pos.y,r*(.86+.13*pulse),0,2*Math.PI);g.stroke()
+   }else if(a.type==='coin'){
     const r=project(xx,a.m.position.y,z)
     if(Math.abs(heroX-pos.x)<radius*.51&&Math.abs(heroY-pos.y)<radius*1.23)continue
-    g.globalAlpha=.47;flare(warm,pos.x,pos.y,r*.73)
+    if(a.magnetic&&magnet){
+     const u=pos.x,v=pos.y
+     project(a.l*2.64,a.h,z-1.4)
+     g.globalAlpha=.48;g.lineWidth=r*.048;g.strokeStyle='#7effff'
+     g.beginPath();g.moveTo(u,v);g.lineTo(u*.67+pos.x*.33,v*.67+pos.y*.33);g.stroke()
+     pos.x=u;pos.y=v
+    }
+    g.globalAlpha=.41+.22*pulse;flare(warm,pos.x,pos.y,r*.73)
     const glint=Math.pow(.5+.5*Math.sin(a.d+time*6),7)
     if(glint>.04){
      const u=pos.x+r*.195,v=pos.y-r*.253,l=r*.28*glint
@@ -66,7 +80,7 @@ export function effects(){
      g.fillStyle='#fff8bc';g.fillRect(u-.7,v-l,1.4,l*2);g.fillRect(u-l,v-.7,l*2,1.4)
     }
    }else if(a.type==='jump'||a.type==='slide'){
-    g.globalAlpha=.46+.45*Math.sin(time*9)
+    g.globalAlpha=.32+.59*pulse
     for(const s of [-1,1]){
      const r=project(xx+s*1.03,a.type==='jump'?1.045:2.295,z+.12);flare(warm,pos.x,pos.y,r*.33)
     }
@@ -81,6 +95,15 @@ export function effects(){
   g.globalCompositeOperation='source-over'
   if(!reduced){
    const zone=Math.floor(meters/288)%3
+   if(world.rail&&(boost>.05||magnet))for(const a of leaves){
+    const z=(a.z+meters*.86)%31-27
+    const r=project(Math.sign(a.x)*(1.9+Math.abs(a.x)*.72),y*.65+(a.y+time*1.21)%6.5,z)
+    if(pos.x<0||pos.x>w||pos.y<0||pos.y>h)continue
+    g.globalAlpha=Math.min(1,Math.max(0,(1-z)*.3))*Math.max(boost,Math.min(1,magnet))
+    g.fillStyle=boost>.1?['#ff3544','#ffffff','#23baff','#ffce40'][Math.floor(a.a)%4]:'#67faff'
+    g.save();g.translate(pos.x,pos.y);g.rotate(time*4+a.a)
+    g.fillRect(-.035*r,-.076*r,.07*r*Math.cos(a.a+time*7),.153*r);g.restore()
+   }
    if(!world.rail)for(const a of leaves){
     const z=(a.z+meters*.96)%31-28
     if(z>0&&Math.abs(a.x)<1.4)continue
@@ -94,7 +117,7 @@ export function effects(){
     const p=(ray.p+meters*.073)%1,dist=.59+.68*p
     const u=cx*1.22*Math.cos(ray.angle),v=h*.72*Math.sin(ray.angle)
     const end=dist+ray.length*(.62+boost)
-    g.globalAlpha=Math.sin(p*Math.PI)*(.123+.41*boost+.17*land)
+    g.globalAlpha=Math.sin(p*Math.PI)*(.158+.42*boost+.17*land+.065*pulse)
     g.fillStyle=boost>.25?'#ffecac':'#fffcf5'
     g.beginPath();g.moveTo(cx+dist*u,cy+dist*v);g.lineTo(cx+end*u-v*.004,cy+end*v+u*.004);g.lineTo(cx+end*u,cy+end*v);g.fill()
    }

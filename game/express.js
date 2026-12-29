@@ -87,6 +87,19 @@ function block(zone,i,brick,glass,ads){
   box(p,iron,s*8.58,-2.53,0,.13,.11,32)
   box(p,'#9e8e7e',s*8.58,-2.07,0,.1,.09,32)
   for(let z=-15;z<16;z+=4)box(p,iron,s*8.58,-2.81,z,.123,1.6,.123)
+  // Paired avenue pennants and brass finials mark the open-air sections.
+  if(zone!==1){
+   const x=s*5.98,z=10
+   box(p,iron,x,1.6,z,.105,10,.105)
+   tube(p,gold,x,6.7,z,.05,.17,.32,6)
+   box(p,gold,x-.82*s,6.39,z,1.93,.08,.085)
+   box(p,'#152f6d',x-.87*s,5.41,z,1.51,1.85,.055)
+   star(p,white,x-.87*s,5.52,z+.033,.54)
+   for(let k=0;k<7;k++){
+    const h=1.63-.15*Math.abs(3-k)
+    box(p,k%2?white:'#df2338',x-s*(.222+k*.216),4.49-h/2,z,.217,h,.06)
+   }
+  }
   if(zone===0||zone===3){
    box(p,'#494753',s*15,-7.54,0,14,.2,32)
    // A second row closes the view between the foreground blocks.

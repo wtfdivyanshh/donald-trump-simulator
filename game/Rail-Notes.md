@@ -18,4 +18,4 @@ The red, white and blue skateboard is an original design. Double-tap, press B or
 
 ## Sound
 
-The supplied file has an audio stream. Five-second samples starting at 0, 23, 73, 158, 246 and 294 seconds contained silence. The game synthesizes its effects with Web Audio. It uses separate sounds for a horn, passing wheels, roof steps, a board breaking, a shield breaking and an unprotected collision. The recording uses the same in-game cues.
+The five-minute railway reference has an audio stream. Five-second samples starting at 0, 23, 73, 158, 246 and 294 seconds contained silence. The game synthesizes its effects with Web Audio. It uses separate sounds for a horn, passing wheels, roof steps, a board breaking, a shield breaking and an unprotected collision. A separate eight-second video supplied the running theme. The music fades down during a collision so the hit stays clear. The gameplay recording includes both the theme and the action cues.
