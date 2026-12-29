@@ -10,13 +10,13 @@ A side bump, missed barrier or sign starts a six-second chase. A second unprotec
 
 ## Gameplay
 
-[![Download video 16:9](media/download-16x9.svg)](https://github.com/wtfdivyanshh/donald-trump-simulator/releases/download/gameplay-hd/trump-simulator-16x9.mp4) [![Download video 9:16](media/download-9x16.svg)](https://github.com/wtfdivyanshh/donald-trump-simulator/releases/download/gameplay-hd/trump-simulator-9x16.mp4)
+[![Download video 16:9](media/download-16x9.svg)](https://raw.githubusercontent.com/wtfdivyanshh/donald-trump-simulator/main/site/trump-simulator-16x9.mp4) [![Download video 9:16](media/download-9x16.svg)](https://raw.githubusercontent.com/wtfdivyanshh/donald-trump-simulator/main/site/trump-simulator-9x16.mp4)
 
 The 60-second videos show gameplay recorded separately in landscape and portrait. Watch the night sprint and train roofs on Skyline Express, the Skyboard at 0:22, Capitol Run at 0:30 and the rain, catch and results from 0:52.
 
 [![A barrier trip starts the chase. A missed sign ends it.](media/crash-rules.gif)](https://wtfdivyanshh.github.io/donald-trump-simulator/trump-simulator-crashes.mp4)
 
-[Watch the 24-second crash demo](https://wtfdivyanshh.github.io/donald-trump-simulator/trump-simulator-crashes.mp4) · [Download the demo](https://github.com/wtfdivyanshh/donald-trump-simulator/releases/download/gameplay-hd/trump-simulator-crashes.mp4) · [Filter all 2,100 contact tests](https://wtfdivyanshh.github.io/donald-trump-simulator/crash-tests.html) · [CSV](crash-tests.csv)
+[Watch the 24-second crash demo](https://wtfdivyanshh.github.io/donald-trump-simulator/trump-simulator-crashes.mp4) · [Download the demo](https://raw.githubusercontent.com/wtfdivyanshh/donald-trump-simulator/main/site/trump-simulator-crashes.mp4) · [Filter all 2,100 contact tests](https://wtfdivyanshh.github.io/donald-trump-simulator/crash-tests.html) · [CSV](crash-tests.csv)
 
 | Time | Encounter |
 | --- | --- |
@@ -100,7 +100,7 @@ Your runner will start at 16 meters per second and reach 26 after 1,000 meters. 
 
 With Chromium and FFmpeg installed, run `npm test` and `npm run capture` from the game directory. Set `CHROME` to your Chromium executable if it lives outside `/usr/bin/chromium`. Use `npm run capture:vertical` and `npm run capture:crashes` for the other two videos. They write MP4s to `site/`. Run `npm run preview-video` to refresh the legacy `gameplay.mp4` link.
 
-For a free Cloudflare Pages address, choose **Workers & Pages → Create application → Pages → Direct Upload** in the Cloudflare dashboard. Choose a unique project name and upload just `site/index.html` as the top-level file. Host large videos separately on GitHub Releases. Cloudflare shows the assigned `pages.dev` URL after deployment. Change `gameURL` in `game/main.js` to your published URL and rebuild. Update the video links and screenshots in your fork before sharing it.
+For a free Cloudflare Pages address, choose **Workers & Pages → Create application → Pages → Direct Upload** in the Cloudflare dashboard. Choose a unique project name and upload just `site/index.html` as the top-level file. Link your large videos directly from the repository. Cloudflare shows the assigned `pages.dev` URL after deployment. Change `gameURL` in `game/main.js` to your published URL and rebuild. Update the video links and screenshots in your fork before sharing it.
 
 [Game specification review](SPEC-CHECK.md) · [Technical notes, recording instructions and credits](game/README.md) · [Railway design notes](game/Rail-Notes.md)
 
