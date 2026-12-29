@@ -60,10 +60,10 @@ function incline(){
 
 export function railway(scene,add,cue){
  const models=[coach('#be2435','#e6494a'),coach('#184e92','#628ab9'),coach('#168483','#5ac4c0')],slope=incline()
- let trains=[],sections=[],id=0
+ let trains=[],sections=[],id=0,lastHorn=-Infinity
  function reset(){
   for(const t of trains)scene.remove(t.root)
-  sections=[];trains=[];id=0
+  sections=[];trains=[];id=0;lastHorn=-Infinity
  }
  function train(l,d,n,drive=0,access=false,color=0){
   const root=group(scene,l*span)
@@ -104,8 +104,14 @@ export function railway(scene,add,cue){
    t.root.position.z=z;t.root.visible=z> -85
    if(z>t.length+12){scene.remove(t.root);t.done=true;continue}
    if(t.drive){
-    if(!t.horn&&z> -34){cue('horn');t.horn=true}
-    if(!t.pass&&z> -3){cue('pass');t.pass=true}
+    if(!t.horn&&z> -34){
+     if(m-lastHorn>18){cue('horn');lastHorn=m}
+     t.horn=true
+    }
+    if(!t.pass&&z>=0){
+     if(Math.abs(t.l*span-x)>span/2||y>=deck-.19)cue('pass')
+     t.pass=true
+    }
    }
    if(z<0||z>t.length||Math.abs(t.l*span-x)>span/2)continue
    const h=t.start?deck*Math.min(1,z/t.start):deck

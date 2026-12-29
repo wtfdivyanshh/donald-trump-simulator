@@ -8,11 +8,12 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict')
   const code=require('esbuild').buildSync({entryPoints:['sound.js'],bundle:true,globalName:'sfx',write:false}).outputFiles[0].text
   await page.addScriptTag({content:code})
   const results=await page.evaluate(async()=>{
-   const events=['jump','land','slide','impact','shield','catch','escape','horn','pass','metal','board','roll','break','coin']
+   const events=['jump','land','slide','impact','shield','catch','escape','horn','pass','metal','board','roll','break','coin','train-impact','train-shield','train-catch','train-break']
    let measurements=[]
    for(const event of events){
     const ac=new OfflineAudioContext(1,48000,48000)
-    sfx.actionSound(ac,event,event==='coin'?1:'jump')
+    if(event.startsWith('train-'))sfx.actionSound(ac,event.slice(6),'train')
+    else sfx.actionSound(ac,event,event==='coin'?1:'jump')
     const buffer=await ac.startRendering()
     const samples=buffer.getChannelData(0)
     let peak=0,last=0,first=-1,sum=0
@@ -27,6 +28,9 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict')
   })
   console.table(results)
   for(const s of results){
+   if(s.event.startsWith('train-')){
+    assert(s.peak<.42&&s.lastMs<270,s.event+' needs a short, controlled impact')
+   }
    assert(s.firstMs>=0&&s.firstMs<10,s.event+' attack')
    assert(s.peak<1&&s.peak>.03,s.event+' peak level')
    assert(s.rms>.002&&s.lastMs>50&&s.lastMs<900,s.event+' duration')

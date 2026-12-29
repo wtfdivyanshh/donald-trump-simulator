@@ -28,7 +28,7 @@ Use `npm test` to check the mechanics with a controlled clock, including phone a
 
 Run `node touch-test.cjs` to check the packaged HTML with network access disabled and touch input enabled.
 
-Use `node sound-test.cjs` to render each action cue separately and check its attack, peak level and duration. Web Audio synthesizes 14 effects locally, including horn warnings, train passes, coins, metal footsteps, skateboard sounds, jumping, sliding and impacts.
+Use `node sound-test.cjs` to render each action cue separately and check its attack, peak level and duration. Web Audio synthesizes the effects locally, including horn warnings, train passes, coins, metal footsteps, skateboard sounds, jumping, sliding and impacts. A direct train collision uses a short, damped metal thud. The passing sound only plays when a train clears the runner.
 
 For a real-time benchmark run `node bench.cjs ../Trump-Simulator.html` from the game folder. The benchmark uses a 960 by 540 headless Chromium viewport and samples animation frame callbacks over about 5.4 seconds. Results depend on hardware and load.
 

@@ -267,7 +267,7 @@ function impact(type){
  jolt=1
  if(board){
   board=0;reload=cooldown;inv=1.35;burst(x,height+.25,0,28)
-  toast('BOARD SAVED YOU');cue('break');return
+  toast('BOARD SAVED YOU');cue('break',type);return
  }
  if(stacks===15){
   charge=0;stacks=0;inv=1.4;stumble=.43;chase.stumble(true);toast('SHIELD USED');burst(x,height+1,0,24);cue('shield',type)

@@ -30,8 +30,23 @@ function sweep(ac,delay,duration,volume,wave,points,attack=.006){
  o.connect(env).connect(ac.destination);o.start(t);o.stop(t+duration)
 }
 
+// A short body hit excites three damped steel resonances. All tones decay
+// before the catch line. A wooden snap distinguishes a board save.
+function trainImpact(ac,event){
+ const gain=event==='shield'?.73:event==='break'?.82:1
+ noise(ac,2100,190,.16,.23*gain)
+ sweep(ac,0,.245,.205*gain,'sine',[134,79,65,58],.003)
+ for(const [hz,level,tail] of [[177,.089,.26],[409,.051,.21],[683,.026,.13]]){
+  sweep(ac,.003,tail,level*gain,'sine',[hz,hz*.995],.002)
+ }
+ sweep(ac,.038,.135,.068*gain,'sine',[97,69,62],.004)
+ if(event==='break')sweep(ac,.061,.095,.059,'triangle',[497,279,222],.002)
+ if(event==='shield')noise(ac,3400,620,.23,.092)
+}
+
 export function actionSound(ac,event,object){
  if(!ac)return
+ if(object==='train'&&['impact','shield','catch','break'].includes(event))return trainImpact(ac,event)
  switch(event){
  case 'coin':{
   const f=1160+object*57
@@ -40,15 +55,16 @@ export function actionSound(ac,event,object){
   break
  }
  case 'horn':
-  for(const f of [243,307,368]){
-   sweep(ac,0,.72,.046,'sawtooth',[f*.97,f,f,f*.91],.089)
-   sweep(ac,0,.71,.055,'sine',[f*2,f*2.005,f*1.97,f*1.72],.073)
+  // A distant, rounded warning without bright sawtooth harmonics.
+  for(const hz of [196,246]){
+   sweep(ac,0,.67,.049,'sine',[hz*.985,hz,hz,hz*.96],.077)
+   sweep(ac,0,.59,.019,'sine',[hz*2,hz*2,hz*1.94],.063)
   }
   break
  case 'pass':
-  noise(ac,3200,98,.96,.32)
-  sweep(ac,0,.81,.126,'triangle',[145,90,57],.042)
-  for(let i=0;i<6;i++)sweep(ac,i*.102,.102,.067,'triangle',[355,132,44])
+  noise(ac,1780,128,.87,.20)
+  sweep(ac,0,.71,.082,'sine',[102,81,59],.049)
+  for(const delay of [0,.06,.28,.34])sweep(ac,delay,.133,.038,'sine',[136,90,79])
   break
  case 'metal':
   noise(ac,2130,610,.096,.144)
