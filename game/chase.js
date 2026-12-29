@@ -19,7 +19,7 @@ export function pursuit(scene){
   if(faded===on)return
   faded=on
   for(const mat of surfaces){
-   mat.transparent=on;mat.opacity=on?.4:1;mat.needsUpdate=true
+   mat.transparent=on;mat.opacity=on?.82:1;mat.needsUpdate=true
   }
  }
  const chip=document.getElementById('pursuit'),gap=document.getElementById('gap'),bar=document.querySelector('#lead div')
@@ -34,8 +34,8 @@ export function pursuit(scene){
   next=Math.max(next,Math.floor(meters))+500+Math.floor(Math.random()*201)
  }
  function clear(){
-  reward(.79)
-  if(sprint&&++clears>=2){sprint=0;close=0}
+  close=Math.max(0,close-.5)
+  if(sprint&&++clears>=2)sprint=0
  }
  let returning=false,side,lead,close,phase,offset,previous,opening,presence
  function reset(){
@@ -48,7 +48,7 @@ export function pursuit(scene){
   trail.push({m:meters,x,y:y-lift,slide,tilt,lift})
   while(trail.length>2&&trail[1].m<meters-8)trail.shift()
   opening=Math.max(0,opening-dt)
-  close=Math.max(0,close-dt)
+  close=close-dt<1e-9?0:close-dt
   sprint=sprint-dt<1e-9?0:sprint-dt
   if(close||sprint)presence=Math.min(1,presence+dt/.42)
   else if(!opening)presence=Math.max(0,presence-dt*(1+boost*.9)/.94)
@@ -59,17 +59,15 @@ export function pursuit(scene){
   phase+=dt*(10.64+.183*speed+(sprint?2:close?.95:0))
   lead=lerp(lead,sprint?1.48:close?1.19:2.61,1-Math.exp(-dt*((close||sprint)?6.4:2.5)))
  }
- function reward(n){
-  close=Math.max(0,close-n)
- }
- function stumble(shield=false){
-  if((close>0||sprint>0)&&!shield)return true
+ function stumble(saved=false){
+  if((close>0||sprint>0)&&!saved)return true
   opening=0;returning=true
-  close=shield?2.8:4.8
+  close=6
   return false
  }
  function draw(time,meters,x,narrow,hit,cameraZ,cameraX,player){
-  actor.root.visible=presence>0||!!hit
+  const pursuing=!!(sprint||close||hit)
+  actor.root.visible=pursuing||presence>0
   if(warned&&!hit){
    // The countdown uses the pursuit meter, so pickups cannot delay it.
    gap.textContent='SPRINT IN '+(hold&&meters>=next?Math.ceil(hold)+'s':Math.max(1,Math.ceil(next-meters))+' m');previous=''
@@ -81,10 +79,12 @@ export function pursuit(scene){
    return
   }
   const caught=smoothstep(hit,.22,1.05),turn=smoothstep(time,.48,1.11)
-  // Run out through the bottom of the frame, reversing the same path
-  // on a stumble. The exit follows the lens across different screen sizes.
+  // Enter beside the runner, already inside the lens. Only an escape
+  // may carry the pursuer out through the bottom of the screen.
   const weight=smoothstep(presence,0,1)
-  const z=lerp(-.94,lerp(cameraZ-.6,lead,weight),turn)
+  const spacing=Math.min(lead,1.26-.29*(1-narrow))
+  const behind=pursuing?lerp(.52,spacing,weight):lerp(cameraZ-.6,Math.min(lead,1.38),weight)
+  const z=lerp(-.94,behind,turn)
   const ahead=meters-z
   let k=0
   while(k<trail.length-2&&trail[k+1].m<ahead)k++
@@ -95,10 +95,10 @@ export function pursuit(scene){
   const axis=x+(cameraX-x)*z/cameraZ
   const raw=sample('x')+offset
   const dx=axis+side*clamp((raw-axis)*side,1.26,1.5)
-  const blocker=z>0&&turn>.7&&((raw-axis)*side<1.09||Math.abs(sample('x')-x)>.38||z>cameraZ*.54)
-  fade(blocker&&caught<.52)
+  const blocker=z>0&&turn>.7&&Math.abs(sample('x')-x)>.38
+  fade(!hit&&blocker)
   actor.root.position.set(lerp(lerp(x+startX,dx,turn),x+side*1.16,caught),
-   lerp(sample('lift'),player.root.position.y-.12,caught),lerp(z,-.15,caught))
+   lerp(pursuing?Math.max(sample('lift'),player.root.position.y-.35):sample('lift'),player.root.position.y-.12,caught),lerp(z,-.15,caught))
   actor.root.rotation.y=Math.PI*(1-smoothstep(time,.59,1.06))+turn*(.12*offset+sample('tilt')*.07)
   const reach=close?(.67+.24*Math.sin(time*7))*(1-sample('slide')):0
   actor.pose(phase+slowPhase,sample('y')*(1-caught)*weight,sample('slide')*(1-caught),sample('tilt'),false,0,Math.max(reach,caught))
@@ -113,7 +113,7 @@ export function pursuit(scene){
   chip.classList.toggle('close',!!close||!!sprint||!!hit)
   bar.style.transform='scaleX('+(sprint?sprint/5:Math.min(1,value/4))+')'
   chip.style.display=close||sprint||hit?'flex':'none'
-  chip.style.opacity=String(smoothstep(presence,.08,.48))
+  chip.style.opacity=pursuing?'1':'0'
  }
  // Play the escape cue once after a real pursuit, including a very early hit.
  function escaped(){
@@ -121,6 +121,6 @@ export function pursuit(scene){
   returning=false
   return true
  }
- return {advance,reset,draw,slow(dt){slowPhase+=dt*15},get side(){return side},get faded(){return faded},get actor(){return actor},reward,stumble,escaped,schedule,clear,get warning(){return warned},get sprint(){return sprint},get next(){return next},get nearby(){return !!(close||sprint||presence)},get focus(){return smoothstep(presence,0,1)},
+ return {advance,reset,draw,slow(dt){slowPhase+=dt*15},get side(){return side},get faded(){return faded},get actor(){return actor},stumble,escaped,schedule,clear,get warning(){return warned},get sprint(){return sprint},get next(){return next},get nearby(){return !!(close||sprint||presence)},get focus(){return smoothstep(presence,0,1)},
   get visible(){return actor.root.visible},get danger(){return Math.max(close,sprint)}}
 }

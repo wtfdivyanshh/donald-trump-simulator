@@ -9,18 +9,18 @@ Open Trump-Simulator.html in a current browser. The artwork, fonts, sound effect
 - Steer with Left and Right or A and D.
 - Jump striped barriers with Up, W or Space. Slide under blue signs with Down or S. Switch lanes to avoid train fronts, freight crates and vehicles.
 - On Skyline Express, take the teal arrow ramps to reach the roofs. Jump just before a roof ends to follow an arch of coins, or move sideways to a parallel roof. A horn warns of an approaching train. Trains on the two lower tracks are scenery.
-- Press B, double-tap the play area or use the Board button for a skateboard. It adds 8.5% of base speed and absorbs one crash before your coin shield is used. A board save keeps the chase from restarting. The board lasts up to 12 seconds and recharges in 9 seconds. The button shows the time remaining.
+- Press B, double-tap the play area or use the Board button for a skateboard. It adds 8.5% of base speed and absorbs one crash before your coin shield is used. A board or shield save starts six seconds of danger. The board lasts up to 12 seconds and recharges in 9 seconds. The button shows the time remaining.
 - On a touchscreen, swipe in the matching direction. Tap the pause icon or press P or Escape to pause and resume.
 - Both runners appear at the start. Once Trump pulls ahead, the camera moves closer and Obama leaves the frame. A stumble brings him back. He also sprints for five seconds every 500–700 m. A countdown, audio cue and red edge flash warn of a sprint. A sprint due during flight waits until three seconds after landing. Clear two obstacles to end the sprint early.
 - The red meter in the lower left shows the gap during danger. An unshielded hit while it is red ends the run. Clear the danger and the meter disappears.
-- A clean stretch gives you the lead again. Coins and successful jumps or slides shorten the recovery time. Star Rush clears ordinary danger. Periodic sprints have their own clock.
+- Front hits on solid vehicles, trains or freight crates end an unprotected run instantly. Side bumps and missed barriers or signs start six seconds of danger. A clean jump or slide removes 0.5 s. Coins leave the clock unchanged. Periodic sprints have their own clock.
 - Grab the red magnet at 50 m and along later coin trails. It pulls in coins from all lanes for eight seconds. The timer above the board button shows how much time remains.
 - Use the music note on the title or pause screen to control the track separately. The speaker mutes all sound.
 - Collect 40 coins while clear of Obama for a one-hit shield that expires after 20 seconds. All pickups count toward the wallet. The smaller, faint bubble flashes when it charges and when it breaks.
 - Grab the glowing Skyboard near 600 m for seven seconds of flight. Steer through coins, then let the automatic approach choose a lane. Flight freezes the skateboard, recharge and magnet timers. Touchdown starts 1.5 seconds of protection.
 - Both routes are endless. Complete the three optional missions in Shop to earn bonus coins for boards and suits. There are 24 missions. Each completed slot draws from a saved shuffle of the other missions in its tier on the next run. The three goals also appear on the title, pause and results screens.
 - Watch for the car or train direction warning on either route. The opposite outside lane stays clear while a train moves into the center. Jump the red fence and slide under the blue gate.
-- Fill the three chevrons by clearing barriers or signs with jumps and slides. Star Rush lasts 3.2 seconds, adds up to 34% speed, pulls in coins and smashes obstacles. A shield hit resets the chevrons.
+- Fill the three chevrons by clearing barriers or signs with jumps and slides. Star Rush lasts 3.2 seconds, adds up to 34% speed, pulls in coins and smashes barriers and signs only. The course reserves a clear exit lane ahead of expiry. A shield hit resets the chevrons.
 
 Base speed begins at 24 m/s and rises to 38 m/s. A jump on flat ground lasts 0.76 seconds and a slide lasts 0.65 seconds. Skyline Express cycles through a New York-inspired elevated railway, station, suspension bridge and Midtown every 1,024 meters. Capitol Run passes through Capitol Avenue, Liberty Bridge and Blossom Park every 864 meters. The first three rows are consistent, with randomized patterns after that.
 
@@ -38,7 +38,7 @@ Use Node.js 22 or newer. In the game folder, run `npm ci` and `npm run build`. T
 
 Use `npm test` to check the mechanics with a controlled clock, including phone and desktop layouts and 5,600-meter runs on both routes. The suite includes both software and WebGL paths, a complete shop transaction test and a dry run of the 60-second recording. Set CHROME to a Chromium executable if it is installed somewhere other than /usr/bin/chromium. Snapshots go to /tmp.
 
-Run `node spec-test.cjs` for 251 checks of route patterns, jumps, saves, timers and chase rules. Run `node controls-test.cjs` to test swipes, keyboard controls, both orientations, reduced motion and saved preferences.
+Run `node spec-test.cjs` for 253 checks of route patterns, jumps, saves, timers and chase rules. Run `node controls-test.cjs` to test swipes, keyboard controls, both orientations, reduced motion and saved preferences.
 
 Run `node touch-test.cjs` to check the packaged HTML with network access disabled and touch input enabled.
 
@@ -66,11 +66,11 @@ For a real-time benchmark run `node bench.cjs ../Trump-Simulator.html` from the 
 
 The skylines, brick facade and the portrait textures were generated for this project. Only the edited audio from the running-theme clip is included. The project uses Three.js under the MIT license and Anton and Barlow under the SIL Open Font License.
 
-## One-minute recording
+## Recording and collision checks
 
-After building, run `node capture.cjs` in the game folder with Chromium and FFmpeg installed. The script writes Gameplay-master.mp4 in the parent folder, replacing any earlier recording with that name. The recorder plays one continuous Skyline Express run from Play through the results. Scripted inputs steer and jump until late in the run. All scores, pickups and collisions come from play.
+Install Chromium and FFmpeg. Run `npm run capture` for 1920 × 1080, `npm run capture:vertical` for 720 × 1280, or `npm run capture:crashes` for the staged 24-second collision demo. The one-minute recordings use normal-speed excerpts from both routes. Each frame comes from the game at the requested aspect ratio. The recorder samples the 60 Hz clock at 30 fps and renders game audio against the same clock. Output goes into `site/`. Run `npm run preview-video` to refresh the old landscape link.
 
-Every second contains 30 frames from the game's 60 Hz clock. The game audio renders against the same clock in a Web Audio offline context. Set `CHECK=1` to verify the sequence without encoding. Run `npm run preview-video` to compress the master for the website.
+Use `CHECK=1 node capture.cjs` to verify the input sequence without encoding. Add `CRASHES=1` to check all four special encounters. Run `REPORT=../crash-tests.csv node crash-test.cjs` to export contact results from the production update loop. The harness injects all 25 variants into both environments to exercise both route configurations. Use `node visibility-test.cjs` for actual pixel checks in software and WebGL.
 
 ## Phone performance and controls
 

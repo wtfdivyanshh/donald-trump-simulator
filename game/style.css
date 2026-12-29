@@ -228,3 +228,10 @@ h2{font:400 12cqw/1.1 Display;margin:2cqw 0 6cqw;transform:rotate(-3deg);text-sh
 [data-view=paused] #share{display:none}
 @media(max-height:550px) and (orientation:landscape){#endActions{grid-column:2;margin:auto;gap:2cqw}#share{font-size:2.2cqw}}
 @media(max-width:400px){body:not([data-view=run]) .round{width:36px}nav{gap:3px}}
+/* Keep the chase meter and results legible in a landscape phone player. */
+@media(min-aspect-ratio:1.5) and (min-height:560px){
+ #hud{font-size:clamp(24px,4.1vmin,49px)}
+ #toast.alert,#toast.reward{font-size:clamp(30px,5.1vmin,61px)}
+ #card{width:min(65vh,660px)}
+}
+#toast.saved{font-size:clamp(22px,5.6vmin,56px);color:#fff5aa;text-shadow:0 .09em #0a3263,0 0 .5em #09beff}

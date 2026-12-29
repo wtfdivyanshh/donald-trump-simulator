@@ -42,15 +42,22 @@ export function effects(){
   }
   finishWeather(g,w,h,time,hit?{...world.weather,rain:world.weather.rain*.42}:world.weather,reduced)
   const {night,rain}=world.weather
-  if(rain){
+  if(rain&&!hit){
    // Ground streaks follow the vanishing point and stop at train roofs.
    g.save();g.globalCompositeOperation='screen'
    const roofs=world.roofs||[]
+   const other=world.pursuer
+   const span=other?project(other.x,other.y+1.25,other.z):0
+   const otherX=pos.x,otherY=pos.y
    function gleam(xx,yy,z,len,width,color,amount){
     if(z>3||z< -38)return
     const scale=project(xx,yy,z),u=pos.x,v=pos.y
-    if(Math.abs(heroX-u)<radius*.64&&Math.abs(heroY-v)<radius*1.48)return
     project(xx,yy,z-len)
+    // A reflected line can cross a runner even when its first point is clear.
+    function overlaps(x,y,r){
+     return Math.min(u,pos.x)<x+r*.8&&Math.max(u,pos.x)>x-r*.8&&Math.min(v,pos.y)<y+r*1.5&&Math.max(v,pos.y)>y-r*1.5
+    }
+    if(overlaps(heroX,heroY,radius)||other&&overlaps(otherX,otherY,span))return
     g.globalAlpha=rain*amount;g.strokeStyle=color;g.lineWidth=Math.max(.75,width*scale)
     g.beginPath();g.moveTo(u,v);g.lineTo(pos.x,pos.y);g.stroke()
    }
@@ -90,6 +97,7 @@ export function effects(){
   for(const a of items){
    const z=meters-a.d
    if(z>1||z< -42||a.done||!a.m.visible)continue
+   if(a.occluded)continue
    const xx=a.m.position.x
    if(a.type==='magnet'||a.type==='sky'){
     const r=project(xx,a.m.position.y,z)

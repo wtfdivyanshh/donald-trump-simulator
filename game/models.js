@@ -170,6 +170,7 @@ export function runner(scene,rival=false,menu=false){
   root.scale.set(.95,1.045,1)
  }
  weld(jacket)
+ // The foreground pass keeps the two rigs depth-tested against each other.
  const head=group(body,0,1.012,-.063)
  head.scale.setScalar(rival?.555:.534)
  if(rival){
@@ -217,6 +218,9 @@ export function runner(scene,rival=false,menu=false){
  const cast=Array.from({length:4},(_,i)=>shadow(root,.79+i*.104,.89,-.148*(i+1),.087*(i+1)))
  for(const m of cast)m.userData.cast=true
  const board=rival?null:skateboard(root),fins=board&&wings(board)
+ if(!menu)root.traverse(m=>{
+  if(m.isMesh&&!m.material.transparent){m.userData.runner=true;m.layers.set(1)}
+ })
  // Menu-only rig. The slightly delayed forearms follow the shoulder accents.
  function dance(t){
   const beat=t*Math.PI*2*1.94, sway=Math.sin(beat/2),turn=Math.sin(beat/4)
@@ -252,10 +256,11 @@ export function runner(scene,rival=false,menu=false){
   const mix=(a,b)=>a+(b-a)*t
   pivot.position.y=mix(pivot.position.y,1.04+(rival?0:.035*Math.sin(clock*14)))
   pivot.position.z*=1-t;pivot.rotation.z*=1-t;pivot.rotation.y*=1-t
-  body.rotation.set(mix(body.rotation.x,-.04),body.rotation.y*(1-t),mix(body.rotation.z,side*(rival?-.06:.07)))
-  root.rotation.y=mix(root.rotation.y,side*(Math.PI+(rival?.39:-.24)))
-  head.rotation.y=mix(head.rotation.y,side*(rival?.29:-.34)*Math.sin(4*clock))
-  head.rotation.x=mix(head.rotation.x,.07+.14*Math.cos(clock*9))
+  body.rotation.set(mix(body.rotation.x,-.04),body.rotation.y*(1-t),mix(body.rotation.z,side*(rival?0:.07)))
+  root.rotation.y=mix(root.rotation.y,side*(Math.PI+(rival?-.128:.128)))
+  head.rotation.y=mix(head.rotation.y,side*(rival?.08:-.24)*Math.sin(4*clock))
+  head.rotation.x=mix(head.rotation.x,.045+.076*Math.cos(clock*9))
+  if(rival)head.position.set(0,mix(1.072,1.063),mix(-.063,0))
   for(const {s,arm,lower,hip,knee} of limbs){
    arm.rotation.set(mix(arm.rotation.x,.21),0,mix(arm.rotation.z,s*(rival?.16:.75+.14*Math.sin(clock*13))))
    lower.rotation.set(mix(lower.rotation.x,rival?.43:1.18),0,0)
@@ -278,7 +283,8 @@ export function runner(scene,rival=false,menu=false){
   wrist.applyQuaternion(upper.invert())
   lower.quaternion.slerp(new T.Quaternion().setFromUnitVectors(down,wrist),t)
  }
- return {root,body,dance,settle,tag,pose(phase,jump,slide,lean,armor,hit,reach=0,riding=false,flight=0,flying=false){
+ return {root,body,head,dance,settle,tag,pose(phase,jump,slide,lean,armor,hit,reach=0,riding=false,flight=0,flying=false){
+  if(rival)head.position.set(0,1.072,-.063)
   const step=Math.sin(phase),bob=.08*step*step
   pivot.position.set(0,1.02+bob+jump-slide*(.652+bob),-slide*.24)
   body.rotation.x=-.223-.104*jump+slide*1.32;body.rotation.y=step*.216*(1-slide)

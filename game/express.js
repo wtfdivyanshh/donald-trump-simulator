@@ -217,7 +217,7 @@ function coach(){
  return weld(p)
 }
 export function freight(col){
- const root=group(),p=group(root)
+ const root=group(),p=group(root);root.userData.freight=true
  box(p,col,0,1.34,0,2.29,2.6,4.1)
  for(let s of sides){
   for(let i=-4;i<=4;i++)box(p,col,1.126*s,1.34,i*.435,.155,2.41,.135)

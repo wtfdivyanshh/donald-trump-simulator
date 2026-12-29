@@ -4,23 +4,28 @@
 
 ![Donald Trump Simulator title screen with the dancing runner and the US Capitol](media/title.jpg)
 
-A fictional 3D endless runner built with Three.js. Play as Donald Trump and try to outrun Barack Obama. Obama closes in after a mistake. Scheduled sprints are 500–700 meters apart unless a flight delays one. An unprotected hit while the meter is red ends the run. Clear two obstacles to escape a sprint early.
+A fictional 3D endless runner built with Three.js. Play as Donald Trump and try to outrun Barack Obama. **A head-on hit with a train, vehicle or crate ends your run immediately.** A skateboard or a charged shield can each save you once. A save slows you down and brings Obama close.
+
+A side bump, missed barrier or sign starts a six-second chase. A second unprotected mistake during that time ends the run. Each clean obstacle clear removes half a second. Coins only add to your score and wallet during a chase. Watch for scheduled sprints every 500–700 m. An unprotected collision during a sprint ends the run. Two clean clears end the sprint early.
 
 ## Gameplay
 
-[![The rain chase and shoulder tap on Skyline Express. Watch with sound.](media/final-run.gif)](https://wtfdivyanshh.github.io/donald-trump-simulator/gameplay.mp4)
+[![Download video 16:9](media/download-16x9.svg)](https://github.com/wtfdivyanshh/donald-trump-simulator/releases/download/gameplay-hd/trump-simulator-16x9.mp4) [![Download video 9:16](media/download-9x16.svg)](https://github.com/wtfdivyanshh/donald-trump-simulator/releases/download/gameplay-hd/trump-simulator-9x16.mp4)
 
-The [60-second recording](site/gameplay.mp4) follows one continuous Skyline Express run. Scripted inputs drive the game at normal speed. The distance, coins, camera, music and score come from the game.
+The 60-second videos show gameplay recorded separately in landscape and portrait. Watch the night sprint and train roofs on Skyline Express, the Skyboard at 0:22, Capitol Run at 0:30 and the rain, catch and results from 0:52.
 
-| Time | What to watch for |
+[![A barrier trip starts the chase. A missed sign ends it.](media/crash-rules.gif)](https://wtfdivyanshh.github.io/donald-trump-simulator/trump-simulator-crashes.mp4)
+
+[Watch the 24-second crash demo](https://wtfdivyanshh.github.io/donald-trump-simulator/trump-simulator-crashes.mp4) · [Download the demo](https://github.com/wtfdivyanshh/donald-trump-simulator/releases/download/gameplay-hd/trump-simulator-crashes.mp4) · [Filter all 2,100 contact tests](https://wtfdivyanshh.github.io/donald-trump-simulator/crash-tests.html) · [CSV](crash-tests.csv)
+
+| Time | Encounter |
 | --- | --- |
-| 0:00 | Four controls appear one at a time on the first run. |
-| 0:06 | The first mission pays out. |
-| 0:19 | The Skyboard lifts Trump above the trains. |
-| 0:28 | A warning signals Obama's sprint at night. |
-| 0:49 | Rain starts falling on the rails. |
-| 0:54 | Obama catches up for a slow-motion shoulder tap. |
-| 0:56 | Listen for the ending tune and the softer menu loop as the results appear. |
+| 0:02 | A top-speed train impact stops Trump at 38 m/s. |
+| 0:09 | Star Rush is active when Trump hits the ambulance. |
+| 0:14 | The skateboard breaks on impact and Obama closes in. |
+| 0:18–0:20 | Trump trips over a barrier, then misses a sign during the chase. |
+
+The recorder sets up the encounters and sends game inputs. The running game handles collisions, saves, camera movement, scoring and sound.
 
 ## Play
 
@@ -40,7 +45,7 @@ The run starts at 24 m/s and builds to 38 m/s before boosts. Follow the gold coi
 
 Tap a route or open the shop to hear the menu music. A percussion layer joins the running track during danger. Use the **music note** on the title or pause screen to toggle music. The speaker controls all sound.
 
-A board absorbs one hit. **40 coins** charge a one-hit shield. The countdown lasts 20 seconds. When it runs out or absorbs a hit, the meter resets to 0/40. During a chase, coins still go into your wallet while the shield meter stays frozen. Clear three obstacles with timed jumps and slides to trigger Star Rush.
+A board absorbs one hit. **40 coins** charge a one-hit shield. The countdown lasts 20 seconds. When it runs out or absorbs a hit, the meter resets to 0/40. During a chase, coins still go into your wallet while the shield meter stays frozen. Clear three obstacles with timed jumps and slides to trigger Star Rush. It smashes barriers and signs only. Stay on a safe path around solid obstacles or use the ramps to reach the roofs.
 
 Look for the glowing **Skyboard** near 600 m. Steer along the airborne coins. The board picks a safe landing lane and gives you 1.5 seconds of protection. Board, recharge and magnet timers pause during flight. A scheduled sprint waits until at least three seconds after touchdown. Watch for a horn and an arrow before a train or car changes lanes. Jump the red fences and slide under the blue gates. The sky cycles from sunset through night, rain and morning every four kilometers.
 
@@ -93,9 +98,9 @@ Your runner will start at 16 meters per second and reach 26 after 1,000 meters. 
 
 ### Record and share
 
-With Chromium and FFmpeg installed, run `npm test` and `npm run capture` from the game directory. Set `CHROME` to your Chromium executable if it lives outside `/usr/bin/chromium`. The capture creates `Gameplay-master.mp4` at the project root. Run `npm run preview-video` in the same game directory to make a smaller copy in `site/gameplay.mp4` for sharing.
+With Chromium and FFmpeg installed, run `npm test` and `npm run capture` from the game directory. Set `CHROME` to your Chromium executable if it lives outside `/usr/bin/chromium`. Use `npm run capture:vertical` and `npm run capture:crashes` for the other two videos. They write MP4s to `site/`. Run `npm run preview-video` to refresh the legacy `gameplay.mp4` link.
 
-For a free Cloudflare Pages address, choose **Workers & Pages → Create application → Pages → Direct Upload** in the Cloudflare dashboard. Choose a unique project name and upload the contents of `site/` with `index.html` at the top level. Cloudflare shows the assigned `pages.dev` URL after deployment. Change `gameURL` in `game/main.js` to your published URL and rebuild. Update the video links and screenshots in your fork before sharing it.
+For a free Cloudflare Pages address, choose **Workers & Pages → Create application → Pages → Direct Upload** in the Cloudflare dashboard. Choose a unique project name and upload just `site/index.html` as the top-level file. Host large videos separately on GitHub Releases. Cloudflare shows the assigned `pages.dev` URL after deployment. Change `gameURL` in `game/main.js` to your published URL and rebuild. Update the video links and screenshots in your fork before sharing it.
 
 [Game specification review](SPEC-CHECK.md) · [Technical notes, recording instructions and credits](game/README.md) · [Railway design notes](game/Rail-Notes.md)
 

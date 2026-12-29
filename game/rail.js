@@ -91,7 +91,9 @@ export function railway(scene,add,cue){
    const body=models[color].clone()
    body.position.z=-start-(i+.5)*car;root.add(body)
   }
-  trains.push({l,from,d,drive,root,start,length:start+n*car})
+  const t={l,from,d,drive,root,start,length:start+n*car}
+  trains.push(t)
+  return t
  }
  function section(d){
   // Overlapping roofs allow a lateral crossing instead of jumping the gap.
@@ -121,6 +123,14 @@ export function railway(scene,add,cue){
   }
   trains=trains.filter(t=>!t.done)
  }
+ // Protect the exit lane by leaving space in the course. Never turn
+ // off collision checks or remove a ramp supporting the runner.
+ function runway(l,start,end){
+  trains=trains.filter(t=>{
+   if(t.start||t.l!==l&&t.from!==l||t.d<start||t.d>end)return true
+   scene.remove(t.root);return false
+  })
+ }
  function advance(m,x,y,impact){
   warning=''
   sections=sections.filter(s=>m<s.end)
@@ -149,12 +159,18 @@ export function railway(scene,add,cue){
      t.pass=true
     }
    }
-   if(z<0||z>t.length||Math.abs(t.l*span-x)>span/2)continue
+   if(z<0||z>t.length)continue
+   // The first longitudinal crossing is a nose hit. Entering the lane
+   // later alongside a car is a side contact, even on a moving consist.
+   const contact=t.pastFront?'side':'front'
+   t.pastFront=true
+   if(Math.abs(t.root.position.x-x)>=span/2)continue
    const h=t.start?deck*Math.min(1,z/t.start):deck
-   if(y>=h-.19)floor=Math.max(floor,h)
+   if(y>=h-(t.start&&z<t.start+1?.19:.055))floor=Math.max(floor,h)
    else{
-    // Clear the struck consist once so its trailing cars cannot hit twice.
-    impact('train');scene.remove(t.root);t.done=true
+    const result=impact('train',contact,t.l)
+    if(result==='caught')break
+    if(result!=='bounce'){scene.remove(t.root);t.done=true}
    }
   }
   trains=trains.filter(t=>!t.done)
@@ -176,5 +192,5 @@ export function railway(scene,add,cue){
   })
   warning=''
  }
- return {props:[...models,slope],train,section,advance,lights,reset,reserve,clearView,get warning(){return warning},get latest(){return sections.at(-1)},get upcoming(){return sections[0]}}
+ return {props:[...models,slope],train,section,advance,lights,reset,reserve,runway,clearView,get warning(){return warning},get latest(){return sections.at(-1)},get upcoming(){return sections[0]}}
 }

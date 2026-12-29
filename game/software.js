@@ -9,14 +9,16 @@ export function softwareRenderer(){
  let night=0,overlay
  // A bounded cache shared by cloned meshes. Retain the JS path on browsers
  // that block WebAssembly, and for unusually large geometry.
+ // Native 1080p captures need a larger depth plane than mobile screens.
+ const capacity=Math.max(1000000,Math.min(2073600,innerWidth*innerHeight))
  let wasm,buffer,base,ptr,matrixData,shading
  try{
   const bytes=Uint8Array.from(atob(document.getElementById('raster').textContent),c=>c.charCodeAt(0))
   const api=new WebAssembly.Instance(new WebAssembly.Module(bytes)).exports
-  api.memory.grow(840)
+  api.memory.grow(840+Math.ceil((capacity-1000000)/8192))
   buffer=api.memory.buffer
   base=Number(api.__heap_base);matrixData=new Float32Array(buffer,base,28)
-  base+=112;ptr=base+8000000
+  base+=112;ptr=base+capacity*8
   shading=new Float32Array(buffer,ptr,5*128);ptr+=shading.byteLength;wasm=api
  }catch{}
  const frustum=new T.Frustum()
@@ -109,7 +111,7 @@ export function softwareRenderer(){
   if(m.userData.front&&m.matrixWorld.elements[10]>.459&&m.matrixWorld.elements[14]<6.5)return
   const litWindow=material.userData.lit
   if(litWindow&&!material.visible)return
-  if((material.transparent&&!litWindow&&!m.userData.pursuer)||(material.map&&!m.userData.portrait)||!g.attributes.normal)return
+  if((material.transparent&&!litWindow&&!m.userData.coin&&!m.userData.pursuer)||(material.map&&!m.userData.portrait)||!g.attributes.normal)return
   const mw=m.matrixWorld,dist=-mw.elements[14]
   if(dist>78||dist< -14)return
   if(w*h<210000&&dist>56&&!m.userData.coin&&!material.userData.district)return
@@ -118,7 +120,7 @@ export function softwareRenderer(){
   const cached=get((lod||w*h<210000&&m.userData.portrait)&&lowDetail.get(g)||g,material),{v,ind,colored}=cached
   const col=colored&&!material.userData.district?color.setRGB(1,1,1):color.copy(material.color).convertLinearToSRGB()
   const matrix=mat.multiplyMatrices(vp,mw).elements,n=norm.getNormalMatrix(mw).elements
-  if(cached.vertices&&w*h<=1000000){
+  if(cached.vertices&&w*h<=capacity){
    matrixData.set(matrix);matrixData.set(n,16);col.toArray(matrixData,25)
    const flags=+colored|(m.userData.coin?2:0)|(m.userData.portrait?4:0)|(litWindow?8:0)|(material.userData.district?16:0)
    const fog=Math.min(.96,Math.max(0,(dist-8)/79))
@@ -170,7 +172,7 @@ export function softwareRenderer(){
  }
  const cache=new WeakMap(),addresses=new WeakMap()
  function upload(src){
-  if(!wasm||w*h>1000000)return 0
+  if(!wasm||w*h>capacity)return 0
   if(addresses.has(src))return addresses.get(src)
   if(ptr+src.byteLength>buffer.byteLength)return 0
   const start=ptr
@@ -322,15 +324,15 @@ export function softwareRenderer(){
  return {domElement,software:true,info,warm,setPixelRatio(r){ratio=r},
  setSize(x,y){
   domElement.width=w=Math.round(x*ratio);domElement.height=h=Math.round(y*ratio)
-  if(wasm&&w*h<=1000000){
+  if(wasm&&w*h<=capacity){
    frame=new ImageData(new Uint8ClampedArray(buffer,base,w*h*4),w,h)
-   pixels=new Uint32Array(buffer,base,w*h);depth=new Float32Array(buffer,base+4000000,w*h)
+   pixels=new Uint32Array(buffer,base,w*h);depth=new Float32Array(buffer,base+capacity*4,w*h)
    wasm.setup(w,h,pixels.byteOffset,depth.byteOffset)
   }else{
    frame=ctx.createImageData(w,h);pixels=new Uint32Array(frame.data.buffer);depth=new Float32Array(w*h)
   }
  },
- render(scene,camera){
+ render(scene,camera,foreground=false){
   night=scene.userData.weather?.night||0
   scene.updateMatrixWorld();camera.updateMatrixWorld()
   vp.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse)
@@ -342,21 +344,30 @@ export function softwareRenderer(){
    if(m.isMesh&&m.material.transparent&&m.material.map&&!m.userData.portrait)shadows.push(m)})
   if(scene.userData.road)road(camera,scene,shadows)
   if(scene.userData.walls)sides(camera,scene.userData.walls)
-  const fade=[]
+  const actors=[],fade=[],coins=[]
   scene.traverseVisible(m=>{if(m.isMesh){
-   if(m.userData.pursuer&&m.material.opacity<1)fade.push(m)
+   if(m.userData.coin&&m.material.transparent)coins.push(m)
+   else if(m.userData.pursuer&&m.material.opacity<1)fade.push(m)
+   else if(foreground&&m.userData.runner)actors.push(m)
    else draw(m)
   }})
-  if(fade.length){
-   ctx.putImageData(frame,0,0)
-   pixels.fill(0)
-   for(const m of fade)draw(m)
-   if(!overlay||overlay.width!==w||overlay.height!==h)overlay=new OffscreenCanvas(w,h)
-   overlay.getContext('2d').putImageData(frame,0,0)
-   ctx.globalAlpha=.4;ctx.drawImage(overlay,0,0);ctx.globalAlpha=1
+  if(foreground){
+   depth.fill(0)
+   for(const m of actors)draw(m)
   }
   for(const m of shadows)roofContact(camera,m)
-  if(!fade.length)ctx.putImageData(frame,0,0)
+  ctx.putImageData(frame,0,0)
+  function composite(meshes,alpha){
+   pixels.fill(0)
+   for(const m of meshes)draw(m)
+   if(!overlay||overlay.width!==w||overlay.height!==h){
+    overlay=document.createElement('canvas');overlay.width=w;overlay.height=h
+   }
+   overlay.getContext('2d').putImageData(frame,0,0)
+   ctx.globalAlpha=alpha;ctx.drawImage(overlay,0,0);ctx.globalAlpha=1
+  }
+  if(fade.length)composite(fade,Math.max(.4,fade[0].material.opacity))
+  if(coins.length)composite(coins,.18)
   if(shell)shield(shell,camera)
  }}
 }

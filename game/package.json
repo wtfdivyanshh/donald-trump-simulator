@@ -3,10 +3,12 @@
   "version": "1.0.0",
   "description": "Three.js rail and street runner with a stylized American city setting.",
   "scripts": {
-    "preview-video": "ffmpeg -v error -y -i ../Gameplay-master.mp4 -c:v libx264 -threads 2 -preset veryfast -b:v 2640k -maxrate 2900k -bufsize 4200k -pix_fmt yuv420p -c:a copy -movflags +faststart ../site/gameplay.mp4",
+    "preview-video": "cp ../site/trump-simulator-16x9.mp4 ../site/gameplay.mp4",
     "capture": "npm run build && node capture.cjs",
     "test": "npm run build && node test-all.cjs",
-    "build": "node build.cjs"
+    "build": "node build.cjs",
+    "capture:vertical": "npm run build && VERTICAL=1 node capture.cjs",
+    "capture:crashes": "npm run build && CRASHES=1 node capture.cjs"
   },
   "type": "commonjs",
   "dependencies": {

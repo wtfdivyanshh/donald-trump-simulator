@@ -1,0 +1,2101 @@
+Route,FPS,Obstacle,Condition,Approach m/s,Contact,Expected,Observed,Result
+Skyline Express,30,Red train (static),Base,24,Front,Catch,Catch,PASS
+Skyline Express,30,Red train (static),Base,24,Side,Close,Close,PASS
+Skyline Express,30,Red train (static),Base,24,Roof,Roof,Roof,PASS
+Skyline Express,30,Red train (static),Top,38,Front,Catch,Catch,PASS
+Skyline Express,30,Red train (static),Top,38,Side,Close,Close,PASS
+Skyline Express,30,Red train (static),Top,38,Roof,Roof,Roof,PASS
+Skyline Express,30,Red train (static),Board,41.23,Front,Board save,Board save,PASS
+Skyline Express,30,Red train (static),Board,41.23,Side,Board save,Board save,PASS
+Skyline Express,30,Red train (static),Board,41.23,Roof,Roof,Roof,PASS
+Skyline Express,30,Red train (static),Rush,50.92,Front,Catch,Catch,PASS
+Skyline Express,30,Red train (static),Rush,50.92,Side,Close,Close,PASS
+Skyline Express,30,Red train (static),Rush,50.92,Roof,Roof,Roof,PASS
+Skyline Express,30,Red train (static),Shield,38,Front,Shield save,Shield save,PASS
+Skyline Express,30,Red train (static),Shield,38,Side,Shield save,Shield save,PASS
+Skyline Express,30,Red train (static),Shield,38,Roof,Roof,Roof,PASS
+Skyline Express,30,Red train (static),Rush + Board,54.15,Front,Board save,Board save,PASS
+Skyline Express,30,Red train (static),Rush + Board,54.15,Side,Board save,Board save,PASS
+Skyline Express,30,Red train (static),Rush + Board,54.15,Roof,Roof,Roof,PASS
+Skyline Express,30,Red train (static),Rush + Shield,50.92,Front,Shield save,Shield save,PASS
+Skyline Express,30,Red train (static),Rush + Shield,50.92,Side,Shield save,Shield save,PASS
+Skyline Express,30,Red train (static),Rush + Shield,50.92,Roof,Roof,Roof,PASS
+Skyline Express,30,Red train (moving),Base,24,Front,Catch,Catch,PASS
+Skyline Express,30,Red train (moving),Base,24,Side,Close,Close,PASS
+Skyline Express,30,Red train (moving),Base,24,Roof,Roof,Roof,PASS
+Skyline Express,30,Red train (moving),Top,38,Front,Catch,Catch,PASS
+Skyline Express,30,Red train (moving),Top,38,Side,Close,Close,PASS
+Skyline Express,30,Red train (moving),Top,38,Roof,Roof,Roof,PASS
+Skyline Express,30,Red train (moving),Board,41.23,Front,Board save,Board save,PASS
+Skyline Express,30,Red train (moving),Board,41.23,Side,Board save,Board save,PASS
+Skyline Express,30,Red train (moving),Board,41.23,Roof,Roof,Roof,PASS
+Skyline Express,30,Red train (moving),Rush,50.92,Front,Catch,Catch,PASS
+Skyline Express,30,Red train (moving),Rush,50.92,Side,Close,Close,PASS
+Skyline Express,30,Red train (moving),Rush,50.92,Roof,Roof,Roof,PASS
+Skyline Express,30,Red train (moving),Shield,38,Front,Shield save,Shield save,PASS
+Skyline Express,30,Red train (moving),Shield,38,Side,Shield save,Shield save,PASS
+Skyline Express,30,Red train (moving),Shield,38,Roof,Roof,Roof,PASS
+Skyline Express,30,Red train (moving),Rush + Board,54.15,Front,Board save,Board save,PASS
+Skyline Express,30,Red train (moving),Rush + Board,54.15,Side,Board save,Board save,PASS
+Skyline Express,30,Red train (moving),Rush + Board,54.15,Roof,Roof,Roof,PASS
+Skyline Express,30,Red train (moving),Rush + Shield,50.92,Front,Shield save,Shield save,PASS
+Skyline Express,30,Red train (moving),Rush + Shield,50.92,Side,Shield save,Shield save,PASS
+Skyline Express,30,Red train (moving),Rush + Shield,50.92,Roof,Roof,Roof,PASS
+Skyline Express,30,Blue train (static),Base,24,Front,Catch,Catch,PASS
+Skyline Express,30,Blue train (static),Base,24,Side,Close,Close,PASS
+Skyline Express,30,Blue train (static),Base,24,Roof,Roof,Roof,PASS
+Skyline Express,30,Blue train (static),Top,38,Front,Catch,Catch,PASS
+Skyline Express,30,Blue train (static),Top,38,Side,Close,Close,PASS
+Skyline Express,30,Blue train (static),Top,38,Roof,Roof,Roof,PASS
+Skyline Express,30,Blue train (static),Board,41.23,Front,Board save,Board save,PASS
+Skyline Express,30,Blue train (static),Board,41.23,Side,Board save,Board save,PASS
+Skyline Express,30,Blue train (static),Board,41.23,Roof,Roof,Roof,PASS
+Skyline Express,30,Blue train (static),Rush,50.92,Front,Catch,Catch,PASS
+Skyline Express,30,Blue train (static),Rush,50.92,Side,Close,Close,PASS
+Skyline Express,30,Blue train (static),Rush,50.92,Roof,Roof,Roof,PASS
+Skyline Express,30,Blue train (static),Shield,38,Front,Shield save,Shield save,PASS
+Skyline Express,30,Blue train (static),Shield,38,Side,Shield save,Shield save,PASS
+Skyline Express,30,Blue train (static),Shield,38,Roof,Roof,Roof,PASS
+Skyline Express,30,Blue train (static),Rush + Board,54.15,Front,Board save,Board save,PASS
+Skyline Express,30,Blue train (static),Rush + Board,54.15,Side,Board save,Board save,PASS
+Skyline Express,30,Blue train (static),Rush + Board,54.15,Roof,Roof,Roof,PASS
+Skyline Express,30,Blue train (static),Rush + Shield,50.92,Front,Shield save,Shield save,PASS
+Skyline Express,30,Blue train (static),Rush + Shield,50.92,Side,Shield save,Shield save,PASS
+Skyline Express,30,Blue train (static),Rush + Shield,50.92,Roof,Roof,Roof,PASS
+Skyline Express,30,Blue train (moving),Base,24,Front,Catch,Catch,PASS
+Skyline Express,30,Blue train (moving),Base,24,Side,Close,Close,PASS
+Skyline Express,30,Blue train (moving),Base,24,Roof,Roof,Roof,PASS
+Skyline Express,30,Blue train (moving),Top,38,Front,Catch,Catch,PASS
+Skyline Express,30,Blue train (moving),Top,38,Side,Close,Close,PASS
+Skyline Express,30,Blue train (moving),Top,38,Roof,Roof,Roof,PASS
+Skyline Express,30,Blue train (moving),Board,41.23,Front,Board save,Board save,PASS
+Skyline Express,30,Blue train (moving),Board,41.23,Side,Board save,Board save,PASS
+Skyline Express,30,Blue train (moving),Board,41.23,Roof,Roof,Roof,PASS
+Skyline Express,30,Blue train (moving),Rush,50.92,Front,Catch,Catch,PASS
+Skyline Express,30,Blue train (moving),Rush,50.92,Side,Close,Close,PASS
+Skyline Express,30,Blue train (moving),Rush,50.92,Roof,Roof,Roof,PASS
+Skyline Express,30,Blue train (moving),Shield,38,Front,Shield save,Shield save,PASS
+Skyline Express,30,Blue train (moving),Shield,38,Side,Shield save,Shield save,PASS
+Skyline Express,30,Blue train (moving),Shield,38,Roof,Roof,Roof,PASS
+Skyline Express,30,Blue train (moving),Rush + Board,54.15,Front,Board save,Board save,PASS
+Skyline Express,30,Blue train (moving),Rush + Board,54.15,Side,Board save,Board save,PASS
+Skyline Express,30,Blue train (moving),Rush + Board,54.15,Roof,Roof,Roof,PASS
+Skyline Express,30,Blue train (moving),Rush + Shield,50.92,Front,Shield save,Shield save,PASS
+Skyline Express,30,Blue train (moving),Rush + Shield,50.92,Side,Shield save,Shield save,PASS
+Skyline Express,30,Blue train (moving),Rush + Shield,50.92,Roof,Roof,Roof,PASS
+Skyline Express,30,Teal train (static),Base,24,Front,Catch,Catch,PASS
+Skyline Express,30,Teal train (static),Base,24,Side,Close,Close,PASS
+Skyline Express,30,Teal train (static),Base,24,Roof,Roof,Roof,PASS
+Skyline Express,30,Teal train (static),Top,38,Front,Catch,Catch,PASS
+Skyline Express,30,Teal train (static),Top,38,Side,Close,Close,PASS
+Skyline Express,30,Teal train (static),Top,38,Roof,Roof,Roof,PASS
+Skyline Express,30,Teal train (static),Board,41.23,Front,Board save,Board save,PASS
+Skyline Express,30,Teal train (static),Board,41.23,Side,Board save,Board save,PASS
+Skyline Express,30,Teal train (static),Board,41.23,Roof,Roof,Roof,PASS
+Skyline Express,30,Teal train (static),Rush,50.92,Front,Catch,Catch,PASS
+Skyline Express,30,Teal train (static),Rush,50.92,Side,Close,Close,PASS
+Skyline Express,30,Teal train (static),Rush,50.92,Roof,Roof,Roof,PASS
+Skyline Express,30,Teal train (static),Shield,38,Front,Shield save,Shield save,PASS
+Skyline Express,30,Teal train (static),Shield,38,Side,Shield save,Shield save,PASS
+Skyline Express,30,Teal train (static),Shield,38,Roof,Roof,Roof,PASS
+Skyline Express,30,Teal train (static),Rush + Board,54.15,Front,Board save,Board save,PASS
+Skyline Express,30,Teal train (static),Rush + Board,54.15,Side,Board save,Board save,PASS
+Skyline Express,30,Teal train (static),Rush + Board,54.15,Roof,Roof,Roof,PASS
+Skyline Express,30,Teal train (static),Rush + Shield,50.92,Front,Shield save,Shield save,PASS
+Skyline Express,30,Teal train (static),Rush + Shield,50.92,Side,Shield save,Shield save,PASS
+Skyline Express,30,Teal train (static),Rush + Shield,50.92,Roof,Roof,Roof,PASS
+Skyline Express,30,Teal train (moving),Base,24,Front,Catch,Catch,PASS
+Skyline Express,30,Teal train (moving),Base,24,Side,Close,Close,PASS
+Skyline Express,30,Teal train (moving),Base,24,Roof,Roof,Roof,PASS
+Skyline Express,30,Teal train (moving),Top,38,Front,Catch,Catch,PASS
+Skyline Express,30,Teal train (moving),Top,38,Side,Close,Close,PASS
+Skyline Express,30,Teal train (moving),Top,38,Roof,Roof,Roof,PASS
+Skyline Express,30,Teal train (moving),Board,41.23,Front,Board save,Board save,PASS
+Skyline Express,30,Teal train (moving),Board,41.23,Side,Board save,Board save,PASS
+Skyline Express,30,Teal train (moving),Board,41.23,Roof,Roof,Roof,PASS
+Skyline Express,30,Teal train (moving),Rush,50.92,Front,Catch,Catch,PASS
+Skyline Express,30,Teal train (moving),Rush,50.92,Side,Close,Close,PASS
+Skyline Express,30,Teal train (moving),Rush,50.92,Roof,Roof,Roof,PASS
+Skyline Express,30,Teal train (moving),Shield,38,Front,Shield save,Shield save,PASS
+Skyline Express,30,Teal train (moving),Shield,38,Side,Shield save,Shield save,PASS
+Skyline Express,30,Teal train (moving),Shield,38,Roof,Roof,Roof,PASS
+Skyline Express,30,Teal train (moving),Rush + Board,54.15,Front,Board save,Board save,PASS
+Skyline Express,30,Teal train (moving),Rush + Board,54.15,Side,Board save,Board save,PASS
+Skyline Express,30,Teal train (moving),Rush + Board,54.15,Roof,Roof,Roof,PASS
+Skyline Express,30,Teal train (moving),Rush + Shield,50.92,Front,Shield save,Shield save,PASS
+Skyline Express,30,Teal train (moving),Rush + Shield,50.92,Side,Shield save,Shield save,PASS
+Skyline Express,30,Teal train (moving),Rush + Shield,50.92,Roof,Roof,Roof,PASS
+Skyline Express,30,Orange train (static),Base,24,Front,Catch,Catch,PASS
+Skyline Express,30,Orange train (static),Base,24,Side,Close,Close,PASS
+Skyline Express,30,Orange train (static),Base,24,Roof,Roof,Roof,PASS
+Skyline Express,30,Orange train (static),Top,38,Front,Catch,Catch,PASS
+Skyline Express,30,Orange train (static),Top,38,Side,Close,Close,PASS
+Skyline Express,30,Orange train (static),Top,38,Roof,Roof,Roof,PASS
+Skyline Express,30,Orange train (static),Board,41.23,Front,Board save,Board save,PASS
+Skyline Express,30,Orange train (static),Board,41.23,Side,Board save,Board save,PASS
+Skyline Express,30,Orange train (static),Board,41.23,Roof,Roof,Roof,PASS
+Skyline Express,30,Orange train (static),Rush,50.92,Front,Catch,Catch,PASS
+Skyline Express,30,Orange train (static),Rush,50.92,Side,Close,Close,PASS
+Skyline Express,30,Orange train (static),Rush,50.92,Roof,Roof,Roof,PASS
+Skyline Express,30,Orange train (static),Shield,38,Front,Shield save,Shield save,PASS
+Skyline Express,30,Orange train (static),Shield,38,Side,Shield save,Shield save,PASS
+Skyline Express,30,Orange train (static),Shield,38,Roof,Roof,Roof,PASS
+Skyline Express,30,Orange train (static),Rush + Board,54.15,Front,Board save,Board save,PASS
+Skyline Express,30,Orange train (static),Rush + Board,54.15,Side,Board save,Board save,PASS
+Skyline Express,30,Orange train (static),Rush + Board,54.15,Roof,Roof,Roof,PASS
+Skyline Express,30,Orange train (static),Rush + Shield,50.92,Front,Shield save,Shield save,PASS
+Skyline Express,30,Orange train (static),Rush + Shield,50.92,Side,Shield save,Shield save,PASS
+Skyline Express,30,Orange train (static),Rush + Shield,50.92,Roof,Roof,Roof,PASS
+Skyline Express,30,Orange train (moving),Base,24,Front,Catch,Catch,PASS
+Skyline Express,30,Orange train (moving),Base,24,Side,Close,Close,PASS
+Skyline Express,30,Orange train (moving),Base,24,Roof,Roof,Roof,PASS
+Skyline Express,30,Orange train (moving),Top,38,Front,Catch,Catch,PASS
+Skyline Express,30,Orange train (moving),Top,38,Side,Close,Close,PASS
+Skyline Express,30,Orange train (moving),Top,38,Roof,Roof,Roof,PASS
+Skyline Express,30,Orange train (moving),Board,41.23,Front,Board save,Board save,PASS
+Skyline Express,30,Orange train (moving),Board,41.23,Side,Board save,Board save,PASS
+Skyline Express,30,Orange train (moving),Board,41.23,Roof,Roof,Roof,PASS
+Skyline Express,30,Orange train (moving),Rush,50.92,Front,Catch,Catch,PASS
+Skyline Express,30,Orange train (moving),Rush,50.92,Side,Close,Close,PASS
+Skyline Express,30,Orange train (moving),Rush,50.92,Roof,Roof,Roof,PASS
+Skyline Express,30,Orange train (moving),Shield,38,Front,Shield save,Shield save,PASS
+Skyline Express,30,Orange train (moving),Shield,38,Side,Shield save,Shield save,PASS
+Skyline Express,30,Orange train (moving),Shield,38,Roof,Roof,Roof,PASS
+Skyline Express,30,Orange train (moving),Rush + Board,54.15,Front,Board save,Board save,PASS
+Skyline Express,30,Orange train (moving),Rush + Board,54.15,Side,Board save,Board save,PASS
+Skyline Express,30,Orange train (moving),Rush + Board,54.15,Roof,Roof,Roof,PASS
+Skyline Express,30,Orange train (moving),Rush + Shield,50.92,Front,Shield save,Shield save,PASS
+Skyline Express,30,Orange train (moving),Rush + Shield,50.92,Side,Shield save,Shield save,PASS
+Skyline Express,30,Orange train (moving),Rush + Shield,50.92,Roof,Roof,Roof,PASS
+Skyline Express,30,Orange train (switch),Base,24,Front,Catch,Catch,PASS
+Skyline Express,30,Orange train (switch),Base,24,Side,Close,Close,PASS
+Skyline Express,30,Orange train (switch),Base,24,Roof,Roof,Roof,PASS
+Skyline Express,30,Orange train (switch),Top,38,Front,Catch,Catch,PASS
+Skyline Express,30,Orange train (switch),Top,38,Side,Close,Close,PASS
+Skyline Express,30,Orange train (switch),Top,38,Roof,Roof,Roof,PASS
+Skyline Express,30,Orange train (switch),Board,41.23,Front,Board save,Board save,PASS
+Skyline Express,30,Orange train (switch),Board,41.23,Side,Board save,Board save,PASS
+Skyline Express,30,Orange train (switch),Board,41.23,Roof,Roof,Roof,PASS
+Skyline Express,30,Orange train (switch),Rush,50.92,Front,Catch,Catch,PASS
+Skyline Express,30,Orange train (switch),Rush,50.92,Side,Close,Close,PASS
+Skyline Express,30,Orange train (switch),Rush,50.92,Roof,Roof,Roof,PASS
+Skyline Express,30,Orange train (switch),Shield,38,Front,Shield save,Shield save,PASS
+Skyline Express,30,Orange train (switch),Shield,38,Side,Shield save,Shield save,PASS
+Skyline Express,30,Orange train (switch),Shield,38,Roof,Roof,Roof,PASS
+Skyline Express,30,Orange train (switch),Rush + Board,54.15,Front,Board save,Board save,PASS
+Skyline Express,30,Orange train (switch),Rush + Board,54.15,Side,Board save,Board save,PASS
+Skyline Express,30,Orange train (switch),Rush + Board,54.15,Roof,Roof,Roof,PASS
+Skyline Express,30,Orange train (switch),Rush + Shield,50.92,Front,Shield save,Shield save,PASS
+Skyline Express,30,Orange train (switch),Rush + Shield,50.92,Side,Shield save,Shield save,PASS
+Skyline Express,30,Orange train (switch),Rush + Shield,50.92,Roof,Roof,Roof,PASS
+Skyline Express,30,Purple train (static),Base,24,Front,Catch,Catch,PASS
+Skyline Express,30,Purple train (static),Base,24,Side,Close,Close,PASS
+Skyline Express,30,Purple train (static),Base,24,Roof,Roof,Roof,PASS
+Skyline Express,30,Purple train (static),Top,38,Front,Catch,Catch,PASS
+Skyline Express,30,Purple train (static),Top,38,Side,Close,Close,PASS
+Skyline Express,30,Purple train (static),Top,38,Roof,Roof,Roof,PASS
+Skyline Express,30,Purple train (static),Board,41.23,Front,Board save,Board save,PASS
+Skyline Express,30,Purple train (static),Board,41.23,Side,Board save,Board save,PASS
+Skyline Express,30,Purple train (static),Board,41.23,Roof,Roof,Roof,PASS
+Skyline Express,30,Purple train (static),Rush,50.92,Front,Catch,Catch,PASS
+Skyline Express,30,Purple train (static),Rush,50.92,Side,Close,Close,PASS
+Skyline Express,30,Purple train (static),Rush,50.92,Roof,Roof,Roof,PASS
+Skyline Express,30,Purple train (static),Shield,38,Front,Shield save,Shield save,PASS
+Skyline Express,30,Purple train (static),Shield,38,Side,Shield save,Shield save,PASS
+Skyline Express,30,Purple train (static),Shield,38,Roof,Roof,Roof,PASS
+Skyline Express,30,Purple train (static),Rush + Board,54.15,Front,Board save,Board save,PASS
+Skyline Express,30,Purple train (static),Rush + Board,54.15,Side,Board save,Board save,PASS
+Skyline Express,30,Purple train (static),Rush + Board,54.15,Roof,Roof,Roof,PASS
+Skyline Express,30,Purple train (static),Rush + Shield,50.92,Front,Shield save,Shield save,PASS
+Skyline Express,30,Purple train (static),Rush + Shield,50.92,Side,Shield save,Shield save,PASS
+Skyline Express,30,Purple train (static),Rush + Shield,50.92,Roof,Roof,Roof,PASS
+Skyline Express,30,Purple train (moving),Base,24,Front,Catch,Catch,PASS
+Skyline Express,30,Purple train (moving),Base,24,Side,Close,Close,PASS
+Skyline Express,30,Purple train (moving),Base,24,Roof,Roof,Roof,PASS
+Skyline Express,30,Purple train (moving),Top,38,Front,Catch,Catch,PASS
+Skyline Express,30,Purple train (moving),Top,38,Side,Close,Close,PASS
+Skyline Express,30,Purple train (moving),Top,38,Roof,Roof,Roof,PASS
+Skyline Express,30,Purple train (moving),Board,41.23,Front,Board save,Board save,PASS
+Skyline Express,30,Purple train (moving),Board,41.23,Side,Board save,Board save,PASS
+Skyline Express,30,Purple train (moving),Board,41.23,Roof,Roof,Roof,PASS
+Skyline Express,30,Purple train (moving),Rush,50.92,Front,Catch,Catch,PASS
+Skyline Express,30,Purple train (moving),Rush,50.92,Side,Close,Close,PASS
+Skyline Express,30,Purple train (moving),Rush,50.92,Roof,Roof,Roof,PASS
+Skyline Express,30,Purple train (moving),Shield,38,Front,Shield save,Shield save,PASS
+Skyline Express,30,Purple train (moving),Shield,38,Side,Shield save,Shield save,PASS
+Skyline Express,30,Purple train (moving),Shield,38,Roof,Roof,Roof,PASS
+Skyline Express,30,Purple train (moving),Rush + Board,54.15,Front,Board save,Board save,PASS
+Skyline Express,30,Purple train (moving),Rush + Board,54.15,Side,Board save,Board save,PASS
+Skyline Express,30,Purple train (moving),Rush + Board,54.15,Roof,Roof,Roof,PASS
+Skyline Express,30,Purple train (moving),Rush + Shield,50.92,Front,Shield save,Shield save,PASS
+Skyline Express,30,Purple train (moving),Rush + Shield,50.92,Side,Shield save,Shield save,PASS
+Skyline Express,30,Purple train (moving),Rush + Shield,50.92,Roof,Roof,Roof,PASS
+Skyline Express,30,Purple train (switch),Base,24,Front,Catch,Catch,PASS
+Skyline Express,30,Purple train (switch),Base,24,Side,Close,Close,PASS
+Skyline Express,30,Purple train (switch),Base,24,Roof,Roof,Roof,PASS
+Skyline Express,30,Purple train (switch),Top,38,Front,Catch,Catch,PASS
+Skyline Express,30,Purple train (switch),Top,38,Side,Close,Close,PASS
+Skyline Express,30,Purple train (switch),Top,38,Roof,Roof,Roof,PASS
+Skyline Express,30,Purple train (switch),Board,41.23,Front,Board save,Board save,PASS
+Skyline Express,30,Purple train (switch),Board,41.23,Side,Board save,Board save,PASS
+Skyline Express,30,Purple train (switch),Board,41.23,Roof,Roof,Roof,PASS
+Skyline Express,30,Purple train (switch),Rush,50.92,Front,Catch,Catch,PASS
+Skyline Express,30,Purple train (switch),Rush,50.92,Side,Close,Close,PASS
+Skyline Express,30,Purple train (switch),Rush,50.92,Roof,Roof,Roof,PASS
+Skyline Express,30,Purple train (switch),Shield,38,Front,Shield save,Shield save,PASS
+Skyline Express,30,Purple train (switch),Shield,38,Side,Shield save,Shield save,PASS
+Skyline Express,30,Purple train (switch),Shield,38,Roof,Roof,Roof,PASS
+Skyline Express,30,Purple train (switch),Rush + Board,54.15,Front,Board save,Board save,PASS
+Skyline Express,30,Purple train (switch),Rush + Board,54.15,Side,Board save,Board save,PASS
+Skyline Express,30,Purple train (switch),Rush + Board,54.15,Roof,Roof,Roof,PASS
+Skyline Express,30,Purple train (switch),Rush + Shield,50.92,Front,Shield save,Shield save,PASS
+Skyline Express,30,Purple train (switch),Rush + Shield,50.92,Side,Shield save,Shield save,PASS
+Skyline Express,30,Purple train (switch),Rush + Shield,50.92,Roof,Roof,Roof,PASS
+Skyline Express,30,Midnight train (static),Base,24,Front,Catch,Catch,PASS
+Skyline Express,30,Midnight train (static),Base,24,Side,Close,Close,PASS
+Skyline Express,30,Midnight train (static),Base,24,Roof,Roof,Roof,PASS
+Skyline Express,30,Midnight train (static),Top,38,Front,Catch,Catch,PASS
+Skyline Express,30,Midnight train (static),Top,38,Side,Close,Close,PASS
+Skyline Express,30,Midnight train (static),Top,38,Roof,Roof,Roof,PASS
+Skyline Express,30,Midnight train (static),Board,41.23,Front,Board save,Board save,PASS
+Skyline Express,30,Midnight train (static),Board,41.23,Side,Board save,Board save,PASS
+Skyline Express,30,Midnight train (static),Board,41.23,Roof,Roof,Roof,PASS
+Skyline Express,30,Midnight train (static),Rush,50.92,Front,Catch,Catch,PASS
+Skyline Express,30,Midnight train (static),Rush,50.92,Side,Close,Close,PASS
+Skyline Express,30,Midnight train (static),Rush,50.92,Roof,Roof,Roof,PASS
+Skyline Express,30,Midnight train (static),Shield,38,Front,Shield save,Shield save,PASS
+Skyline Express,30,Midnight train (static),Shield,38,Side,Shield save,Shield save,PASS
+Skyline Express,30,Midnight train (static),Shield,38,Roof,Roof,Roof,PASS
+Skyline Express,30,Midnight train (static),Rush + Board,54.15,Front,Board save,Board save,PASS
+Skyline Express,30,Midnight train (static),Rush + Board,54.15,Side,Board save,Board save,PASS
+Skyline Express,30,Midnight train (static),Rush + Board,54.15,Roof,Roof,Roof,PASS
+Skyline Express,30,Midnight train (static),Rush + Shield,50.92,Front,Shield save,Shield save,PASS
+Skyline Express,30,Midnight train (static),Rush + Shield,50.92,Side,Shield save,Shield save,PASS
+Skyline Express,30,Midnight train (static),Rush + Shield,50.92,Roof,Roof,Roof,PASS
+Skyline Express,30,Midnight train (moving),Base,24,Front,Catch,Catch,PASS
+Skyline Express,30,Midnight train (moving),Base,24,Side,Close,Close,PASS
+Skyline Express,30,Midnight train (moving),Base,24,Roof,Roof,Roof,PASS
+Skyline Express,30,Midnight train (moving),Top,38,Front,Catch,Catch,PASS
+Skyline Express,30,Midnight train (moving),Top,38,Side,Close,Close,PASS
+Skyline Express,30,Midnight train (moving),Top,38,Roof,Roof,Roof,PASS
+Skyline Express,30,Midnight train (moving),Board,41.23,Front,Board save,Board save,PASS
+Skyline Express,30,Midnight train (moving),Board,41.23,Side,Board save,Board save,PASS
+Skyline Express,30,Midnight train (moving),Board,41.23,Roof,Roof,Roof,PASS
+Skyline Express,30,Midnight train (moving),Rush,50.92,Front,Catch,Catch,PASS
+Skyline Express,30,Midnight train (moving),Rush,50.92,Side,Close,Close,PASS
+Skyline Express,30,Midnight train (moving),Rush,50.92,Roof,Roof,Roof,PASS
+Skyline Express,30,Midnight train (moving),Shield,38,Front,Shield save,Shield save,PASS
+Skyline Express,30,Midnight train (moving),Shield,38,Side,Shield save,Shield save,PASS
+Skyline Express,30,Midnight train (moving),Shield,38,Roof,Roof,Roof,PASS
+Skyline Express,30,Midnight train (moving),Rush + Board,54.15,Front,Board save,Board save,PASS
+Skyline Express,30,Midnight train (moving),Rush + Board,54.15,Side,Board save,Board save,PASS
+Skyline Express,30,Midnight train (moving),Rush + Board,54.15,Roof,Roof,Roof,PASS
+Skyline Express,30,Midnight train (moving),Rush + Shield,50.92,Front,Shield save,Shield save,PASS
+Skyline Express,30,Midnight train (moving),Rush + Shield,50.92,Side,Shield save,Shield save,PASS
+Skyline Express,30,Midnight train (moving),Rush + Shield,50.92,Roof,Roof,Roof,PASS
+Skyline Express,30,Midnight train (switch),Base,24,Front,Catch,Catch,PASS
+Skyline Express,30,Midnight train (switch),Base,24,Side,Close,Close,PASS
+Skyline Express,30,Midnight train (switch),Base,24,Roof,Roof,Roof,PASS
+Skyline Express,30,Midnight train (switch),Top,38,Front,Catch,Catch,PASS
+Skyline Express,30,Midnight train (switch),Top,38,Side,Close,Close,PASS
+Skyline Express,30,Midnight train (switch),Top,38,Roof,Roof,Roof,PASS
+Skyline Express,30,Midnight train (switch),Board,41.23,Front,Board save,Board save,PASS
+Skyline Express,30,Midnight train (switch),Board,41.23,Side,Board save,Board save,PASS
+Skyline Express,30,Midnight train (switch),Board,41.23,Roof,Roof,Roof,PASS
+Skyline Express,30,Midnight train (switch),Rush,50.92,Front,Catch,Catch,PASS
+Skyline Express,30,Midnight train (switch),Rush,50.92,Side,Close,Close,PASS
+Skyline Express,30,Midnight train (switch),Rush,50.92,Roof,Roof,Roof,PASS
+Skyline Express,30,Midnight train (switch),Shield,38,Front,Shield save,Shield save,PASS
+Skyline Express,30,Midnight train (switch),Shield,38,Side,Shield save,Shield save,PASS
+Skyline Express,30,Midnight train (switch),Shield,38,Roof,Roof,Roof,PASS
+Skyline Express,30,Midnight train (switch),Rush + Board,54.15,Front,Board save,Board save,PASS
+Skyline Express,30,Midnight train (switch),Rush + Board,54.15,Side,Board save,Board save,PASS
+Skyline Express,30,Midnight train (switch),Rush + Board,54.15,Roof,Roof,Roof,PASS
+Skyline Express,30,Midnight train (switch),Rush + Shield,50.92,Front,Shield save,Shield save,PASS
+Skyline Express,30,Midnight train (switch),Rush + Shield,50.92,Side,Shield save,Shield save,PASS
+Skyline Express,30,Midnight train (switch),Rush + Shield,50.92,Roof,Roof,Roof,PASS
+Skyline Express,30,Blue freight crate,Base,24,Front,Catch,Catch,PASS
+Skyline Express,30,Blue freight crate,Base,24,Side,Close,Close,PASS
+Skyline Express,30,Blue freight crate,Base,24,Roof,Roof,Roof,PASS
+Skyline Express,30,Blue freight crate,Top,38,Front,Catch,Catch,PASS
+Skyline Express,30,Blue freight crate,Top,38,Side,Close,Close,PASS
+Skyline Express,30,Blue freight crate,Top,38,Roof,Roof,Roof,PASS
+Skyline Express,30,Blue freight crate,Board,41.23,Front,Board save,Board save,PASS
+Skyline Express,30,Blue freight crate,Board,41.23,Side,Board save,Board save,PASS
+Skyline Express,30,Blue freight crate,Board,41.23,Roof,Roof,Roof,PASS
+Skyline Express,30,Blue freight crate,Rush,50.92,Front,Catch,Catch,PASS
+Skyline Express,30,Blue freight crate,Rush,50.92,Side,Close,Close,PASS
+Skyline Express,30,Blue freight crate,Rush,50.92,Roof,Roof,Roof,PASS
+Skyline Express,30,Blue freight crate,Shield,38,Front,Shield save,Shield save,PASS
+Skyline Express,30,Blue freight crate,Shield,38,Side,Shield save,Shield save,PASS
+Skyline Express,30,Blue freight crate,Shield,38,Roof,Roof,Roof,PASS
+Skyline Express,30,Blue freight crate,Rush + Board,54.15,Front,Board save,Board save,PASS
+Skyline Express,30,Blue freight crate,Rush + Board,54.15,Side,Board save,Board save,PASS
+Skyline Express,30,Blue freight crate,Rush + Board,54.15,Roof,Roof,Roof,PASS
+Skyline Express,30,Blue freight crate,Rush + Shield,50.92,Front,Shield save,Shield save,PASS
+Skyline Express,30,Blue freight crate,Rush + Shield,50.92,Side,Shield save,Shield save,PASS
+Skyline Express,30,Blue freight crate,Rush + Shield,50.92,Roof,Roof,Roof,PASS
+Skyline Express,30,Red freight crate,Base,24,Front,Catch,Catch,PASS
+Skyline Express,30,Red freight crate,Base,24,Side,Close,Close,PASS
+Skyline Express,30,Red freight crate,Base,24,Roof,Roof,Roof,PASS
+Skyline Express,30,Red freight crate,Top,38,Front,Catch,Catch,PASS
+Skyline Express,30,Red freight crate,Top,38,Side,Close,Close,PASS
+Skyline Express,30,Red freight crate,Top,38,Roof,Roof,Roof,PASS
+Skyline Express,30,Red freight crate,Board,41.23,Front,Board save,Board save,PASS
+Skyline Express,30,Red freight crate,Board,41.23,Side,Board save,Board save,PASS
+Skyline Express,30,Red freight crate,Board,41.23,Roof,Roof,Roof,PASS
+Skyline Express,30,Red freight crate,Rush,50.92,Front,Catch,Catch,PASS
+Skyline Express,30,Red freight crate,Rush,50.92,Side,Close,Close,PASS
+Skyline Express,30,Red freight crate,Rush,50.92,Roof,Roof,Roof,PASS
+Skyline Express,30,Red freight crate,Shield,38,Front,Shield save,Shield save,PASS
+Skyline Express,30,Red freight crate,Shield,38,Side,Shield save,Shield save,PASS
+Skyline Express,30,Red freight crate,Shield,38,Roof,Roof,Roof,PASS
+Skyline Express,30,Red freight crate,Rush + Board,54.15,Front,Board save,Board save,PASS
+Skyline Express,30,Red freight crate,Rush + Board,54.15,Side,Board save,Board save,PASS
+Skyline Express,30,Red freight crate,Rush + Board,54.15,Roof,Roof,Roof,PASS
+Skyline Express,30,Red freight crate,Rush + Shield,50.92,Front,Shield save,Shield save,PASS
+Skyline Express,30,Red freight crate,Rush + Shield,50.92,Side,Shield save,Shield save,PASS
+Skyline Express,30,Red freight crate,Rush + Shield,50.92,Roof,Roof,Roof,PASS
+Skyline Express,30,Taxi,Base,24,Front,Catch,Catch,PASS
+Skyline Express,30,Taxi,Base,24,Side,Close,Close,PASS
+Skyline Express,30,Taxi,Base,24,Roof,Roof,Roof,PASS
+Skyline Express,30,Taxi,Top,38,Front,Catch,Catch,PASS
+Skyline Express,30,Taxi,Top,38,Side,Close,Close,PASS
+Skyline Express,30,Taxi,Top,38,Roof,Roof,Roof,PASS
+Skyline Express,30,Taxi,Board,41.23,Front,Board save,Board save,PASS
+Skyline Express,30,Taxi,Board,41.23,Side,Board save,Board save,PASS
+Skyline Express,30,Taxi,Board,41.23,Roof,Roof,Roof,PASS
+Skyline Express,30,Taxi,Rush,50.92,Front,Catch,Catch,PASS
+Skyline Express,30,Taxi,Rush,50.92,Side,Close,Close,PASS
+Skyline Express,30,Taxi,Rush,50.92,Roof,Roof,Roof,PASS
+Skyline Express,30,Taxi,Shield,38,Front,Shield save,Shield save,PASS
+Skyline Express,30,Taxi,Shield,38,Side,Shield save,Shield save,PASS
+Skyline Express,30,Taxi,Shield,38,Roof,Roof,Roof,PASS
+Skyline Express,30,Taxi,Rush + Board,54.15,Front,Board save,Board save,PASS
+Skyline Express,30,Taxi,Rush + Board,54.15,Side,Board save,Board save,PASS
+Skyline Express,30,Taxi,Rush + Board,54.15,Roof,Roof,Roof,PASS
+Skyline Express,30,Taxi,Rush + Shield,50.92,Front,Shield save,Shield save,PASS
+Skyline Express,30,Taxi,Rush + Shield,50.92,Side,Shield save,Shield save,PASS
+Skyline Express,30,Taxi,Rush + Shield,50.92,Roof,Roof,Roof,PASS
+Skyline Express,30,SUV,Base,24,Front,Catch,Catch,PASS
+Skyline Express,30,SUV,Base,24,Side,Close,Close,PASS
+Skyline Express,30,SUV,Base,24,Roof,Roof,Roof,PASS
+Skyline Express,30,SUV,Top,38,Front,Catch,Catch,PASS
+Skyline Express,30,SUV,Top,38,Side,Close,Close,PASS
+Skyline Express,30,SUV,Top,38,Roof,Roof,Roof,PASS
+Skyline Express,30,SUV,Board,41.23,Front,Board save,Board save,PASS
+Skyline Express,30,SUV,Board,41.23,Side,Board save,Board save,PASS
+Skyline Express,30,SUV,Board,41.23,Roof,Roof,Roof,PASS
+Skyline Express,30,SUV,Rush,50.92,Front,Catch,Catch,PASS
+Skyline Express,30,SUV,Rush,50.92,Side,Close,Close,PASS
+Skyline Express,30,SUV,Rush,50.92,Roof,Roof,Roof,PASS
+Skyline Express,30,SUV,Shield,38,Front,Shield save,Shield save,PASS
+Skyline Express,30,SUV,Shield,38,Side,Shield save,Shield save,PASS
+Skyline Express,30,SUV,Shield,38,Roof,Roof,Roof,PASS
+Skyline Express,30,SUV,Rush + Board,54.15,Front,Board save,Board save,PASS
+Skyline Express,30,SUV,Rush + Board,54.15,Side,Board save,Board save,PASS
+Skyline Express,30,SUV,Rush + Board,54.15,Roof,Roof,Roof,PASS
+Skyline Express,30,SUV,Rush + Shield,50.92,Front,Shield save,Shield save,PASS
+Skyline Express,30,SUV,Rush + Shield,50.92,Side,Shield save,Shield save,PASS
+Skyline Express,30,SUV,Rush + Shield,50.92,Roof,Roof,Roof,PASS
+Skyline Express,30,Sports car,Base,24,Front,Catch,Catch,PASS
+Skyline Express,30,Sports car,Base,24,Side,Close,Close,PASS
+Skyline Express,30,Sports car,Base,24,Roof,Roof,Roof,PASS
+Skyline Express,30,Sports car,Top,38,Front,Catch,Catch,PASS
+Skyline Express,30,Sports car,Top,38,Side,Close,Close,PASS
+Skyline Express,30,Sports car,Top,38,Roof,Roof,Roof,PASS
+Skyline Express,30,Sports car,Board,41.23,Front,Board save,Board save,PASS
+Skyline Express,30,Sports car,Board,41.23,Side,Board save,Board save,PASS
+Skyline Express,30,Sports car,Board,41.23,Roof,Roof,Roof,PASS
+Skyline Express,30,Sports car,Rush,50.92,Front,Catch,Catch,PASS
+Skyline Express,30,Sports car,Rush,50.92,Side,Close,Close,PASS
+Skyline Express,30,Sports car,Rush,50.92,Roof,Roof,Roof,PASS
+Skyline Express,30,Sports car,Shield,38,Front,Shield save,Shield save,PASS
+Skyline Express,30,Sports car,Shield,38,Side,Shield save,Shield save,PASS
+Skyline Express,30,Sports car,Shield,38,Roof,Roof,Roof,PASS
+Skyline Express,30,Sports car,Rush + Board,54.15,Front,Board save,Board save,PASS
+Skyline Express,30,Sports car,Rush + Board,54.15,Side,Board save,Board save,PASS
+Skyline Express,30,Sports car,Rush + Board,54.15,Roof,Roof,Roof,PASS
+Skyline Express,30,Sports car,Rush + Shield,50.92,Front,Shield save,Shield save,PASS
+Skyline Express,30,Sports car,Rush + Shield,50.92,Side,Shield save,Shield save,PASS
+Skyline Express,30,Sports car,Rush + Shield,50.92,Roof,Roof,Roof,PASS
+Skyline Express,30,Sports car (switch),Base,24,Front,Catch,Catch,PASS
+Skyline Express,30,Sports car (switch),Base,24,Side,Close,Close,PASS
+Skyline Express,30,Sports car (switch),Base,24,Roof,Roof,Roof,PASS
+Skyline Express,30,Sports car (switch),Top,38,Front,Catch,Catch,PASS
+Skyline Express,30,Sports car (switch),Top,38,Side,Close,Close,PASS
+Skyline Express,30,Sports car (switch),Top,38,Roof,Roof,Roof,PASS
+Skyline Express,30,Sports car (switch),Board,41.23,Front,Board save,Board save,PASS
+Skyline Express,30,Sports car (switch),Board,41.23,Side,Board save,Board save,PASS
+Skyline Express,30,Sports car (switch),Board,41.23,Roof,Roof,Roof,PASS
+Skyline Express,30,Sports car (switch),Rush,50.92,Front,Catch,Catch,PASS
+Skyline Express,30,Sports car (switch),Rush,50.92,Side,Close,Close,PASS
+Skyline Express,30,Sports car (switch),Rush,50.92,Roof,Roof,Roof,PASS
+Skyline Express,30,Sports car (switch),Shield,38,Front,Shield save,Shield save,PASS
+Skyline Express,30,Sports car (switch),Shield,38,Side,Shield save,Shield save,PASS
+Skyline Express,30,Sports car (switch),Shield,38,Roof,Roof,Roof,PASS
+Skyline Express,30,Sports car (switch),Rush + Board,54.15,Front,Board save,Board save,PASS
+Skyline Express,30,Sports car (switch),Rush + Board,54.15,Side,Board save,Board save,PASS
+Skyline Express,30,Sports car (switch),Rush + Board,54.15,Roof,Roof,Roof,PASS
+Skyline Express,30,Sports car (switch),Rush + Shield,50.92,Front,Shield save,Shield save,PASS
+Skyline Express,30,Sports car (switch),Rush + Shield,50.92,Side,Shield save,Shield save,PASS
+Skyline Express,30,Sports car (switch),Rush + Shield,50.92,Roof,Roof,Roof,PASS
+Skyline Express,30,Delivery van,Base,24,Front,Catch,Catch,PASS
+Skyline Express,30,Delivery van,Base,24,Side,Close,Close,PASS
+Skyline Express,30,Delivery van,Base,24,Roof,Roof,Roof,PASS
+Skyline Express,30,Delivery van,Top,38,Front,Catch,Catch,PASS
+Skyline Express,30,Delivery van,Top,38,Side,Close,Close,PASS
+Skyline Express,30,Delivery van,Top,38,Roof,Roof,Roof,PASS
+Skyline Express,30,Delivery van,Board,41.23,Front,Board save,Board save,PASS
+Skyline Express,30,Delivery van,Board,41.23,Side,Board save,Board save,PASS
+Skyline Express,30,Delivery van,Board,41.23,Roof,Roof,Roof,PASS
+Skyline Express,30,Delivery van,Rush,50.92,Front,Catch,Catch,PASS
+Skyline Express,30,Delivery van,Rush,50.92,Side,Close,Close,PASS
+Skyline Express,30,Delivery van,Rush,50.92,Roof,Roof,Roof,PASS
+Skyline Express,30,Delivery van,Shield,38,Front,Shield save,Shield save,PASS
+Skyline Express,30,Delivery van,Shield,38,Side,Shield save,Shield save,PASS
+Skyline Express,30,Delivery van,Shield,38,Roof,Roof,Roof,PASS
+Skyline Express,30,Delivery van,Rush + Board,54.15,Front,Board save,Board save,PASS
+Skyline Express,30,Delivery van,Rush + Board,54.15,Side,Board save,Board save,PASS
+Skyline Express,30,Delivery van,Rush + Board,54.15,Roof,Roof,Roof,PASS
+Skyline Express,30,Delivery van,Rush + Shield,50.92,Front,Shield save,Shield save,PASS
+Skyline Express,30,Delivery van,Rush + Shield,50.92,Side,Shield save,Shield save,PASS
+Skyline Express,30,Delivery van,Rush + Shield,50.92,Roof,Roof,Roof,PASS
+Skyline Express,30,Delivery van (switch),Base,24,Front,Catch,Catch,PASS
+Skyline Express,30,Delivery van (switch),Base,24,Side,Close,Close,PASS
+Skyline Express,30,Delivery van (switch),Base,24,Roof,Roof,Roof,PASS
+Skyline Express,30,Delivery van (switch),Top,38,Front,Catch,Catch,PASS
+Skyline Express,30,Delivery van (switch),Top,38,Side,Close,Close,PASS
+Skyline Express,30,Delivery van (switch),Top,38,Roof,Roof,Roof,PASS
+Skyline Express,30,Delivery van (switch),Board,41.23,Front,Board save,Board save,PASS
+Skyline Express,30,Delivery van (switch),Board,41.23,Side,Board save,Board save,PASS
+Skyline Express,30,Delivery van (switch),Board,41.23,Roof,Roof,Roof,PASS
+Skyline Express,30,Delivery van (switch),Rush,50.92,Front,Catch,Catch,PASS
+Skyline Express,30,Delivery van (switch),Rush,50.92,Side,Close,Close,PASS
+Skyline Express,30,Delivery van (switch),Rush,50.92,Roof,Roof,Roof,PASS
+Skyline Express,30,Delivery van (switch),Shield,38,Front,Shield save,Shield save,PASS
+Skyline Express,30,Delivery van (switch),Shield,38,Side,Shield save,Shield save,PASS
+Skyline Express,30,Delivery van (switch),Shield,38,Roof,Roof,Roof,PASS
+Skyline Express,30,Delivery van (switch),Rush + Board,54.15,Front,Board save,Board save,PASS
+Skyline Express,30,Delivery van (switch),Rush + Board,54.15,Side,Board save,Board save,PASS
+Skyline Express,30,Delivery van (switch),Rush + Board,54.15,Roof,Roof,Roof,PASS
+Skyline Express,30,Delivery van (switch),Rush + Shield,50.92,Front,Shield save,Shield save,PASS
+Skyline Express,30,Delivery van (switch),Rush + Shield,50.92,Side,Shield save,Shield save,PASS
+Skyline Express,30,Delivery van (switch),Rush + Shield,50.92,Roof,Roof,Roof,PASS
+Skyline Express,30,Ambulance,Base,24,Front,Catch,Catch,PASS
+Skyline Express,30,Ambulance,Base,24,Side,Close,Close,PASS
+Skyline Express,30,Ambulance,Base,24,Roof,Roof,Roof,PASS
+Skyline Express,30,Ambulance,Top,38,Front,Catch,Catch,PASS
+Skyline Express,30,Ambulance,Top,38,Side,Close,Close,PASS
+Skyline Express,30,Ambulance,Top,38,Roof,Roof,Roof,PASS
+Skyline Express,30,Ambulance,Board,41.23,Front,Board save,Board save,PASS
+Skyline Express,30,Ambulance,Board,41.23,Side,Board save,Board save,PASS
+Skyline Express,30,Ambulance,Board,41.23,Roof,Roof,Roof,PASS
+Skyline Express,30,Ambulance,Rush,50.92,Front,Catch,Catch,PASS
+Skyline Express,30,Ambulance,Rush,50.92,Side,Close,Close,PASS
+Skyline Express,30,Ambulance,Rush,50.92,Roof,Roof,Roof,PASS
+Skyline Express,30,Ambulance,Shield,38,Front,Shield save,Shield save,PASS
+Skyline Express,30,Ambulance,Shield,38,Side,Shield save,Shield save,PASS
+Skyline Express,30,Ambulance,Shield,38,Roof,Roof,Roof,PASS
+Skyline Express,30,Ambulance,Rush + Board,54.15,Front,Board save,Board save,PASS
+Skyline Express,30,Ambulance,Rush + Board,54.15,Side,Board save,Board save,PASS
+Skyline Express,30,Ambulance,Rush + Board,54.15,Roof,Roof,Roof,PASS
+Skyline Express,30,Ambulance,Rush + Shield,50.92,Front,Shield save,Shield save,PASS
+Skyline Express,30,Ambulance,Rush + Shield,50.92,Side,Shield save,Shield save,PASS
+Skyline Express,30,Ambulance,Rush + Shield,50.92,Roof,Roof,Roof,PASS
+Skyline Express,30,Ambulance (switch),Base,24,Front,Catch,Catch,PASS
+Skyline Express,30,Ambulance (switch),Base,24,Side,Close,Close,PASS
+Skyline Express,30,Ambulance (switch),Base,24,Roof,Roof,Roof,PASS
+Skyline Express,30,Ambulance (switch),Top,38,Front,Catch,Catch,PASS
+Skyline Express,30,Ambulance (switch),Top,38,Side,Close,Close,PASS
+Skyline Express,30,Ambulance (switch),Top,38,Roof,Roof,Roof,PASS
+Skyline Express,30,Ambulance (switch),Board,41.23,Front,Board save,Board save,PASS
+Skyline Express,30,Ambulance (switch),Board,41.23,Side,Board save,Board save,PASS
+Skyline Express,30,Ambulance (switch),Board,41.23,Roof,Roof,Roof,PASS
+Skyline Express,30,Ambulance (switch),Rush,50.92,Front,Catch,Catch,PASS
+Skyline Express,30,Ambulance (switch),Rush,50.92,Side,Close,Close,PASS
+Skyline Express,30,Ambulance (switch),Rush,50.92,Roof,Roof,Roof,PASS
+Skyline Express,30,Ambulance (switch),Shield,38,Front,Shield save,Shield save,PASS
+Skyline Express,30,Ambulance (switch),Shield,38,Side,Shield save,Shield save,PASS
+Skyline Express,30,Ambulance (switch),Shield,38,Roof,Roof,Roof,PASS
+Skyline Express,30,Ambulance (switch),Rush + Board,54.15,Front,Board save,Board save,PASS
+Skyline Express,30,Ambulance (switch),Rush + Board,54.15,Side,Board save,Board save,PASS
+Skyline Express,30,Ambulance (switch),Rush + Board,54.15,Roof,Roof,Roof,PASS
+Skyline Express,30,Ambulance (switch),Rush + Shield,50.92,Front,Shield save,Shield save,PASS
+Skyline Express,30,Ambulance (switch),Rush + Shield,50.92,Side,Shield save,Shield save,PASS
+Skyline Express,30,Ambulance (switch),Rush + Shield,50.92,Roof,Roof,Roof,PASS
+Skyline Express,60,Red train (static),Base,24,Front,Catch,Catch,PASS
+Skyline Express,60,Red train (static),Base,24,Side,Close,Close,PASS
+Skyline Express,60,Red train (static),Base,24,Roof,Roof,Roof,PASS
+Skyline Express,60,Red train (static),Top,38,Front,Catch,Catch,PASS
+Skyline Express,60,Red train (static),Top,38,Side,Close,Close,PASS
+Skyline Express,60,Red train (static),Top,38,Roof,Roof,Roof,PASS
+Skyline Express,60,Red train (static),Board,41.23,Front,Board save,Board save,PASS
+Skyline Express,60,Red train (static),Board,41.23,Side,Board save,Board save,PASS
+Skyline Express,60,Red train (static),Board,41.23,Roof,Roof,Roof,PASS
+Skyline Express,60,Red train (static),Rush,50.92,Front,Catch,Catch,PASS
+Skyline Express,60,Red train (static),Rush,50.92,Side,Close,Close,PASS
+Skyline Express,60,Red train (static),Rush,50.92,Roof,Roof,Roof,PASS
+Skyline Express,60,Red train (static),Shield,38,Front,Shield save,Shield save,PASS
+Skyline Express,60,Red train (static),Shield,38,Side,Shield save,Shield save,PASS
+Skyline Express,60,Red train (static),Shield,38,Roof,Roof,Roof,PASS
+Skyline Express,60,Red train (static),Rush + Board,54.15,Front,Board save,Board save,PASS
+Skyline Express,60,Red train (static),Rush + Board,54.15,Side,Board save,Board save,PASS
+Skyline Express,60,Red train (static),Rush + Board,54.15,Roof,Roof,Roof,PASS
+Skyline Express,60,Red train (static),Rush + Shield,50.92,Front,Shield save,Shield save,PASS
+Skyline Express,60,Red train (static),Rush + Shield,50.92,Side,Shield save,Shield save,PASS
+Skyline Express,60,Red train (static),Rush + Shield,50.92,Roof,Roof,Roof,PASS
+Skyline Express,60,Red train (moving),Base,24,Front,Catch,Catch,PASS
+Skyline Express,60,Red train (moving),Base,24,Side,Close,Close,PASS
+Skyline Express,60,Red train (moving),Base,24,Roof,Roof,Roof,PASS
+Skyline Express,60,Red train (moving),Top,38,Front,Catch,Catch,PASS
+Skyline Express,60,Red train (moving),Top,38,Side,Close,Close,PASS
+Skyline Express,60,Red train (moving),Top,38,Roof,Roof,Roof,PASS
+Skyline Express,60,Red train (moving),Board,41.23,Front,Board save,Board save,PASS
+Skyline Express,60,Red train (moving),Board,41.23,Side,Board save,Board save,PASS
+Skyline Express,60,Red train (moving),Board,41.23,Roof,Roof,Roof,PASS
+Skyline Express,60,Red train (moving),Rush,50.92,Front,Catch,Catch,PASS
+Skyline Express,60,Red train (moving),Rush,50.92,Side,Close,Close,PASS
+Skyline Express,60,Red train (moving),Rush,50.92,Roof,Roof,Roof,PASS
+Skyline Express,60,Red train (moving),Shield,38,Front,Shield save,Shield save,PASS
+Skyline Express,60,Red train (moving),Shield,38,Side,Shield save,Shield save,PASS
+Skyline Express,60,Red train (moving),Shield,38,Roof,Roof,Roof,PASS
+Skyline Express,60,Red train (moving),Rush + Board,54.15,Front,Board save,Board save,PASS
+Skyline Express,60,Red train (moving),Rush + Board,54.15,Side,Board save,Board save,PASS
+Skyline Express,60,Red train (moving),Rush + Board,54.15,Roof,Roof,Roof,PASS
+Skyline Express,60,Red train (moving),Rush + Shield,50.92,Front,Shield save,Shield save,PASS
+Skyline Express,60,Red train (moving),Rush + Shield,50.92,Side,Shield save,Shield save,PASS
+Skyline Express,60,Red train (moving),Rush + Shield,50.92,Roof,Roof,Roof,PASS
+Skyline Express,60,Blue train (static),Base,24,Front,Catch,Catch,PASS
+Skyline Express,60,Blue train (static),Base,24,Side,Close,Close,PASS
+Skyline Express,60,Blue train (static),Base,24,Roof,Roof,Roof,PASS
+Skyline Express,60,Blue train (static),Top,38,Front,Catch,Catch,PASS
+Skyline Express,60,Blue train (static),Top,38,Side,Close,Close,PASS
+Skyline Express,60,Blue train (static),Top,38,Roof,Roof,Roof,PASS
+Skyline Express,60,Blue train (static),Board,41.23,Front,Board save,Board save,PASS
+Skyline Express,60,Blue train (static),Board,41.23,Side,Board save,Board save,PASS
+Skyline Express,60,Blue train (static),Board,41.23,Roof,Roof,Roof,PASS
+Skyline Express,60,Blue train (static),Rush,50.92,Front,Catch,Catch,PASS
+Skyline Express,60,Blue train (static),Rush,50.92,Side,Close,Close,PASS
+Skyline Express,60,Blue train (static),Rush,50.92,Roof,Roof,Roof,PASS
+Skyline Express,60,Blue train (static),Shield,38,Front,Shield save,Shield save,PASS
+Skyline Express,60,Blue train (static),Shield,38,Side,Shield save,Shield save,PASS
+Skyline Express,60,Blue train (static),Shield,38,Roof,Roof,Roof,PASS
+Skyline Express,60,Blue train (static),Rush + Board,54.15,Front,Board save,Board save,PASS
+Skyline Express,60,Blue train (static),Rush + Board,54.15,Side,Board save,Board save,PASS
+Skyline Express,60,Blue train (static),Rush + Board,54.15,Roof,Roof,Roof,PASS
+Skyline Express,60,Blue train (static),Rush + Shield,50.92,Front,Shield save,Shield save,PASS
+Skyline Express,60,Blue train (static),Rush + Shield,50.92,Side,Shield save,Shield save,PASS
+Skyline Express,60,Blue train (static),Rush + Shield,50.92,Roof,Roof,Roof,PASS
+Skyline Express,60,Blue train (moving),Base,24,Front,Catch,Catch,PASS
+Skyline Express,60,Blue train (moving),Base,24,Side,Close,Close,PASS
+Skyline Express,60,Blue train (moving),Base,24,Roof,Roof,Roof,PASS
+Skyline Express,60,Blue train (moving),Top,38,Front,Catch,Catch,PASS
+Skyline Express,60,Blue train (moving),Top,38,Side,Close,Close,PASS
+Skyline Express,60,Blue train (moving),Top,38,Roof,Roof,Roof,PASS
+Skyline Express,60,Blue train (moving),Board,41.23,Front,Board save,Board save,PASS
+Skyline Express,60,Blue train (moving),Board,41.23,Side,Board save,Board save,PASS
+Skyline Express,60,Blue train (moving),Board,41.23,Roof,Roof,Roof,PASS
+Skyline Express,60,Blue train (moving),Rush,50.92,Front,Catch,Catch,PASS
+Skyline Express,60,Blue train (moving),Rush,50.92,Side,Close,Close,PASS
+Skyline Express,60,Blue train (moving),Rush,50.92,Roof,Roof,Roof,PASS
+Skyline Express,60,Blue train (moving),Shield,38,Front,Shield save,Shield save,PASS
+Skyline Express,60,Blue train (moving),Shield,38,Side,Shield save,Shield save,PASS
+Skyline Express,60,Blue train (moving),Shield,38,Roof,Roof,Roof,PASS
+Skyline Express,60,Blue train (moving),Rush + Board,54.15,Front,Board save,Board save,PASS
+Skyline Express,60,Blue train (moving),Rush + Board,54.15,Side,Board save,Board save,PASS
+Skyline Express,60,Blue train (moving),Rush + Board,54.15,Roof,Roof,Roof,PASS
+Skyline Express,60,Blue train (moving),Rush + Shield,50.92,Front,Shield save,Shield save,PASS
+Skyline Express,60,Blue train (moving),Rush + Shield,50.92,Side,Shield save,Shield save,PASS
+Skyline Express,60,Blue train (moving),Rush + Shield,50.92,Roof,Roof,Roof,PASS
+Skyline Express,60,Teal train (static),Base,24,Front,Catch,Catch,PASS
+Skyline Express,60,Teal train (static),Base,24,Side,Close,Close,PASS
+Skyline Express,60,Teal train (static),Base,24,Roof,Roof,Roof,PASS
+Skyline Express,60,Teal train (static),Top,38,Front,Catch,Catch,PASS
+Skyline Express,60,Teal train (static),Top,38,Side,Close,Close,PASS
+Skyline Express,60,Teal train (static),Top,38,Roof,Roof,Roof,PASS
+Skyline Express,60,Teal train (static),Board,41.23,Front,Board save,Board save,PASS
+Skyline Express,60,Teal train (static),Board,41.23,Side,Board save,Board save,PASS
+Skyline Express,60,Teal train (static),Board,41.23,Roof,Roof,Roof,PASS
+Skyline Express,60,Teal train (static),Rush,50.92,Front,Catch,Catch,PASS
+Skyline Express,60,Teal train (static),Rush,50.92,Side,Close,Close,PASS
+Skyline Express,60,Teal train (static),Rush,50.92,Roof,Roof,Roof,PASS
+Skyline Express,60,Teal train (static),Shield,38,Front,Shield save,Shield save,PASS
+Skyline Express,60,Teal train (static),Shield,38,Side,Shield save,Shield save,PASS
+Skyline Express,60,Teal train (static),Shield,38,Roof,Roof,Roof,PASS
+Skyline Express,60,Teal train (static),Rush + Board,54.15,Front,Board save,Board save,PASS
+Skyline Express,60,Teal train (static),Rush + Board,54.15,Side,Board save,Board save,PASS
+Skyline Express,60,Teal train (static),Rush + Board,54.15,Roof,Roof,Roof,PASS
+Skyline Express,60,Teal train (static),Rush + Shield,50.92,Front,Shield save,Shield save,PASS
+Skyline Express,60,Teal train (static),Rush + Shield,50.92,Side,Shield save,Shield save,PASS
+Skyline Express,60,Teal train (static),Rush + Shield,50.92,Roof,Roof,Roof,PASS
+Skyline Express,60,Teal train (moving),Base,24,Front,Catch,Catch,PASS
+Skyline Express,60,Teal train (moving),Base,24,Side,Close,Close,PASS
+Skyline Express,60,Teal train (moving),Base,24,Roof,Roof,Roof,PASS
+Skyline Express,60,Teal train (moving),Top,38,Front,Catch,Catch,PASS
+Skyline Express,60,Teal train (moving),Top,38,Side,Close,Close,PASS
+Skyline Express,60,Teal train (moving),Top,38,Roof,Roof,Roof,PASS
+Skyline Express,60,Teal train (moving),Board,41.23,Front,Board save,Board save,PASS
+Skyline Express,60,Teal train (moving),Board,41.23,Side,Board save,Board save,PASS
+Skyline Express,60,Teal train (moving),Board,41.23,Roof,Roof,Roof,PASS
+Skyline Express,60,Teal train (moving),Rush,50.92,Front,Catch,Catch,PASS
+Skyline Express,60,Teal train (moving),Rush,50.92,Side,Close,Close,PASS
+Skyline Express,60,Teal train (moving),Rush,50.92,Roof,Roof,Roof,PASS
+Skyline Express,60,Teal train (moving),Shield,38,Front,Shield save,Shield save,PASS
+Skyline Express,60,Teal train (moving),Shield,38,Side,Shield save,Shield save,PASS
+Skyline Express,60,Teal train (moving),Shield,38,Roof,Roof,Roof,PASS
+Skyline Express,60,Teal train (moving),Rush + Board,54.15,Front,Board save,Board save,PASS
+Skyline Express,60,Teal train (moving),Rush + Board,54.15,Side,Board save,Board save,PASS
+Skyline Express,60,Teal train (moving),Rush + Board,54.15,Roof,Roof,Roof,PASS
+Skyline Express,60,Teal train (moving),Rush + Shield,50.92,Front,Shield save,Shield save,PASS
+Skyline Express,60,Teal train (moving),Rush + Shield,50.92,Side,Shield save,Shield save,PASS
+Skyline Express,60,Teal train (moving),Rush + Shield,50.92,Roof,Roof,Roof,PASS
+Skyline Express,60,Orange train (static),Base,24,Front,Catch,Catch,PASS
+Skyline Express,60,Orange train (static),Base,24,Side,Close,Close,PASS
+Skyline Express,60,Orange train (static),Base,24,Roof,Roof,Roof,PASS
+Skyline Express,60,Orange train (static),Top,38,Front,Catch,Catch,PASS
+Skyline Express,60,Orange train (static),Top,38,Side,Close,Close,PASS
+Skyline Express,60,Orange train (static),Top,38,Roof,Roof,Roof,PASS
+Skyline Express,60,Orange train (static),Board,41.23,Front,Board save,Board save,PASS
+Skyline Express,60,Orange train (static),Board,41.23,Side,Board save,Board save,PASS
+Skyline Express,60,Orange train (static),Board,41.23,Roof,Roof,Roof,PASS
+Skyline Express,60,Orange train (static),Rush,50.92,Front,Catch,Catch,PASS
+Skyline Express,60,Orange train (static),Rush,50.92,Side,Close,Close,PASS
+Skyline Express,60,Orange train (static),Rush,50.92,Roof,Roof,Roof,PASS
+Skyline Express,60,Orange train (static),Shield,38,Front,Shield save,Shield save,PASS
+Skyline Express,60,Orange train (static),Shield,38,Side,Shield save,Shield save,PASS
+Skyline Express,60,Orange train (static),Shield,38,Roof,Roof,Roof,PASS
+Skyline Express,60,Orange train (static),Rush + Board,54.15,Front,Board save,Board save,PASS
+Skyline Express,60,Orange train (static),Rush + Board,54.15,Side,Board save,Board save,PASS
+Skyline Express,60,Orange train (static),Rush + Board,54.15,Roof,Roof,Roof,PASS
+Skyline Express,60,Orange train (static),Rush + Shield,50.92,Front,Shield save,Shield save,PASS
+Skyline Express,60,Orange train (static),Rush + Shield,50.92,Side,Shield save,Shield save,PASS
+Skyline Express,60,Orange train (static),Rush + Shield,50.92,Roof,Roof,Roof,PASS
+Skyline Express,60,Orange train (moving),Base,24,Front,Catch,Catch,PASS
+Skyline Express,60,Orange train (moving),Base,24,Side,Close,Close,PASS
+Skyline Express,60,Orange train (moving),Base,24,Roof,Roof,Roof,PASS
+Skyline Express,60,Orange train (moving),Top,38,Front,Catch,Catch,PASS
+Skyline Express,60,Orange train (moving),Top,38,Side,Close,Close,PASS
+Skyline Express,60,Orange train (moving),Top,38,Roof,Roof,Roof,PASS
+Skyline Express,60,Orange train (moving),Board,41.23,Front,Board save,Board save,PASS
+Skyline Express,60,Orange train (moving),Board,41.23,Side,Board save,Board save,PASS
+Skyline Express,60,Orange train (moving),Board,41.23,Roof,Roof,Roof,PASS
+Skyline Express,60,Orange train (moving),Rush,50.92,Front,Catch,Catch,PASS
+Skyline Express,60,Orange train (moving),Rush,50.92,Side,Close,Close,PASS
+Skyline Express,60,Orange train (moving),Rush,50.92,Roof,Roof,Roof,PASS
+Skyline Express,60,Orange train (moving),Shield,38,Front,Shield save,Shield save,PASS
+Skyline Express,60,Orange train (moving),Shield,38,Side,Shield save,Shield save,PASS
+Skyline Express,60,Orange train (moving),Shield,38,Roof,Roof,Roof,PASS
+Skyline Express,60,Orange train (moving),Rush + Board,54.15,Front,Board save,Board save,PASS
+Skyline Express,60,Orange train (moving),Rush + Board,54.15,Side,Board save,Board save,PASS
+Skyline Express,60,Orange train (moving),Rush + Board,54.15,Roof,Roof,Roof,PASS
+Skyline Express,60,Orange train (moving),Rush + Shield,50.92,Front,Shield save,Shield save,PASS
+Skyline Express,60,Orange train (moving),Rush + Shield,50.92,Side,Shield save,Shield save,PASS
+Skyline Express,60,Orange train (moving),Rush + Shield,50.92,Roof,Roof,Roof,PASS
+Skyline Express,60,Orange train (switch),Base,24,Front,Catch,Catch,PASS
+Skyline Express,60,Orange train (switch),Base,24,Side,Close,Close,PASS
+Skyline Express,60,Orange train (switch),Base,24,Roof,Roof,Roof,PASS
+Skyline Express,60,Orange train (switch),Top,38,Front,Catch,Catch,PASS
+Skyline Express,60,Orange train (switch),Top,38,Side,Close,Close,PASS
+Skyline Express,60,Orange train (switch),Top,38,Roof,Roof,Roof,PASS
+Skyline Express,60,Orange train (switch),Board,41.23,Front,Board save,Board save,PASS
+Skyline Express,60,Orange train (switch),Board,41.23,Side,Board save,Board save,PASS
+Skyline Express,60,Orange train (switch),Board,41.23,Roof,Roof,Roof,PASS
+Skyline Express,60,Orange train (switch),Rush,50.92,Front,Catch,Catch,PASS
+Skyline Express,60,Orange train (switch),Rush,50.92,Side,Close,Close,PASS
+Skyline Express,60,Orange train (switch),Rush,50.92,Roof,Roof,Roof,PASS
+Skyline Express,60,Orange train (switch),Shield,38,Front,Shield save,Shield save,PASS
+Skyline Express,60,Orange train (switch),Shield,38,Side,Shield save,Shield save,PASS
+Skyline Express,60,Orange train (switch),Shield,38,Roof,Roof,Roof,PASS
+Skyline Express,60,Orange train (switch),Rush + Board,54.15,Front,Board save,Board save,PASS
+Skyline Express,60,Orange train (switch),Rush + Board,54.15,Side,Board save,Board save,PASS
+Skyline Express,60,Orange train (switch),Rush + Board,54.15,Roof,Roof,Roof,PASS
+Skyline Express,60,Orange train (switch),Rush + Shield,50.92,Front,Shield save,Shield save,PASS
+Skyline Express,60,Orange train (switch),Rush + Shield,50.92,Side,Shield save,Shield save,PASS
+Skyline Express,60,Orange train (switch),Rush + Shield,50.92,Roof,Roof,Roof,PASS
+Skyline Express,60,Purple train (static),Base,24,Front,Catch,Catch,PASS
+Skyline Express,60,Purple train (static),Base,24,Side,Close,Close,PASS
+Skyline Express,60,Purple train (static),Base,24,Roof,Roof,Roof,PASS
+Skyline Express,60,Purple train (static),Top,38,Front,Catch,Catch,PASS
+Skyline Express,60,Purple train (static),Top,38,Side,Close,Close,PASS
+Skyline Express,60,Purple train (static),Top,38,Roof,Roof,Roof,PASS
+Skyline Express,60,Purple train (static),Board,41.23,Front,Board save,Board save,PASS
+Skyline Express,60,Purple train (static),Board,41.23,Side,Board save,Board save,PASS
+Skyline Express,60,Purple train (static),Board,41.23,Roof,Roof,Roof,PASS
+Skyline Express,60,Purple train (static),Rush,50.92,Front,Catch,Catch,PASS
+Skyline Express,60,Purple train (static),Rush,50.92,Side,Close,Close,PASS
+Skyline Express,60,Purple train (static),Rush,50.92,Roof,Roof,Roof,PASS
+Skyline Express,60,Purple train (static),Shield,38,Front,Shield save,Shield save,PASS
+Skyline Express,60,Purple train (static),Shield,38,Side,Shield save,Shield save,PASS
+Skyline Express,60,Purple train (static),Shield,38,Roof,Roof,Roof,PASS
+Skyline Express,60,Purple train (static),Rush + Board,54.15,Front,Board save,Board save,PASS
+Skyline Express,60,Purple train (static),Rush + Board,54.15,Side,Board save,Board save,PASS
+Skyline Express,60,Purple train (static),Rush + Board,54.15,Roof,Roof,Roof,PASS
+Skyline Express,60,Purple train (static),Rush + Shield,50.92,Front,Shield save,Shield save,PASS
+Skyline Express,60,Purple train (static),Rush + Shield,50.92,Side,Shield save,Shield save,PASS
+Skyline Express,60,Purple train (static),Rush + Shield,50.92,Roof,Roof,Roof,PASS
+Skyline Express,60,Purple train (moving),Base,24,Front,Catch,Catch,PASS
+Skyline Express,60,Purple train (moving),Base,24,Side,Close,Close,PASS
+Skyline Express,60,Purple train (moving),Base,24,Roof,Roof,Roof,PASS
+Skyline Express,60,Purple train (moving),Top,38,Front,Catch,Catch,PASS
+Skyline Express,60,Purple train (moving),Top,38,Side,Close,Close,PASS
+Skyline Express,60,Purple train (moving),Top,38,Roof,Roof,Roof,PASS
+Skyline Express,60,Purple train (moving),Board,41.23,Front,Board save,Board save,PASS
+Skyline Express,60,Purple train (moving),Board,41.23,Side,Board save,Board save,PASS
+Skyline Express,60,Purple train (moving),Board,41.23,Roof,Roof,Roof,PASS
+Skyline Express,60,Purple train (moving),Rush,50.92,Front,Catch,Catch,PASS
+Skyline Express,60,Purple train (moving),Rush,50.92,Side,Close,Close,PASS
+Skyline Express,60,Purple train (moving),Rush,50.92,Roof,Roof,Roof,PASS
+Skyline Express,60,Purple train (moving),Shield,38,Front,Shield save,Shield save,PASS
+Skyline Express,60,Purple train (moving),Shield,38,Side,Shield save,Shield save,PASS
+Skyline Express,60,Purple train (moving),Shield,38,Roof,Roof,Roof,PASS
+Skyline Express,60,Purple train (moving),Rush + Board,54.15,Front,Board save,Board save,PASS
+Skyline Express,60,Purple train (moving),Rush + Board,54.15,Side,Board save,Board save,PASS
+Skyline Express,60,Purple train (moving),Rush + Board,54.15,Roof,Roof,Roof,PASS
+Skyline Express,60,Purple train (moving),Rush + Shield,50.92,Front,Shield save,Shield save,PASS
+Skyline Express,60,Purple train (moving),Rush + Shield,50.92,Side,Shield save,Shield save,PASS
+Skyline Express,60,Purple train (moving),Rush + Shield,50.92,Roof,Roof,Roof,PASS
+Skyline Express,60,Purple train (switch),Base,24,Front,Catch,Catch,PASS
+Skyline Express,60,Purple train (switch),Base,24,Side,Close,Close,PASS
+Skyline Express,60,Purple train (switch),Base,24,Roof,Roof,Roof,PASS
+Skyline Express,60,Purple train (switch),Top,38,Front,Catch,Catch,PASS
+Skyline Express,60,Purple train (switch),Top,38,Side,Close,Close,PASS
+Skyline Express,60,Purple train (switch),Top,38,Roof,Roof,Roof,PASS
+Skyline Express,60,Purple train (switch),Board,41.23,Front,Board save,Board save,PASS
+Skyline Express,60,Purple train (switch),Board,41.23,Side,Board save,Board save,PASS
+Skyline Express,60,Purple train (switch),Board,41.23,Roof,Roof,Roof,PASS
+Skyline Express,60,Purple train (switch),Rush,50.92,Front,Catch,Catch,PASS
+Skyline Express,60,Purple train (switch),Rush,50.92,Side,Close,Close,PASS
+Skyline Express,60,Purple train (switch),Rush,50.92,Roof,Roof,Roof,PASS
+Skyline Express,60,Purple train (switch),Shield,38,Front,Shield save,Shield save,PASS
+Skyline Express,60,Purple train (switch),Shield,38,Side,Shield save,Shield save,PASS
+Skyline Express,60,Purple train (switch),Shield,38,Roof,Roof,Roof,PASS
+Skyline Express,60,Purple train (switch),Rush + Board,54.15,Front,Board save,Board save,PASS
+Skyline Express,60,Purple train (switch),Rush + Board,54.15,Side,Board save,Board save,PASS
+Skyline Express,60,Purple train (switch),Rush + Board,54.15,Roof,Roof,Roof,PASS
+Skyline Express,60,Purple train (switch),Rush + Shield,50.92,Front,Shield save,Shield save,PASS
+Skyline Express,60,Purple train (switch),Rush + Shield,50.92,Side,Shield save,Shield save,PASS
+Skyline Express,60,Purple train (switch),Rush + Shield,50.92,Roof,Roof,Roof,PASS
+Skyline Express,60,Midnight train (static),Base,24,Front,Catch,Catch,PASS
+Skyline Express,60,Midnight train (static),Base,24,Side,Close,Close,PASS
+Skyline Express,60,Midnight train (static),Base,24,Roof,Roof,Roof,PASS
+Skyline Express,60,Midnight train (static),Top,38,Front,Catch,Catch,PASS
+Skyline Express,60,Midnight train (static),Top,38,Side,Close,Close,PASS
+Skyline Express,60,Midnight train (static),Top,38,Roof,Roof,Roof,PASS
+Skyline Express,60,Midnight train (static),Board,41.23,Front,Board save,Board save,PASS
+Skyline Express,60,Midnight train (static),Board,41.23,Side,Board save,Board save,PASS
+Skyline Express,60,Midnight train (static),Board,41.23,Roof,Roof,Roof,PASS
+Skyline Express,60,Midnight train (static),Rush,50.92,Front,Catch,Catch,PASS
+Skyline Express,60,Midnight train (static),Rush,50.92,Side,Close,Close,PASS
+Skyline Express,60,Midnight train (static),Rush,50.92,Roof,Roof,Roof,PASS
+Skyline Express,60,Midnight train (static),Shield,38,Front,Shield save,Shield save,PASS
+Skyline Express,60,Midnight train (static),Shield,38,Side,Shield save,Shield save,PASS
+Skyline Express,60,Midnight train (static),Shield,38,Roof,Roof,Roof,PASS
+Skyline Express,60,Midnight train (static),Rush + Board,54.15,Front,Board save,Board save,PASS
+Skyline Express,60,Midnight train (static),Rush + Board,54.15,Side,Board save,Board save,PASS
+Skyline Express,60,Midnight train (static),Rush + Board,54.15,Roof,Roof,Roof,PASS
+Skyline Express,60,Midnight train (static),Rush + Shield,50.92,Front,Shield save,Shield save,PASS
+Skyline Express,60,Midnight train (static),Rush + Shield,50.92,Side,Shield save,Shield save,PASS
+Skyline Express,60,Midnight train (static),Rush + Shield,50.92,Roof,Roof,Roof,PASS
+Skyline Express,60,Midnight train (moving),Base,24,Front,Catch,Catch,PASS
+Skyline Express,60,Midnight train (moving),Base,24,Side,Close,Close,PASS
+Skyline Express,60,Midnight train (moving),Base,24,Roof,Roof,Roof,PASS
+Skyline Express,60,Midnight train (moving),Top,38,Front,Catch,Catch,PASS
+Skyline Express,60,Midnight train (moving),Top,38,Side,Close,Close,PASS
+Skyline Express,60,Midnight train (moving),Top,38,Roof,Roof,Roof,PASS
+Skyline Express,60,Midnight train (moving),Board,41.23,Front,Board save,Board save,PASS
+Skyline Express,60,Midnight train (moving),Board,41.23,Side,Board save,Board save,PASS
+Skyline Express,60,Midnight train (moving),Board,41.23,Roof,Roof,Roof,PASS
+Skyline Express,60,Midnight train (moving),Rush,50.92,Front,Catch,Catch,PASS
+Skyline Express,60,Midnight train (moving),Rush,50.92,Side,Close,Close,PASS
+Skyline Express,60,Midnight train (moving),Rush,50.92,Roof,Roof,Roof,PASS
+Skyline Express,60,Midnight train (moving),Shield,38,Front,Shield save,Shield save,PASS
+Skyline Express,60,Midnight train (moving),Shield,38,Side,Shield save,Shield save,PASS
+Skyline Express,60,Midnight train (moving),Shield,38,Roof,Roof,Roof,PASS
+Skyline Express,60,Midnight train (moving),Rush + Board,54.15,Front,Board save,Board save,PASS
+Skyline Express,60,Midnight train (moving),Rush + Board,54.15,Side,Board save,Board save,PASS
+Skyline Express,60,Midnight train (moving),Rush + Board,54.15,Roof,Roof,Roof,PASS
+Skyline Express,60,Midnight train (moving),Rush + Shield,50.92,Front,Shield save,Shield save,PASS
+Skyline Express,60,Midnight train (moving),Rush + Shield,50.92,Side,Shield save,Shield save,PASS
+Skyline Express,60,Midnight train (moving),Rush + Shield,50.92,Roof,Roof,Roof,PASS
+Skyline Express,60,Midnight train (switch),Base,24,Front,Catch,Catch,PASS
+Skyline Express,60,Midnight train (switch),Base,24,Side,Close,Close,PASS
+Skyline Express,60,Midnight train (switch),Base,24,Roof,Roof,Roof,PASS
+Skyline Express,60,Midnight train (switch),Top,38,Front,Catch,Catch,PASS
+Skyline Express,60,Midnight train (switch),Top,38,Side,Close,Close,PASS
+Skyline Express,60,Midnight train (switch),Top,38,Roof,Roof,Roof,PASS
+Skyline Express,60,Midnight train (switch),Board,41.23,Front,Board save,Board save,PASS
+Skyline Express,60,Midnight train (switch),Board,41.23,Side,Board save,Board save,PASS
+Skyline Express,60,Midnight train (switch),Board,41.23,Roof,Roof,Roof,PASS
+Skyline Express,60,Midnight train (switch),Rush,50.92,Front,Catch,Catch,PASS
+Skyline Express,60,Midnight train (switch),Rush,50.92,Side,Close,Close,PASS
+Skyline Express,60,Midnight train (switch),Rush,50.92,Roof,Roof,Roof,PASS
+Skyline Express,60,Midnight train (switch),Shield,38,Front,Shield save,Shield save,PASS
+Skyline Express,60,Midnight train (switch),Shield,38,Side,Shield save,Shield save,PASS
+Skyline Express,60,Midnight train (switch),Shield,38,Roof,Roof,Roof,PASS
+Skyline Express,60,Midnight train (switch),Rush + Board,54.15,Front,Board save,Board save,PASS
+Skyline Express,60,Midnight train (switch),Rush + Board,54.15,Side,Board save,Board save,PASS
+Skyline Express,60,Midnight train (switch),Rush + Board,54.15,Roof,Roof,Roof,PASS
+Skyline Express,60,Midnight train (switch),Rush + Shield,50.92,Front,Shield save,Shield save,PASS
+Skyline Express,60,Midnight train (switch),Rush + Shield,50.92,Side,Shield save,Shield save,PASS
+Skyline Express,60,Midnight train (switch),Rush + Shield,50.92,Roof,Roof,Roof,PASS
+Skyline Express,60,Blue freight crate,Base,24,Front,Catch,Catch,PASS
+Skyline Express,60,Blue freight crate,Base,24,Side,Close,Close,PASS
+Skyline Express,60,Blue freight crate,Base,24,Roof,Roof,Roof,PASS
+Skyline Express,60,Blue freight crate,Top,38,Front,Catch,Catch,PASS
+Skyline Express,60,Blue freight crate,Top,38,Side,Close,Close,PASS
+Skyline Express,60,Blue freight crate,Top,38,Roof,Roof,Roof,PASS
+Skyline Express,60,Blue freight crate,Board,41.23,Front,Board save,Board save,PASS
+Skyline Express,60,Blue freight crate,Board,41.23,Side,Board save,Board save,PASS
+Skyline Express,60,Blue freight crate,Board,41.23,Roof,Roof,Roof,PASS
+Skyline Express,60,Blue freight crate,Rush,50.92,Front,Catch,Catch,PASS
+Skyline Express,60,Blue freight crate,Rush,50.92,Side,Close,Close,PASS
+Skyline Express,60,Blue freight crate,Rush,50.92,Roof,Roof,Roof,PASS
+Skyline Express,60,Blue freight crate,Shield,38,Front,Shield save,Shield save,PASS
+Skyline Express,60,Blue freight crate,Shield,38,Side,Shield save,Shield save,PASS
+Skyline Express,60,Blue freight crate,Shield,38,Roof,Roof,Roof,PASS
+Skyline Express,60,Blue freight crate,Rush + Board,54.15,Front,Board save,Board save,PASS
+Skyline Express,60,Blue freight crate,Rush + Board,54.15,Side,Board save,Board save,PASS
+Skyline Express,60,Blue freight crate,Rush + Board,54.15,Roof,Roof,Roof,PASS
+Skyline Express,60,Blue freight crate,Rush + Shield,50.92,Front,Shield save,Shield save,PASS
+Skyline Express,60,Blue freight crate,Rush + Shield,50.92,Side,Shield save,Shield save,PASS
+Skyline Express,60,Blue freight crate,Rush + Shield,50.92,Roof,Roof,Roof,PASS
+Skyline Express,60,Red freight crate,Base,24,Front,Catch,Catch,PASS
+Skyline Express,60,Red freight crate,Base,24,Side,Close,Close,PASS
+Skyline Express,60,Red freight crate,Base,24,Roof,Roof,Roof,PASS
+Skyline Express,60,Red freight crate,Top,38,Front,Catch,Catch,PASS
+Skyline Express,60,Red freight crate,Top,38,Side,Close,Close,PASS
+Skyline Express,60,Red freight crate,Top,38,Roof,Roof,Roof,PASS
+Skyline Express,60,Red freight crate,Board,41.23,Front,Board save,Board save,PASS
+Skyline Express,60,Red freight crate,Board,41.23,Side,Board save,Board save,PASS
+Skyline Express,60,Red freight crate,Board,41.23,Roof,Roof,Roof,PASS
+Skyline Express,60,Red freight crate,Rush,50.92,Front,Catch,Catch,PASS
+Skyline Express,60,Red freight crate,Rush,50.92,Side,Close,Close,PASS
+Skyline Express,60,Red freight crate,Rush,50.92,Roof,Roof,Roof,PASS
+Skyline Express,60,Red freight crate,Shield,38,Front,Shield save,Shield save,PASS
+Skyline Express,60,Red freight crate,Shield,38,Side,Shield save,Shield save,PASS
+Skyline Express,60,Red freight crate,Shield,38,Roof,Roof,Roof,PASS
+Skyline Express,60,Red freight crate,Rush + Board,54.15,Front,Board save,Board save,PASS
+Skyline Express,60,Red freight crate,Rush + Board,54.15,Side,Board save,Board save,PASS
+Skyline Express,60,Red freight crate,Rush + Board,54.15,Roof,Roof,Roof,PASS
+Skyline Express,60,Red freight crate,Rush + Shield,50.92,Front,Shield save,Shield save,PASS
+Skyline Express,60,Red freight crate,Rush + Shield,50.92,Side,Shield save,Shield save,PASS
+Skyline Express,60,Red freight crate,Rush + Shield,50.92,Roof,Roof,Roof,PASS
+Skyline Express,60,Taxi,Base,24,Front,Catch,Catch,PASS
+Skyline Express,60,Taxi,Base,24,Side,Close,Close,PASS
+Skyline Express,60,Taxi,Base,24,Roof,Roof,Roof,PASS
+Skyline Express,60,Taxi,Top,38,Front,Catch,Catch,PASS
+Skyline Express,60,Taxi,Top,38,Side,Close,Close,PASS
+Skyline Express,60,Taxi,Top,38,Roof,Roof,Roof,PASS
+Skyline Express,60,Taxi,Board,41.23,Front,Board save,Board save,PASS
+Skyline Express,60,Taxi,Board,41.23,Side,Board save,Board save,PASS
+Skyline Express,60,Taxi,Board,41.23,Roof,Roof,Roof,PASS
+Skyline Express,60,Taxi,Rush,50.92,Front,Catch,Catch,PASS
+Skyline Express,60,Taxi,Rush,50.92,Side,Close,Close,PASS
+Skyline Express,60,Taxi,Rush,50.92,Roof,Roof,Roof,PASS
+Skyline Express,60,Taxi,Shield,38,Front,Shield save,Shield save,PASS
+Skyline Express,60,Taxi,Shield,38,Side,Shield save,Shield save,PASS
+Skyline Express,60,Taxi,Shield,38,Roof,Roof,Roof,PASS
+Skyline Express,60,Taxi,Rush + Board,54.15,Front,Board save,Board save,PASS
+Skyline Express,60,Taxi,Rush + Board,54.15,Side,Board save,Board save,PASS
+Skyline Express,60,Taxi,Rush + Board,54.15,Roof,Roof,Roof,PASS
+Skyline Express,60,Taxi,Rush + Shield,50.92,Front,Shield save,Shield save,PASS
+Skyline Express,60,Taxi,Rush + Shield,50.92,Side,Shield save,Shield save,PASS
+Skyline Express,60,Taxi,Rush + Shield,50.92,Roof,Roof,Roof,PASS
+Skyline Express,60,SUV,Base,24,Front,Catch,Catch,PASS
+Skyline Express,60,SUV,Base,24,Side,Close,Close,PASS
+Skyline Express,60,SUV,Base,24,Roof,Roof,Roof,PASS
+Skyline Express,60,SUV,Top,38,Front,Catch,Catch,PASS
+Skyline Express,60,SUV,Top,38,Side,Close,Close,PASS
+Skyline Express,60,SUV,Top,38,Roof,Roof,Roof,PASS
+Skyline Express,60,SUV,Board,41.23,Front,Board save,Board save,PASS
+Skyline Express,60,SUV,Board,41.23,Side,Board save,Board save,PASS
+Skyline Express,60,SUV,Board,41.23,Roof,Roof,Roof,PASS
+Skyline Express,60,SUV,Rush,50.92,Front,Catch,Catch,PASS
+Skyline Express,60,SUV,Rush,50.92,Side,Close,Close,PASS
+Skyline Express,60,SUV,Rush,50.92,Roof,Roof,Roof,PASS
+Skyline Express,60,SUV,Shield,38,Front,Shield save,Shield save,PASS
+Skyline Express,60,SUV,Shield,38,Side,Shield save,Shield save,PASS
+Skyline Express,60,SUV,Shield,38,Roof,Roof,Roof,PASS
+Skyline Express,60,SUV,Rush + Board,54.15,Front,Board save,Board save,PASS
+Skyline Express,60,SUV,Rush + Board,54.15,Side,Board save,Board save,PASS
+Skyline Express,60,SUV,Rush + Board,54.15,Roof,Roof,Roof,PASS
+Skyline Express,60,SUV,Rush + Shield,50.92,Front,Shield save,Shield save,PASS
+Skyline Express,60,SUV,Rush + Shield,50.92,Side,Shield save,Shield save,PASS
+Skyline Express,60,SUV,Rush + Shield,50.92,Roof,Roof,Roof,PASS
+Skyline Express,60,Sports car,Base,24,Front,Catch,Catch,PASS
+Skyline Express,60,Sports car,Base,24,Side,Close,Close,PASS
+Skyline Express,60,Sports car,Base,24,Roof,Roof,Roof,PASS
+Skyline Express,60,Sports car,Top,38,Front,Catch,Catch,PASS
+Skyline Express,60,Sports car,Top,38,Side,Close,Close,PASS
+Skyline Express,60,Sports car,Top,38,Roof,Roof,Roof,PASS
+Skyline Express,60,Sports car,Board,41.23,Front,Board save,Board save,PASS
+Skyline Express,60,Sports car,Board,41.23,Side,Board save,Board save,PASS
+Skyline Express,60,Sports car,Board,41.23,Roof,Roof,Roof,PASS
+Skyline Express,60,Sports car,Rush,50.92,Front,Catch,Catch,PASS
+Skyline Express,60,Sports car,Rush,50.92,Side,Close,Close,PASS
+Skyline Express,60,Sports car,Rush,50.92,Roof,Roof,Roof,PASS
+Skyline Express,60,Sports car,Shield,38,Front,Shield save,Shield save,PASS
+Skyline Express,60,Sports car,Shield,38,Side,Shield save,Shield save,PASS
+Skyline Express,60,Sports car,Shield,38,Roof,Roof,Roof,PASS
+Skyline Express,60,Sports car,Rush + Board,54.15,Front,Board save,Board save,PASS
+Skyline Express,60,Sports car,Rush + Board,54.15,Side,Board save,Board save,PASS
+Skyline Express,60,Sports car,Rush + Board,54.15,Roof,Roof,Roof,PASS
+Skyline Express,60,Sports car,Rush + Shield,50.92,Front,Shield save,Shield save,PASS
+Skyline Express,60,Sports car,Rush + Shield,50.92,Side,Shield save,Shield save,PASS
+Skyline Express,60,Sports car,Rush + Shield,50.92,Roof,Roof,Roof,PASS
+Skyline Express,60,Sports car (switch),Base,24,Front,Catch,Catch,PASS
+Skyline Express,60,Sports car (switch),Base,24,Side,Close,Close,PASS
+Skyline Express,60,Sports car (switch),Base,24,Roof,Roof,Roof,PASS
+Skyline Express,60,Sports car (switch),Top,38,Front,Catch,Catch,PASS
+Skyline Express,60,Sports car (switch),Top,38,Side,Close,Close,PASS
+Skyline Express,60,Sports car (switch),Top,38,Roof,Roof,Roof,PASS
+Skyline Express,60,Sports car (switch),Board,41.23,Front,Board save,Board save,PASS
+Skyline Express,60,Sports car (switch),Board,41.23,Side,Board save,Board save,PASS
+Skyline Express,60,Sports car (switch),Board,41.23,Roof,Roof,Roof,PASS
+Skyline Express,60,Sports car (switch),Rush,50.92,Front,Catch,Catch,PASS
+Skyline Express,60,Sports car (switch),Rush,50.92,Side,Close,Close,PASS
+Skyline Express,60,Sports car (switch),Rush,50.92,Roof,Roof,Roof,PASS
+Skyline Express,60,Sports car (switch),Shield,38,Front,Shield save,Shield save,PASS
+Skyline Express,60,Sports car (switch),Shield,38,Side,Shield save,Shield save,PASS
+Skyline Express,60,Sports car (switch),Shield,38,Roof,Roof,Roof,PASS
+Skyline Express,60,Sports car (switch),Rush + Board,54.15,Front,Board save,Board save,PASS
+Skyline Express,60,Sports car (switch),Rush + Board,54.15,Side,Board save,Board save,PASS
+Skyline Express,60,Sports car (switch),Rush + Board,54.15,Roof,Roof,Roof,PASS
+Skyline Express,60,Sports car (switch),Rush + Shield,50.92,Front,Shield save,Shield save,PASS
+Skyline Express,60,Sports car (switch),Rush + Shield,50.92,Side,Shield save,Shield save,PASS
+Skyline Express,60,Sports car (switch),Rush + Shield,50.92,Roof,Roof,Roof,PASS
+Skyline Express,60,Delivery van,Base,24,Front,Catch,Catch,PASS
+Skyline Express,60,Delivery van,Base,24,Side,Close,Close,PASS
+Skyline Express,60,Delivery van,Base,24,Roof,Roof,Roof,PASS
+Skyline Express,60,Delivery van,Top,38,Front,Catch,Catch,PASS
+Skyline Express,60,Delivery van,Top,38,Side,Close,Close,PASS
+Skyline Express,60,Delivery van,Top,38,Roof,Roof,Roof,PASS
+Skyline Express,60,Delivery van,Board,41.23,Front,Board save,Board save,PASS
+Skyline Express,60,Delivery van,Board,41.23,Side,Board save,Board save,PASS
+Skyline Express,60,Delivery van,Board,41.23,Roof,Roof,Roof,PASS
+Skyline Express,60,Delivery van,Rush,50.92,Front,Catch,Catch,PASS
+Skyline Express,60,Delivery van,Rush,50.92,Side,Close,Close,PASS
+Skyline Express,60,Delivery van,Rush,50.92,Roof,Roof,Roof,PASS
+Skyline Express,60,Delivery van,Shield,38,Front,Shield save,Shield save,PASS
+Skyline Express,60,Delivery van,Shield,38,Side,Shield save,Shield save,PASS
+Skyline Express,60,Delivery van,Shield,38,Roof,Roof,Roof,PASS
+Skyline Express,60,Delivery van,Rush + Board,54.15,Front,Board save,Board save,PASS
+Skyline Express,60,Delivery van,Rush + Board,54.15,Side,Board save,Board save,PASS
+Skyline Express,60,Delivery van,Rush + Board,54.15,Roof,Roof,Roof,PASS
+Skyline Express,60,Delivery van,Rush + Shield,50.92,Front,Shield save,Shield save,PASS
+Skyline Express,60,Delivery van,Rush + Shield,50.92,Side,Shield save,Shield save,PASS
+Skyline Express,60,Delivery van,Rush + Shield,50.92,Roof,Roof,Roof,PASS
+Skyline Express,60,Delivery van (switch),Base,24,Front,Catch,Catch,PASS
+Skyline Express,60,Delivery van (switch),Base,24,Side,Close,Close,PASS
+Skyline Express,60,Delivery van (switch),Base,24,Roof,Roof,Roof,PASS
+Skyline Express,60,Delivery van (switch),Top,38,Front,Catch,Catch,PASS
+Skyline Express,60,Delivery van (switch),Top,38,Side,Close,Close,PASS
+Skyline Express,60,Delivery van (switch),Top,38,Roof,Roof,Roof,PASS
+Skyline Express,60,Delivery van (switch),Board,41.23,Front,Board save,Board save,PASS
+Skyline Express,60,Delivery van (switch),Board,41.23,Side,Board save,Board save,PASS
+Skyline Express,60,Delivery van (switch),Board,41.23,Roof,Roof,Roof,PASS
+Skyline Express,60,Delivery van (switch),Rush,50.92,Front,Catch,Catch,PASS
+Skyline Express,60,Delivery van (switch),Rush,50.92,Side,Close,Close,PASS
+Skyline Express,60,Delivery van (switch),Rush,50.92,Roof,Roof,Roof,PASS
+Skyline Express,60,Delivery van (switch),Shield,38,Front,Shield save,Shield save,PASS
+Skyline Express,60,Delivery van (switch),Shield,38,Side,Shield save,Shield save,PASS
+Skyline Express,60,Delivery van (switch),Shield,38,Roof,Roof,Roof,PASS
+Skyline Express,60,Delivery van (switch),Rush + Board,54.15,Front,Board save,Board save,PASS
+Skyline Express,60,Delivery van (switch),Rush + Board,54.15,Side,Board save,Board save,PASS
+Skyline Express,60,Delivery van (switch),Rush + Board,54.15,Roof,Roof,Roof,PASS
+Skyline Express,60,Delivery van (switch),Rush + Shield,50.92,Front,Shield save,Shield save,PASS
+Skyline Express,60,Delivery van (switch),Rush + Shield,50.92,Side,Shield save,Shield save,PASS
+Skyline Express,60,Delivery van (switch),Rush + Shield,50.92,Roof,Roof,Roof,PASS
+Skyline Express,60,Ambulance,Base,24,Front,Catch,Catch,PASS
+Skyline Express,60,Ambulance,Base,24,Side,Close,Close,PASS
+Skyline Express,60,Ambulance,Base,24,Roof,Roof,Roof,PASS
+Skyline Express,60,Ambulance,Top,38,Front,Catch,Catch,PASS
+Skyline Express,60,Ambulance,Top,38,Side,Close,Close,PASS
+Skyline Express,60,Ambulance,Top,38,Roof,Roof,Roof,PASS
+Skyline Express,60,Ambulance,Board,41.23,Front,Board save,Board save,PASS
+Skyline Express,60,Ambulance,Board,41.23,Side,Board save,Board save,PASS
+Skyline Express,60,Ambulance,Board,41.23,Roof,Roof,Roof,PASS
+Skyline Express,60,Ambulance,Rush,50.92,Front,Catch,Catch,PASS
+Skyline Express,60,Ambulance,Rush,50.92,Side,Close,Close,PASS
+Skyline Express,60,Ambulance,Rush,50.92,Roof,Roof,Roof,PASS
+Skyline Express,60,Ambulance,Shield,38,Front,Shield save,Shield save,PASS
+Skyline Express,60,Ambulance,Shield,38,Side,Shield save,Shield save,PASS
+Skyline Express,60,Ambulance,Shield,38,Roof,Roof,Roof,PASS
+Skyline Express,60,Ambulance,Rush + Board,54.15,Front,Board save,Board save,PASS
+Skyline Express,60,Ambulance,Rush + Board,54.15,Side,Board save,Board save,PASS
+Skyline Express,60,Ambulance,Rush + Board,54.15,Roof,Roof,Roof,PASS
+Skyline Express,60,Ambulance,Rush + Shield,50.92,Front,Shield save,Shield save,PASS
+Skyline Express,60,Ambulance,Rush + Shield,50.92,Side,Shield save,Shield save,PASS
+Skyline Express,60,Ambulance,Rush + Shield,50.92,Roof,Roof,Roof,PASS
+Skyline Express,60,Ambulance (switch),Base,24,Front,Catch,Catch,PASS
+Skyline Express,60,Ambulance (switch),Base,24,Side,Close,Close,PASS
+Skyline Express,60,Ambulance (switch),Base,24,Roof,Roof,Roof,PASS
+Skyline Express,60,Ambulance (switch),Top,38,Front,Catch,Catch,PASS
+Skyline Express,60,Ambulance (switch),Top,38,Side,Close,Close,PASS
+Skyline Express,60,Ambulance (switch),Top,38,Roof,Roof,Roof,PASS
+Skyline Express,60,Ambulance (switch),Board,41.23,Front,Board save,Board save,PASS
+Skyline Express,60,Ambulance (switch),Board,41.23,Side,Board save,Board save,PASS
+Skyline Express,60,Ambulance (switch),Board,41.23,Roof,Roof,Roof,PASS
+Skyline Express,60,Ambulance (switch),Rush,50.92,Front,Catch,Catch,PASS
+Skyline Express,60,Ambulance (switch),Rush,50.92,Side,Close,Close,PASS
+Skyline Express,60,Ambulance (switch),Rush,50.92,Roof,Roof,Roof,PASS
+Skyline Express,60,Ambulance (switch),Shield,38,Front,Shield save,Shield save,PASS
+Skyline Express,60,Ambulance (switch),Shield,38,Side,Shield save,Shield save,PASS
+Skyline Express,60,Ambulance (switch),Shield,38,Roof,Roof,Roof,PASS
+Skyline Express,60,Ambulance (switch),Rush + Board,54.15,Front,Board save,Board save,PASS
+Skyline Express,60,Ambulance (switch),Rush + Board,54.15,Side,Board save,Board save,PASS
+Skyline Express,60,Ambulance (switch),Rush + Board,54.15,Roof,Roof,Roof,PASS
+Skyline Express,60,Ambulance (switch),Rush + Shield,50.92,Front,Shield save,Shield save,PASS
+Skyline Express,60,Ambulance (switch),Rush + Shield,50.92,Side,Shield save,Shield save,PASS
+Skyline Express,60,Ambulance (switch),Rush + Shield,50.92,Roof,Roof,Roof,PASS
+Capitol Run,30,Red train (static),Base,24,Front,Catch,Catch,PASS
+Capitol Run,30,Red train (static),Base,24,Side,Close,Close,PASS
+Capitol Run,30,Red train (static),Base,24,Roof,Roof,Roof,PASS
+Capitol Run,30,Red train (static),Top,38,Front,Catch,Catch,PASS
+Capitol Run,30,Red train (static),Top,38,Side,Close,Close,PASS
+Capitol Run,30,Red train (static),Top,38,Roof,Roof,Roof,PASS
+Capitol Run,30,Red train (static),Board,41.23,Front,Board save,Board save,PASS
+Capitol Run,30,Red train (static),Board,41.23,Side,Board save,Board save,PASS
+Capitol Run,30,Red train (static),Board,41.23,Roof,Roof,Roof,PASS
+Capitol Run,30,Red train (static),Rush,50.92,Front,Catch,Catch,PASS
+Capitol Run,30,Red train (static),Rush,50.92,Side,Close,Close,PASS
+Capitol Run,30,Red train (static),Rush,50.92,Roof,Roof,Roof,PASS
+Capitol Run,30,Red train (static),Shield,38,Front,Shield save,Shield save,PASS
+Capitol Run,30,Red train (static),Shield,38,Side,Shield save,Shield save,PASS
+Capitol Run,30,Red train (static),Shield,38,Roof,Roof,Roof,PASS
+Capitol Run,30,Red train (static),Rush + Board,54.15,Front,Board save,Board save,PASS
+Capitol Run,30,Red train (static),Rush + Board,54.15,Side,Board save,Board save,PASS
+Capitol Run,30,Red train (static),Rush + Board,54.15,Roof,Roof,Roof,PASS
+Capitol Run,30,Red train (static),Rush + Shield,50.92,Front,Shield save,Shield save,PASS
+Capitol Run,30,Red train (static),Rush + Shield,50.92,Side,Shield save,Shield save,PASS
+Capitol Run,30,Red train (static),Rush + Shield,50.92,Roof,Roof,Roof,PASS
+Capitol Run,30,Red train (moving),Base,24,Front,Catch,Catch,PASS
+Capitol Run,30,Red train (moving),Base,24,Side,Close,Close,PASS
+Capitol Run,30,Red train (moving),Base,24,Roof,Roof,Roof,PASS
+Capitol Run,30,Red train (moving),Top,38,Front,Catch,Catch,PASS
+Capitol Run,30,Red train (moving),Top,38,Side,Close,Close,PASS
+Capitol Run,30,Red train (moving),Top,38,Roof,Roof,Roof,PASS
+Capitol Run,30,Red train (moving),Board,41.23,Front,Board save,Board save,PASS
+Capitol Run,30,Red train (moving),Board,41.23,Side,Board save,Board save,PASS
+Capitol Run,30,Red train (moving),Board,41.23,Roof,Roof,Roof,PASS
+Capitol Run,30,Red train (moving),Rush,50.92,Front,Catch,Catch,PASS
+Capitol Run,30,Red train (moving),Rush,50.92,Side,Close,Close,PASS
+Capitol Run,30,Red train (moving),Rush,50.92,Roof,Roof,Roof,PASS
+Capitol Run,30,Red train (moving),Shield,38,Front,Shield save,Shield save,PASS
+Capitol Run,30,Red train (moving),Shield,38,Side,Shield save,Shield save,PASS
+Capitol Run,30,Red train (moving),Shield,38,Roof,Roof,Roof,PASS
+Capitol Run,30,Red train (moving),Rush + Board,54.15,Front,Board save,Board save,PASS
+Capitol Run,30,Red train (moving),Rush + Board,54.15,Side,Board save,Board save,PASS
+Capitol Run,30,Red train (moving),Rush + Board,54.15,Roof,Roof,Roof,PASS
+Capitol Run,30,Red train (moving),Rush + Shield,50.92,Front,Shield save,Shield save,PASS
+Capitol Run,30,Red train (moving),Rush + Shield,50.92,Side,Shield save,Shield save,PASS
+Capitol Run,30,Red train (moving),Rush + Shield,50.92,Roof,Roof,Roof,PASS
+Capitol Run,30,Blue train (static),Base,24,Front,Catch,Catch,PASS
+Capitol Run,30,Blue train (static),Base,24,Side,Close,Close,PASS
+Capitol Run,30,Blue train (static),Base,24,Roof,Roof,Roof,PASS
+Capitol Run,30,Blue train (static),Top,38,Front,Catch,Catch,PASS
+Capitol Run,30,Blue train (static),Top,38,Side,Close,Close,PASS
+Capitol Run,30,Blue train (static),Top,38,Roof,Roof,Roof,PASS
+Capitol Run,30,Blue train (static),Board,41.23,Front,Board save,Board save,PASS
+Capitol Run,30,Blue train (static),Board,41.23,Side,Board save,Board save,PASS
+Capitol Run,30,Blue train (static),Board,41.23,Roof,Roof,Roof,PASS
+Capitol Run,30,Blue train (static),Rush,50.92,Front,Catch,Catch,PASS
+Capitol Run,30,Blue train (static),Rush,50.92,Side,Close,Close,PASS
+Capitol Run,30,Blue train (static),Rush,50.92,Roof,Roof,Roof,PASS
+Capitol Run,30,Blue train (static),Shield,38,Front,Shield save,Shield save,PASS
+Capitol Run,30,Blue train (static),Shield,38,Side,Shield save,Shield save,PASS
+Capitol Run,30,Blue train (static),Shield,38,Roof,Roof,Roof,PASS
+Capitol Run,30,Blue train (static),Rush + Board,54.15,Front,Board save,Board save,PASS
+Capitol Run,30,Blue train (static),Rush + Board,54.15,Side,Board save,Board save,PASS
+Capitol Run,30,Blue train (static),Rush + Board,54.15,Roof,Roof,Roof,PASS
+Capitol Run,30,Blue train (static),Rush + Shield,50.92,Front,Shield save,Shield save,PASS
+Capitol Run,30,Blue train (static),Rush + Shield,50.92,Side,Shield save,Shield save,PASS
+Capitol Run,30,Blue train (static),Rush + Shield,50.92,Roof,Roof,Roof,PASS
+Capitol Run,30,Blue train (moving),Base,24,Front,Catch,Catch,PASS
+Capitol Run,30,Blue train (moving),Base,24,Side,Close,Close,PASS
+Capitol Run,30,Blue train (moving),Base,24,Roof,Roof,Roof,PASS
+Capitol Run,30,Blue train (moving),Top,38,Front,Catch,Catch,PASS
+Capitol Run,30,Blue train (moving),Top,38,Side,Close,Close,PASS
+Capitol Run,30,Blue train (moving),Top,38,Roof,Roof,Roof,PASS
+Capitol Run,30,Blue train (moving),Board,41.23,Front,Board save,Board save,PASS
+Capitol Run,30,Blue train (moving),Board,41.23,Side,Board save,Board save,PASS
+Capitol Run,30,Blue train (moving),Board,41.23,Roof,Roof,Roof,PASS
+Capitol Run,30,Blue train (moving),Rush,50.92,Front,Catch,Catch,PASS
+Capitol Run,30,Blue train (moving),Rush,50.92,Side,Close,Close,PASS
+Capitol Run,30,Blue train (moving),Rush,50.92,Roof,Roof,Roof,PASS
+Capitol Run,30,Blue train (moving),Shield,38,Front,Shield save,Shield save,PASS
+Capitol Run,30,Blue train (moving),Shield,38,Side,Shield save,Shield save,PASS
+Capitol Run,30,Blue train (moving),Shield,38,Roof,Roof,Roof,PASS
+Capitol Run,30,Blue train (moving),Rush + Board,54.15,Front,Board save,Board save,PASS
+Capitol Run,30,Blue train (moving),Rush + Board,54.15,Side,Board save,Board save,PASS
+Capitol Run,30,Blue train (moving),Rush + Board,54.15,Roof,Roof,Roof,PASS
+Capitol Run,30,Blue train (moving),Rush + Shield,50.92,Front,Shield save,Shield save,PASS
+Capitol Run,30,Blue train (moving),Rush + Shield,50.92,Side,Shield save,Shield save,PASS
+Capitol Run,30,Blue train (moving),Rush + Shield,50.92,Roof,Roof,Roof,PASS
+Capitol Run,30,Teal train (static),Base,24,Front,Catch,Catch,PASS
+Capitol Run,30,Teal train (static),Base,24,Side,Close,Close,PASS
+Capitol Run,30,Teal train (static),Base,24,Roof,Roof,Roof,PASS
+Capitol Run,30,Teal train (static),Top,38,Front,Catch,Catch,PASS
+Capitol Run,30,Teal train (static),Top,38,Side,Close,Close,PASS
+Capitol Run,30,Teal train (static),Top,38,Roof,Roof,Roof,PASS
+Capitol Run,30,Teal train (static),Board,41.23,Front,Board save,Board save,PASS
+Capitol Run,30,Teal train (static),Board,41.23,Side,Board save,Board save,PASS
+Capitol Run,30,Teal train (static),Board,41.23,Roof,Roof,Roof,PASS
+Capitol Run,30,Teal train (static),Rush,50.92,Front,Catch,Catch,PASS
+Capitol Run,30,Teal train (static),Rush,50.92,Side,Close,Close,PASS
+Capitol Run,30,Teal train (static),Rush,50.92,Roof,Roof,Roof,PASS
+Capitol Run,30,Teal train (static),Shield,38,Front,Shield save,Shield save,PASS
+Capitol Run,30,Teal train (static),Shield,38,Side,Shield save,Shield save,PASS
+Capitol Run,30,Teal train (static),Shield,38,Roof,Roof,Roof,PASS
+Capitol Run,30,Teal train (static),Rush + Board,54.15,Front,Board save,Board save,PASS
+Capitol Run,30,Teal train (static),Rush + Board,54.15,Side,Board save,Board save,PASS
+Capitol Run,30,Teal train (static),Rush + Board,54.15,Roof,Roof,Roof,PASS
+Capitol Run,30,Teal train (static),Rush + Shield,50.92,Front,Shield save,Shield save,PASS
+Capitol Run,30,Teal train (static),Rush + Shield,50.92,Side,Shield save,Shield save,PASS
+Capitol Run,30,Teal train (static),Rush + Shield,50.92,Roof,Roof,Roof,PASS
+Capitol Run,30,Teal train (moving),Base,24,Front,Catch,Catch,PASS
+Capitol Run,30,Teal train (moving),Base,24,Side,Close,Close,PASS
+Capitol Run,30,Teal train (moving),Base,24,Roof,Roof,Roof,PASS
+Capitol Run,30,Teal train (moving),Top,38,Front,Catch,Catch,PASS
+Capitol Run,30,Teal train (moving),Top,38,Side,Close,Close,PASS
+Capitol Run,30,Teal train (moving),Top,38,Roof,Roof,Roof,PASS
+Capitol Run,30,Teal train (moving),Board,41.23,Front,Board save,Board save,PASS
+Capitol Run,30,Teal train (moving),Board,41.23,Side,Board save,Board save,PASS
+Capitol Run,30,Teal train (moving),Board,41.23,Roof,Roof,Roof,PASS
+Capitol Run,30,Teal train (moving),Rush,50.92,Front,Catch,Catch,PASS
+Capitol Run,30,Teal train (moving),Rush,50.92,Side,Close,Close,PASS
+Capitol Run,30,Teal train (moving),Rush,50.92,Roof,Roof,Roof,PASS
+Capitol Run,30,Teal train (moving),Shield,38,Front,Shield save,Shield save,PASS
+Capitol Run,30,Teal train (moving),Shield,38,Side,Shield save,Shield save,PASS
+Capitol Run,30,Teal train (moving),Shield,38,Roof,Roof,Roof,PASS
+Capitol Run,30,Teal train (moving),Rush + Board,54.15,Front,Board save,Board save,PASS
+Capitol Run,30,Teal train (moving),Rush + Board,54.15,Side,Board save,Board save,PASS
+Capitol Run,30,Teal train (moving),Rush + Board,54.15,Roof,Roof,Roof,PASS
+Capitol Run,30,Teal train (moving),Rush + Shield,50.92,Front,Shield save,Shield save,PASS
+Capitol Run,30,Teal train (moving),Rush + Shield,50.92,Side,Shield save,Shield save,PASS
+Capitol Run,30,Teal train (moving),Rush + Shield,50.92,Roof,Roof,Roof,PASS
+Capitol Run,30,Orange train (static),Base,24,Front,Catch,Catch,PASS
+Capitol Run,30,Orange train (static),Base,24,Side,Close,Close,PASS
+Capitol Run,30,Orange train (static),Base,24,Roof,Roof,Roof,PASS
+Capitol Run,30,Orange train (static),Top,38,Front,Catch,Catch,PASS
+Capitol Run,30,Orange train (static),Top,38,Side,Close,Close,PASS
+Capitol Run,30,Orange train (static),Top,38,Roof,Roof,Roof,PASS
+Capitol Run,30,Orange train (static),Board,41.23,Front,Board save,Board save,PASS
+Capitol Run,30,Orange train (static),Board,41.23,Side,Board save,Board save,PASS
+Capitol Run,30,Orange train (static),Board,41.23,Roof,Roof,Roof,PASS
+Capitol Run,30,Orange train (static),Rush,50.92,Front,Catch,Catch,PASS
+Capitol Run,30,Orange train (static),Rush,50.92,Side,Close,Close,PASS
+Capitol Run,30,Orange train (static),Rush,50.92,Roof,Roof,Roof,PASS
+Capitol Run,30,Orange train (static),Shield,38,Front,Shield save,Shield save,PASS
+Capitol Run,30,Orange train (static),Shield,38,Side,Shield save,Shield save,PASS
+Capitol Run,30,Orange train (static),Shield,38,Roof,Roof,Roof,PASS
+Capitol Run,30,Orange train (static),Rush + Board,54.15,Front,Board save,Board save,PASS
+Capitol Run,30,Orange train (static),Rush + Board,54.15,Side,Board save,Board save,PASS
+Capitol Run,30,Orange train (static),Rush + Board,54.15,Roof,Roof,Roof,PASS
+Capitol Run,30,Orange train (static),Rush + Shield,50.92,Front,Shield save,Shield save,PASS
+Capitol Run,30,Orange train (static),Rush + Shield,50.92,Side,Shield save,Shield save,PASS
+Capitol Run,30,Orange train (static),Rush + Shield,50.92,Roof,Roof,Roof,PASS
+Capitol Run,30,Orange train (moving),Base,24,Front,Catch,Catch,PASS
+Capitol Run,30,Orange train (moving),Base,24,Side,Close,Close,PASS
+Capitol Run,30,Orange train (moving),Base,24,Roof,Roof,Roof,PASS
+Capitol Run,30,Orange train (moving),Top,38,Front,Catch,Catch,PASS
+Capitol Run,30,Orange train (moving),Top,38,Side,Close,Close,PASS
+Capitol Run,30,Orange train (moving),Top,38,Roof,Roof,Roof,PASS
+Capitol Run,30,Orange train (moving),Board,41.23,Front,Board save,Board save,PASS
+Capitol Run,30,Orange train (moving),Board,41.23,Side,Board save,Board save,PASS
+Capitol Run,30,Orange train (moving),Board,41.23,Roof,Roof,Roof,PASS
+Capitol Run,30,Orange train (moving),Rush,50.92,Front,Catch,Catch,PASS
+Capitol Run,30,Orange train (moving),Rush,50.92,Side,Close,Close,PASS
+Capitol Run,30,Orange train (moving),Rush,50.92,Roof,Roof,Roof,PASS
+Capitol Run,30,Orange train (moving),Shield,38,Front,Shield save,Shield save,PASS
+Capitol Run,30,Orange train (moving),Shield,38,Side,Shield save,Shield save,PASS
+Capitol Run,30,Orange train (moving),Shield,38,Roof,Roof,Roof,PASS
+Capitol Run,30,Orange train (moving),Rush + Board,54.15,Front,Board save,Board save,PASS
+Capitol Run,30,Orange train (moving),Rush + Board,54.15,Side,Board save,Board save,PASS
+Capitol Run,30,Orange train (moving),Rush + Board,54.15,Roof,Roof,Roof,PASS
+Capitol Run,30,Orange train (moving),Rush + Shield,50.92,Front,Shield save,Shield save,PASS
+Capitol Run,30,Orange train (moving),Rush + Shield,50.92,Side,Shield save,Shield save,PASS
+Capitol Run,30,Orange train (moving),Rush + Shield,50.92,Roof,Roof,Roof,PASS
+Capitol Run,30,Orange train (switch),Base,24,Front,Catch,Catch,PASS
+Capitol Run,30,Orange train (switch),Base,24,Side,Close,Close,PASS
+Capitol Run,30,Orange train (switch),Base,24,Roof,Roof,Roof,PASS
+Capitol Run,30,Orange train (switch),Top,38,Front,Catch,Catch,PASS
+Capitol Run,30,Orange train (switch),Top,38,Side,Close,Close,PASS
+Capitol Run,30,Orange train (switch),Top,38,Roof,Roof,Roof,PASS
+Capitol Run,30,Orange train (switch),Board,41.23,Front,Board save,Board save,PASS
+Capitol Run,30,Orange train (switch),Board,41.23,Side,Board save,Board save,PASS
+Capitol Run,30,Orange train (switch),Board,41.23,Roof,Roof,Roof,PASS
+Capitol Run,30,Orange train (switch),Rush,50.92,Front,Catch,Catch,PASS
+Capitol Run,30,Orange train (switch),Rush,50.92,Side,Close,Close,PASS
+Capitol Run,30,Orange train (switch),Rush,50.92,Roof,Roof,Roof,PASS
+Capitol Run,30,Orange train (switch),Shield,38,Front,Shield save,Shield save,PASS
+Capitol Run,30,Orange train (switch),Shield,38,Side,Shield save,Shield save,PASS
+Capitol Run,30,Orange train (switch),Shield,38,Roof,Roof,Roof,PASS
+Capitol Run,30,Orange train (switch),Rush + Board,54.15,Front,Board save,Board save,PASS
+Capitol Run,30,Orange train (switch),Rush + Board,54.15,Side,Board save,Board save,PASS
+Capitol Run,30,Orange train (switch),Rush + Board,54.15,Roof,Roof,Roof,PASS
+Capitol Run,30,Orange train (switch),Rush + Shield,50.92,Front,Shield save,Shield save,PASS
+Capitol Run,30,Orange train (switch),Rush + Shield,50.92,Side,Shield save,Shield save,PASS
+Capitol Run,30,Orange train (switch),Rush + Shield,50.92,Roof,Roof,Roof,PASS
+Capitol Run,30,Purple train (static),Base,24,Front,Catch,Catch,PASS
+Capitol Run,30,Purple train (static),Base,24,Side,Close,Close,PASS
+Capitol Run,30,Purple train (static),Base,24,Roof,Roof,Roof,PASS
+Capitol Run,30,Purple train (static),Top,38,Front,Catch,Catch,PASS
+Capitol Run,30,Purple train (static),Top,38,Side,Close,Close,PASS
+Capitol Run,30,Purple train (static),Top,38,Roof,Roof,Roof,PASS
+Capitol Run,30,Purple train (static),Board,41.23,Front,Board save,Board save,PASS
+Capitol Run,30,Purple train (static),Board,41.23,Side,Board save,Board save,PASS
+Capitol Run,30,Purple train (static),Board,41.23,Roof,Roof,Roof,PASS
+Capitol Run,30,Purple train (static),Rush,50.92,Front,Catch,Catch,PASS
+Capitol Run,30,Purple train (static),Rush,50.92,Side,Close,Close,PASS
+Capitol Run,30,Purple train (static),Rush,50.92,Roof,Roof,Roof,PASS
+Capitol Run,30,Purple train (static),Shield,38,Front,Shield save,Shield save,PASS
+Capitol Run,30,Purple train (static),Shield,38,Side,Shield save,Shield save,PASS
+Capitol Run,30,Purple train (static),Shield,38,Roof,Roof,Roof,PASS
+Capitol Run,30,Purple train (static),Rush + Board,54.15,Front,Board save,Board save,PASS
+Capitol Run,30,Purple train (static),Rush + Board,54.15,Side,Board save,Board save,PASS
+Capitol Run,30,Purple train (static),Rush + Board,54.15,Roof,Roof,Roof,PASS
+Capitol Run,30,Purple train (static),Rush + Shield,50.92,Front,Shield save,Shield save,PASS
+Capitol Run,30,Purple train (static),Rush + Shield,50.92,Side,Shield save,Shield save,PASS
+Capitol Run,30,Purple train (static),Rush + Shield,50.92,Roof,Roof,Roof,PASS
+Capitol Run,30,Purple train (moving),Base,24,Front,Catch,Catch,PASS
+Capitol Run,30,Purple train (moving),Base,24,Side,Close,Close,PASS
+Capitol Run,30,Purple train (moving),Base,24,Roof,Roof,Roof,PASS
+Capitol Run,30,Purple train (moving),Top,38,Front,Catch,Catch,PASS
+Capitol Run,30,Purple train (moving),Top,38,Side,Close,Close,PASS
+Capitol Run,30,Purple train (moving),Top,38,Roof,Roof,Roof,PASS
+Capitol Run,30,Purple train (moving),Board,41.23,Front,Board save,Board save,PASS
+Capitol Run,30,Purple train (moving),Board,41.23,Side,Board save,Board save,PASS
+Capitol Run,30,Purple train (moving),Board,41.23,Roof,Roof,Roof,PASS
+Capitol Run,30,Purple train (moving),Rush,50.92,Front,Catch,Catch,PASS
+Capitol Run,30,Purple train (moving),Rush,50.92,Side,Close,Close,PASS
+Capitol Run,30,Purple train (moving),Rush,50.92,Roof,Roof,Roof,PASS
+Capitol Run,30,Purple train (moving),Shield,38,Front,Shield save,Shield save,PASS
+Capitol Run,30,Purple train (moving),Shield,38,Side,Shield save,Shield save,PASS
+Capitol Run,30,Purple train (moving),Shield,38,Roof,Roof,Roof,PASS
+Capitol Run,30,Purple train (moving),Rush + Board,54.15,Front,Board save,Board save,PASS
+Capitol Run,30,Purple train (moving),Rush + Board,54.15,Side,Board save,Board save,PASS
+Capitol Run,30,Purple train (moving),Rush + Board,54.15,Roof,Roof,Roof,PASS
+Capitol Run,30,Purple train (moving),Rush + Shield,50.92,Front,Shield save,Shield save,PASS
+Capitol Run,30,Purple train (moving),Rush + Shield,50.92,Side,Shield save,Shield save,PASS
+Capitol Run,30,Purple train (moving),Rush + Shield,50.92,Roof,Roof,Roof,PASS
+Capitol Run,30,Purple train (switch),Base,24,Front,Catch,Catch,PASS
+Capitol Run,30,Purple train (switch),Base,24,Side,Close,Close,PASS
+Capitol Run,30,Purple train (switch),Base,24,Roof,Roof,Roof,PASS
+Capitol Run,30,Purple train (switch),Top,38,Front,Catch,Catch,PASS
+Capitol Run,30,Purple train (switch),Top,38,Side,Close,Close,PASS
+Capitol Run,30,Purple train (switch),Top,38,Roof,Roof,Roof,PASS
+Capitol Run,30,Purple train (switch),Board,41.23,Front,Board save,Board save,PASS
+Capitol Run,30,Purple train (switch),Board,41.23,Side,Board save,Board save,PASS
+Capitol Run,30,Purple train (switch),Board,41.23,Roof,Roof,Roof,PASS
+Capitol Run,30,Purple train (switch),Rush,50.92,Front,Catch,Catch,PASS
+Capitol Run,30,Purple train (switch),Rush,50.92,Side,Close,Close,PASS
+Capitol Run,30,Purple train (switch),Rush,50.92,Roof,Roof,Roof,PASS
+Capitol Run,30,Purple train (switch),Shield,38,Front,Shield save,Shield save,PASS
+Capitol Run,30,Purple train (switch),Shield,38,Side,Shield save,Shield save,PASS
+Capitol Run,30,Purple train (switch),Shield,38,Roof,Roof,Roof,PASS
+Capitol Run,30,Purple train (switch),Rush + Board,54.15,Front,Board save,Board save,PASS
+Capitol Run,30,Purple train (switch),Rush + Board,54.15,Side,Board save,Board save,PASS
+Capitol Run,30,Purple train (switch),Rush + Board,54.15,Roof,Roof,Roof,PASS
+Capitol Run,30,Purple train (switch),Rush + Shield,50.92,Front,Shield save,Shield save,PASS
+Capitol Run,30,Purple train (switch),Rush + Shield,50.92,Side,Shield save,Shield save,PASS
+Capitol Run,30,Purple train (switch),Rush + Shield,50.92,Roof,Roof,Roof,PASS
+Capitol Run,30,Midnight train (static),Base,24,Front,Catch,Catch,PASS
+Capitol Run,30,Midnight train (static),Base,24,Side,Close,Close,PASS
+Capitol Run,30,Midnight train (static),Base,24,Roof,Roof,Roof,PASS
+Capitol Run,30,Midnight train (static),Top,38,Front,Catch,Catch,PASS
+Capitol Run,30,Midnight train (static),Top,38,Side,Close,Close,PASS
+Capitol Run,30,Midnight train (static),Top,38,Roof,Roof,Roof,PASS
+Capitol Run,30,Midnight train (static),Board,41.23,Front,Board save,Board save,PASS
+Capitol Run,30,Midnight train (static),Board,41.23,Side,Board save,Board save,PASS
+Capitol Run,30,Midnight train (static),Board,41.23,Roof,Roof,Roof,PASS
+Capitol Run,30,Midnight train (static),Rush,50.92,Front,Catch,Catch,PASS
+Capitol Run,30,Midnight train (static),Rush,50.92,Side,Close,Close,PASS
+Capitol Run,30,Midnight train (static),Rush,50.92,Roof,Roof,Roof,PASS
+Capitol Run,30,Midnight train (static),Shield,38,Front,Shield save,Shield save,PASS
+Capitol Run,30,Midnight train (static),Shield,38,Side,Shield save,Shield save,PASS
+Capitol Run,30,Midnight train (static),Shield,38,Roof,Roof,Roof,PASS
+Capitol Run,30,Midnight train (static),Rush + Board,54.15,Front,Board save,Board save,PASS
+Capitol Run,30,Midnight train (static),Rush + Board,54.15,Side,Board save,Board save,PASS
+Capitol Run,30,Midnight train (static),Rush + Board,54.15,Roof,Roof,Roof,PASS
+Capitol Run,30,Midnight train (static),Rush + Shield,50.92,Front,Shield save,Shield save,PASS
+Capitol Run,30,Midnight train (static),Rush + Shield,50.92,Side,Shield save,Shield save,PASS
+Capitol Run,30,Midnight train (static),Rush + Shield,50.92,Roof,Roof,Roof,PASS
+Capitol Run,30,Midnight train (moving),Base,24,Front,Catch,Catch,PASS
+Capitol Run,30,Midnight train (moving),Base,24,Side,Close,Close,PASS
+Capitol Run,30,Midnight train (moving),Base,24,Roof,Roof,Roof,PASS
+Capitol Run,30,Midnight train (moving),Top,38,Front,Catch,Catch,PASS
+Capitol Run,30,Midnight train (moving),Top,38,Side,Close,Close,PASS
+Capitol Run,30,Midnight train (moving),Top,38,Roof,Roof,Roof,PASS
+Capitol Run,30,Midnight train (moving),Board,41.23,Front,Board save,Board save,PASS
+Capitol Run,30,Midnight train (moving),Board,41.23,Side,Board save,Board save,PASS
+Capitol Run,30,Midnight train (moving),Board,41.23,Roof,Roof,Roof,PASS
+Capitol Run,30,Midnight train (moving),Rush,50.92,Front,Catch,Catch,PASS
+Capitol Run,30,Midnight train (moving),Rush,50.92,Side,Close,Close,PASS
+Capitol Run,30,Midnight train (moving),Rush,50.92,Roof,Roof,Roof,PASS
+Capitol Run,30,Midnight train (moving),Shield,38,Front,Shield save,Shield save,PASS
+Capitol Run,30,Midnight train (moving),Shield,38,Side,Shield save,Shield save,PASS
+Capitol Run,30,Midnight train (moving),Shield,38,Roof,Roof,Roof,PASS
+Capitol Run,30,Midnight train (moving),Rush + Board,54.15,Front,Board save,Board save,PASS
+Capitol Run,30,Midnight train (moving),Rush + Board,54.15,Side,Board save,Board save,PASS
+Capitol Run,30,Midnight train (moving),Rush + Board,54.15,Roof,Roof,Roof,PASS
+Capitol Run,30,Midnight train (moving),Rush + Shield,50.92,Front,Shield save,Shield save,PASS
+Capitol Run,30,Midnight train (moving),Rush + Shield,50.92,Side,Shield save,Shield save,PASS
+Capitol Run,30,Midnight train (moving),Rush + Shield,50.92,Roof,Roof,Roof,PASS
+Capitol Run,30,Midnight train (switch),Base,24,Front,Catch,Catch,PASS
+Capitol Run,30,Midnight train (switch),Base,24,Side,Close,Close,PASS
+Capitol Run,30,Midnight train (switch),Base,24,Roof,Roof,Roof,PASS
+Capitol Run,30,Midnight train (switch),Top,38,Front,Catch,Catch,PASS
+Capitol Run,30,Midnight train (switch),Top,38,Side,Close,Close,PASS
+Capitol Run,30,Midnight train (switch),Top,38,Roof,Roof,Roof,PASS
+Capitol Run,30,Midnight train (switch),Board,41.23,Front,Board save,Board save,PASS
+Capitol Run,30,Midnight train (switch),Board,41.23,Side,Board save,Board save,PASS
+Capitol Run,30,Midnight train (switch),Board,41.23,Roof,Roof,Roof,PASS
+Capitol Run,30,Midnight train (switch),Rush,50.92,Front,Catch,Catch,PASS
+Capitol Run,30,Midnight train (switch),Rush,50.92,Side,Close,Close,PASS
+Capitol Run,30,Midnight train (switch),Rush,50.92,Roof,Roof,Roof,PASS
+Capitol Run,30,Midnight train (switch),Shield,38,Front,Shield save,Shield save,PASS
+Capitol Run,30,Midnight train (switch),Shield,38,Side,Shield save,Shield save,PASS
+Capitol Run,30,Midnight train (switch),Shield,38,Roof,Roof,Roof,PASS
+Capitol Run,30,Midnight train (switch),Rush + Board,54.15,Front,Board save,Board save,PASS
+Capitol Run,30,Midnight train (switch),Rush + Board,54.15,Side,Board save,Board save,PASS
+Capitol Run,30,Midnight train (switch),Rush + Board,54.15,Roof,Roof,Roof,PASS
+Capitol Run,30,Midnight train (switch),Rush + Shield,50.92,Front,Shield save,Shield save,PASS
+Capitol Run,30,Midnight train (switch),Rush + Shield,50.92,Side,Shield save,Shield save,PASS
+Capitol Run,30,Midnight train (switch),Rush + Shield,50.92,Roof,Roof,Roof,PASS
+Capitol Run,30,Blue freight crate,Base,24,Front,Catch,Catch,PASS
+Capitol Run,30,Blue freight crate,Base,24,Side,Close,Close,PASS
+Capitol Run,30,Blue freight crate,Base,24,Roof,Roof,Roof,PASS
+Capitol Run,30,Blue freight crate,Top,38,Front,Catch,Catch,PASS
+Capitol Run,30,Blue freight crate,Top,38,Side,Close,Close,PASS
+Capitol Run,30,Blue freight crate,Top,38,Roof,Roof,Roof,PASS
+Capitol Run,30,Blue freight crate,Board,41.23,Front,Board save,Board save,PASS
+Capitol Run,30,Blue freight crate,Board,41.23,Side,Board save,Board save,PASS
+Capitol Run,30,Blue freight crate,Board,41.23,Roof,Roof,Roof,PASS
+Capitol Run,30,Blue freight crate,Rush,50.92,Front,Catch,Catch,PASS
+Capitol Run,30,Blue freight crate,Rush,50.92,Side,Close,Close,PASS
+Capitol Run,30,Blue freight crate,Rush,50.92,Roof,Roof,Roof,PASS
+Capitol Run,30,Blue freight crate,Shield,38,Front,Shield save,Shield save,PASS
+Capitol Run,30,Blue freight crate,Shield,38,Side,Shield save,Shield save,PASS
+Capitol Run,30,Blue freight crate,Shield,38,Roof,Roof,Roof,PASS
+Capitol Run,30,Blue freight crate,Rush + Board,54.15,Front,Board save,Board save,PASS
+Capitol Run,30,Blue freight crate,Rush + Board,54.15,Side,Board save,Board save,PASS
+Capitol Run,30,Blue freight crate,Rush + Board,54.15,Roof,Roof,Roof,PASS
+Capitol Run,30,Blue freight crate,Rush + Shield,50.92,Front,Shield save,Shield save,PASS
+Capitol Run,30,Blue freight crate,Rush + Shield,50.92,Side,Shield save,Shield save,PASS
+Capitol Run,30,Blue freight crate,Rush + Shield,50.92,Roof,Roof,Roof,PASS
+Capitol Run,30,Red freight crate,Base,24,Front,Catch,Catch,PASS
+Capitol Run,30,Red freight crate,Base,24,Side,Close,Close,PASS
+Capitol Run,30,Red freight crate,Base,24,Roof,Roof,Roof,PASS
+Capitol Run,30,Red freight crate,Top,38,Front,Catch,Catch,PASS
+Capitol Run,30,Red freight crate,Top,38,Side,Close,Close,PASS
+Capitol Run,30,Red freight crate,Top,38,Roof,Roof,Roof,PASS
+Capitol Run,30,Red freight crate,Board,41.23,Front,Board save,Board save,PASS
+Capitol Run,30,Red freight crate,Board,41.23,Side,Board save,Board save,PASS
+Capitol Run,30,Red freight crate,Board,41.23,Roof,Roof,Roof,PASS
+Capitol Run,30,Red freight crate,Rush,50.92,Front,Catch,Catch,PASS
+Capitol Run,30,Red freight crate,Rush,50.92,Side,Close,Close,PASS
+Capitol Run,30,Red freight crate,Rush,50.92,Roof,Roof,Roof,PASS
+Capitol Run,30,Red freight crate,Shield,38,Front,Shield save,Shield save,PASS
+Capitol Run,30,Red freight crate,Shield,38,Side,Shield save,Shield save,PASS
+Capitol Run,30,Red freight crate,Shield,38,Roof,Roof,Roof,PASS
+Capitol Run,30,Red freight crate,Rush + Board,54.15,Front,Board save,Board save,PASS
+Capitol Run,30,Red freight crate,Rush + Board,54.15,Side,Board save,Board save,PASS
+Capitol Run,30,Red freight crate,Rush + Board,54.15,Roof,Roof,Roof,PASS
+Capitol Run,30,Red freight crate,Rush + Shield,50.92,Front,Shield save,Shield save,PASS
+Capitol Run,30,Red freight crate,Rush + Shield,50.92,Side,Shield save,Shield save,PASS
+Capitol Run,30,Red freight crate,Rush + Shield,50.92,Roof,Roof,Roof,PASS
+Capitol Run,30,Taxi,Base,24,Front,Catch,Catch,PASS
+Capitol Run,30,Taxi,Base,24,Side,Close,Close,PASS
+Capitol Run,30,Taxi,Base,24,Roof,Roof,Roof,PASS
+Capitol Run,30,Taxi,Top,38,Front,Catch,Catch,PASS
+Capitol Run,30,Taxi,Top,38,Side,Close,Close,PASS
+Capitol Run,30,Taxi,Top,38,Roof,Roof,Roof,PASS
+Capitol Run,30,Taxi,Board,41.23,Front,Board save,Board save,PASS
+Capitol Run,30,Taxi,Board,41.23,Side,Board save,Board save,PASS
+Capitol Run,30,Taxi,Board,41.23,Roof,Roof,Roof,PASS
+Capitol Run,30,Taxi,Rush,50.92,Front,Catch,Catch,PASS
+Capitol Run,30,Taxi,Rush,50.92,Side,Close,Close,PASS
+Capitol Run,30,Taxi,Rush,50.92,Roof,Roof,Roof,PASS
+Capitol Run,30,Taxi,Shield,38,Front,Shield save,Shield save,PASS
+Capitol Run,30,Taxi,Shield,38,Side,Shield save,Shield save,PASS
+Capitol Run,30,Taxi,Shield,38,Roof,Roof,Roof,PASS
+Capitol Run,30,Taxi,Rush + Board,54.15,Front,Board save,Board save,PASS
+Capitol Run,30,Taxi,Rush + Board,54.15,Side,Board save,Board save,PASS
+Capitol Run,30,Taxi,Rush + Board,54.15,Roof,Roof,Roof,PASS
+Capitol Run,30,Taxi,Rush + Shield,50.92,Front,Shield save,Shield save,PASS
+Capitol Run,30,Taxi,Rush + Shield,50.92,Side,Shield save,Shield save,PASS
+Capitol Run,30,Taxi,Rush + Shield,50.92,Roof,Roof,Roof,PASS
+Capitol Run,30,SUV,Base,24,Front,Catch,Catch,PASS
+Capitol Run,30,SUV,Base,24,Side,Close,Close,PASS
+Capitol Run,30,SUV,Base,24,Roof,Roof,Roof,PASS
+Capitol Run,30,SUV,Top,38,Front,Catch,Catch,PASS
+Capitol Run,30,SUV,Top,38,Side,Close,Close,PASS
+Capitol Run,30,SUV,Top,38,Roof,Roof,Roof,PASS
+Capitol Run,30,SUV,Board,41.23,Front,Board save,Board save,PASS
+Capitol Run,30,SUV,Board,41.23,Side,Board save,Board save,PASS
+Capitol Run,30,SUV,Board,41.23,Roof,Roof,Roof,PASS
+Capitol Run,30,SUV,Rush,50.92,Front,Catch,Catch,PASS
+Capitol Run,30,SUV,Rush,50.92,Side,Close,Close,PASS
+Capitol Run,30,SUV,Rush,50.92,Roof,Roof,Roof,PASS
+Capitol Run,30,SUV,Shield,38,Front,Shield save,Shield save,PASS
+Capitol Run,30,SUV,Shield,38,Side,Shield save,Shield save,PASS
+Capitol Run,30,SUV,Shield,38,Roof,Roof,Roof,PASS
+Capitol Run,30,SUV,Rush + Board,54.15,Front,Board save,Board save,PASS
+Capitol Run,30,SUV,Rush + Board,54.15,Side,Board save,Board save,PASS
+Capitol Run,30,SUV,Rush + Board,54.15,Roof,Roof,Roof,PASS
+Capitol Run,30,SUV,Rush + Shield,50.92,Front,Shield save,Shield save,PASS
+Capitol Run,30,SUV,Rush + Shield,50.92,Side,Shield save,Shield save,PASS
+Capitol Run,30,SUV,Rush + Shield,50.92,Roof,Roof,Roof,PASS
+Capitol Run,30,Sports car,Base,24,Front,Catch,Catch,PASS
+Capitol Run,30,Sports car,Base,24,Side,Close,Close,PASS
+Capitol Run,30,Sports car,Base,24,Roof,Roof,Roof,PASS
+Capitol Run,30,Sports car,Top,38,Front,Catch,Catch,PASS
+Capitol Run,30,Sports car,Top,38,Side,Close,Close,PASS
+Capitol Run,30,Sports car,Top,38,Roof,Roof,Roof,PASS
+Capitol Run,30,Sports car,Board,41.23,Front,Board save,Board save,PASS
+Capitol Run,30,Sports car,Board,41.23,Side,Board save,Board save,PASS
+Capitol Run,30,Sports car,Board,41.23,Roof,Roof,Roof,PASS
+Capitol Run,30,Sports car,Rush,50.92,Front,Catch,Catch,PASS
+Capitol Run,30,Sports car,Rush,50.92,Side,Close,Close,PASS
+Capitol Run,30,Sports car,Rush,50.92,Roof,Roof,Roof,PASS
+Capitol Run,30,Sports car,Shield,38,Front,Shield save,Shield save,PASS
+Capitol Run,30,Sports car,Shield,38,Side,Shield save,Shield save,PASS
+Capitol Run,30,Sports car,Shield,38,Roof,Roof,Roof,PASS
+Capitol Run,30,Sports car,Rush + Board,54.15,Front,Board save,Board save,PASS
+Capitol Run,30,Sports car,Rush + Board,54.15,Side,Board save,Board save,PASS
+Capitol Run,30,Sports car,Rush + Board,54.15,Roof,Roof,Roof,PASS
+Capitol Run,30,Sports car,Rush + Shield,50.92,Front,Shield save,Shield save,PASS
+Capitol Run,30,Sports car,Rush + Shield,50.92,Side,Shield save,Shield save,PASS
+Capitol Run,30,Sports car,Rush + Shield,50.92,Roof,Roof,Roof,PASS
+Capitol Run,30,Sports car (switch),Base,24,Front,Catch,Catch,PASS
+Capitol Run,30,Sports car (switch),Base,24,Side,Close,Close,PASS
+Capitol Run,30,Sports car (switch),Base,24,Roof,Roof,Roof,PASS
+Capitol Run,30,Sports car (switch),Top,38,Front,Catch,Catch,PASS
+Capitol Run,30,Sports car (switch),Top,38,Side,Close,Close,PASS
+Capitol Run,30,Sports car (switch),Top,38,Roof,Roof,Roof,PASS
+Capitol Run,30,Sports car (switch),Board,41.23,Front,Board save,Board save,PASS
+Capitol Run,30,Sports car (switch),Board,41.23,Side,Board save,Board save,PASS
+Capitol Run,30,Sports car (switch),Board,41.23,Roof,Roof,Roof,PASS
+Capitol Run,30,Sports car (switch),Rush,50.92,Front,Catch,Catch,PASS
+Capitol Run,30,Sports car (switch),Rush,50.92,Side,Close,Close,PASS
+Capitol Run,30,Sports car (switch),Rush,50.92,Roof,Roof,Roof,PASS
+Capitol Run,30,Sports car (switch),Shield,38,Front,Shield save,Shield save,PASS
+Capitol Run,30,Sports car (switch),Shield,38,Side,Shield save,Shield save,PASS
+Capitol Run,30,Sports car (switch),Shield,38,Roof,Roof,Roof,PASS
+Capitol Run,30,Sports car (switch),Rush + Board,54.15,Front,Board save,Board save,PASS
+Capitol Run,30,Sports car (switch),Rush + Board,54.15,Side,Board save,Board save,PASS
+Capitol Run,30,Sports car (switch),Rush + Board,54.15,Roof,Roof,Roof,PASS
+Capitol Run,30,Sports car (switch),Rush + Shield,50.92,Front,Shield save,Shield save,PASS
+Capitol Run,30,Sports car (switch),Rush + Shield,50.92,Side,Shield save,Shield save,PASS
+Capitol Run,30,Sports car (switch),Rush + Shield,50.92,Roof,Roof,Roof,PASS
+Capitol Run,30,Delivery van,Base,24,Front,Catch,Catch,PASS
+Capitol Run,30,Delivery van,Base,24,Side,Close,Close,PASS
+Capitol Run,30,Delivery van,Base,24,Roof,Roof,Roof,PASS
+Capitol Run,30,Delivery van,Top,38,Front,Catch,Catch,PASS
+Capitol Run,30,Delivery van,Top,38,Side,Close,Close,PASS
+Capitol Run,30,Delivery van,Top,38,Roof,Roof,Roof,PASS
+Capitol Run,30,Delivery van,Board,41.23,Front,Board save,Board save,PASS
+Capitol Run,30,Delivery van,Board,41.23,Side,Board save,Board save,PASS
+Capitol Run,30,Delivery van,Board,41.23,Roof,Roof,Roof,PASS
+Capitol Run,30,Delivery van,Rush,50.92,Front,Catch,Catch,PASS
+Capitol Run,30,Delivery van,Rush,50.92,Side,Close,Close,PASS
+Capitol Run,30,Delivery van,Rush,50.92,Roof,Roof,Roof,PASS
+Capitol Run,30,Delivery van,Shield,38,Front,Shield save,Shield save,PASS
+Capitol Run,30,Delivery van,Shield,38,Side,Shield save,Shield save,PASS
+Capitol Run,30,Delivery van,Shield,38,Roof,Roof,Roof,PASS
+Capitol Run,30,Delivery van,Rush + Board,54.15,Front,Board save,Board save,PASS
+Capitol Run,30,Delivery van,Rush + Board,54.15,Side,Board save,Board save,PASS
+Capitol Run,30,Delivery van,Rush + Board,54.15,Roof,Roof,Roof,PASS
+Capitol Run,30,Delivery van,Rush + Shield,50.92,Front,Shield save,Shield save,PASS
+Capitol Run,30,Delivery van,Rush + Shield,50.92,Side,Shield save,Shield save,PASS
+Capitol Run,30,Delivery van,Rush + Shield,50.92,Roof,Roof,Roof,PASS
+Capitol Run,30,Delivery van (switch),Base,24,Front,Catch,Catch,PASS
+Capitol Run,30,Delivery van (switch),Base,24,Side,Close,Close,PASS
+Capitol Run,30,Delivery van (switch),Base,24,Roof,Roof,Roof,PASS
+Capitol Run,30,Delivery van (switch),Top,38,Front,Catch,Catch,PASS
+Capitol Run,30,Delivery van (switch),Top,38,Side,Close,Close,PASS
+Capitol Run,30,Delivery van (switch),Top,38,Roof,Roof,Roof,PASS
+Capitol Run,30,Delivery van (switch),Board,41.23,Front,Board save,Board save,PASS
+Capitol Run,30,Delivery van (switch),Board,41.23,Side,Board save,Board save,PASS
+Capitol Run,30,Delivery van (switch),Board,41.23,Roof,Roof,Roof,PASS
+Capitol Run,30,Delivery van (switch),Rush,50.92,Front,Catch,Catch,PASS
+Capitol Run,30,Delivery van (switch),Rush,50.92,Side,Close,Close,PASS
+Capitol Run,30,Delivery van (switch),Rush,50.92,Roof,Roof,Roof,PASS
+Capitol Run,30,Delivery van (switch),Shield,38,Front,Shield save,Shield save,PASS
+Capitol Run,30,Delivery van (switch),Shield,38,Side,Shield save,Shield save,PASS
+Capitol Run,30,Delivery van (switch),Shield,38,Roof,Roof,Roof,PASS
+Capitol Run,30,Delivery van (switch),Rush + Board,54.15,Front,Board save,Board save,PASS
+Capitol Run,30,Delivery van (switch),Rush + Board,54.15,Side,Board save,Board save,PASS
+Capitol Run,30,Delivery van (switch),Rush + Board,54.15,Roof,Roof,Roof,PASS
+Capitol Run,30,Delivery van (switch),Rush + Shield,50.92,Front,Shield save,Shield save,PASS
+Capitol Run,30,Delivery van (switch),Rush + Shield,50.92,Side,Shield save,Shield save,PASS
+Capitol Run,30,Delivery van (switch),Rush + Shield,50.92,Roof,Roof,Roof,PASS
+Capitol Run,30,Ambulance,Base,24,Front,Catch,Catch,PASS
+Capitol Run,30,Ambulance,Base,24,Side,Close,Close,PASS
+Capitol Run,30,Ambulance,Base,24,Roof,Roof,Roof,PASS
+Capitol Run,30,Ambulance,Top,38,Front,Catch,Catch,PASS
+Capitol Run,30,Ambulance,Top,38,Side,Close,Close,PASS
+Capitol Run,30,Ambulance,Top,38,Roof,Roof,Roof,PASS
+Capitol Run,30,Ambulance,Board,41.23,Front,Board save,Board save,PASS
+Capitol Run,30,Ambulance,Board,41.23,Side,Board save,Board save,PASS
+Capitol Run,30,Ambulance,Board,41.23,Roof,Roof,Roof,PASS
+Capitol Run,30,Ambulance,Rush,50.92,Front,Catch,Catch,PASS
+Capitol Run,30,Ambulance,Rush,50.92,Side,Close,Close,PASS
+Capitol Run,30,Ambulance,Rush,50.92,Roof,Roof,Roof,PASS
+Capitol Run,30,Ambulance,Shield,38,Front,Shield save,Shield save,PASS
+Capitol Run,30,Ambulance,Shield,38,Side,Shield save,Shield save,PASS
+Capitol Run,30,Ambulance,Shield,38,Roof,Roof,Roof,PASS
+Capitol Run,30,Ambulance,Rush + Board,54.15,Front,Board save,Board save,PASS
+Capitol Run,30,Ambulance,Rush + Board,54.15,Side,Board save,Board save,PASS
+Capitol Run,30,Ambulance,Rush + Board,54.15,Roof,Roof,Roof,PASS
+Capitol Run,30,Ambulance,Rush + Shield,50.92,Front,Shield save,Shield save,PASS
+Capitol Run,30,Ambulance,Rush + Shield,50.92,Side,Shield save,Shield save,PASS
+Capitol Run,30,Ambulance,Rush + Shield,50.92,Roof,Roof,Roof,PASS
+Capitol Run,30,Ambulance (switch),Base,24,Front,Catch,Catch,PASS
+Capitol Run,30,Ambulance (switch),Base,24,Side,Close,Close,PASS
+Capitol Run,30,Ambulance (switch),Base,24,Roof,Roof,Roof,PASS
+Capitol Run,30,Ambulance (switch),Top,38,Front,Catch,Catch,PASS
+Capitol Run,30,Ambulance (switch),Top,38,Side,Close,Close,PASS
+Capitol Run,30,Ambulance (switch),Top,38,Roof,Roof,Roof,PASS
+Capitol Run,30,Ambulance (switch),Board,41.23,Front,Board save,Board save,PASS
+Capitol Run,30,Ambulance (switch),Board,41.23,Side,Board save,Board save,PASS
+Capitol Run,30,Ambulance (switch),Board,41.23,Roof,Roof,Roof,PASS
+Capitol Run,30,Ambulance (switch),Rush,50.92,Front,Catch,Catch,PASS
+Capitol Run,30,Ambulance (switch),Rush,50.92,Side,Close,Close,PASS
+Capitol Run,30,Ambulance (switch),Rush,50.92,Roof,Roof,Roof,PASS
+Capitol Run,30,Ambulance (switch),Shield,38,Front,Shield save,Shield save,PASS
+Capitol Run,30,Ambulance (switch),Shield,38,Side,Shield save,Shield save,PASS
+Capitol Run,30,Ambulance (switch),Shield,38,Roof,Roof,Roof,PASS
+Capitol Run,30,Ambulance (switch),Rush + Board,54.15,Front,Board save,Board save,PASS
+Capitol Run,30,Ambulance (switch),Rush + Board,54.15,Side,Board save,Board save,PASS
+Capitol Run,30,Ambulance (switch),Rush + Board,54.15,Roof,Roof,Roof,PASS
+Capitol Run,30,Ambulance (switch),Rush + Shield,50.92,Front,Shield save,Shield save,PASS
+Capitol Run,30,Ambulance (switch),Rush + Shield,50.92,Side,Shield save,Shield save,PASS
+Capitol Run,30,Ambulance (switch),Rush + Shield,50.92,Roof,Roof,Roof,PASS
+Capitol Run,60,Red train (static),Base,24,Front,Catch,Catch,PASS
+Capitol Run,60,Red train (static),Base,24,Side,Close,Close,PASS
+Capitol Run,60,Red train (static),Base,24,Roof,Roof,Roof,PASS
+Capitol Run,60,Red train (static),Top,38,Front,Catch,Catch,PASS
+Capitol Run,60,Red train (static),Top,38,Side,Close,Close,PASS
+Capitol Run,60,Red train (static),Top,38,Roof,Roof,Roof,PASS
+Capitol Run,60,Red train (static),Board,41.23,Front,Board save,Board save,PASS
+Capitol Run,60,Red train (static),Board,41.23,Side,Board save,Board save,PASS
+Capitol Run,60,Red train (static),Board,41.23,Roof,Roof,Roof,PASS
+Capitol Run,60,Red train (static),Rush,50.92,Front,Catch,Catch,PASS
+Capitol Run,60,Red train (static),Rush,50.92,Side,Close,Close,PASS
+Capitol Run,60,Red train (static),Rush,50.92,Roof,Roof,Roof,PASS
+Capitol Run,60,Red train (static),Shield,38,Front,Shield save,Shield save,PASS
+Capitol Run,60,Red train (static),Shield,38,Side,Shield save,Shield save,PASS
+Capitol Run,60,Red train (static),Shield,38,Roof,Roof,Roof,PASS
+Capitol Run,60,Red train (static),Rush + Board,54.15,Front,Board save,Board save,PASS
+Capitol Run,60,Red train (static),Rush + Board,54.15,Side,Board save,Board save,PASS
+Capitol Run,60,Red train (static),Rush + Board,54.15,Roof,Roof,Roof,PASS
+Capitol Run,60,Red train (static),Rush + Shield,50.92,Front,Shield save,Shield save,PASS
+Capitol Run,60,Red train (static),Rush + Shield,50.92,Side,Shield save,Shield save,PASS
+Capitol Run,60,Red train (static),Rush + Shield,50.92,Roof,Roof,Roof,PASS
+Capitol Run,60,Red train (moving),Base,24,Front,Catch,Catch,PASS
+Capitol Run,60,Red train (moving),Base,24,Side,Close,Close,PASS
+Capitol Run,60,Red train (moving),Base,24,Roof,Roof,Roof,PASS
+Capitol Run,60,Red train (moving),Top,38,Front,Catch,Catch,PASS
+Capitol Run,60,Red train (moving),Top,38,Side,Close,Close,PASS
+Capitol Run,60,Red train (moving),Top,38,Roof,Roof,Roof,PASS
+Capitol Run,60,Red train (moving),Board,41.23,Front,Board save,Board save,PASS
+Capitol Run,60,Red train (moving),Board,41.23,Side,Board save,Board save,PASS
+Capitol Run,60,Red train (moving),Board,41.23,Roof,Roof,Roof,PASS
+Capitol Run,60,Red train (moving),Rush,50.92,Front,Catch,Catch,PASS
+Capitol Run,60,Red train (moving),Rush,50.92,Side,Close,Close,PASS
+Capitol Run,60,Red train (moving),Rush,50.92,Roof,Roof,Roof,PASS
+Capitol Run,60,Red train (moving),Shield,38,Front,Shield save,Shield save,PASS
+Capitol Run,60,Red train (moving),Shield,38,Side,Shield save,Shield save,PASS
+Capitol Run,60,Red train (moving),Shield,38,Roof,Roof,Roof,PASS
+Capitol Run,60,Red train (moving),Rush + Board,54.15,Front,Board save,Board save,PASS
+Capitol Run,60,Red train (moving),Rush + Board,54.15,Side,Board save,Board save,PASS
+Capitol Run,60,Red train (moving),Rush + Board,54.15,Roof,Roof,Roof,PASS
+Capitol Run,60,Red train (moving),Rush + Shield,50.92,Front,Shield save,Shield save,PASS
+Capitol Run,60,Red train (moving),Rush + Shield,50.92,Side,Shield save,Shield save,PASS
+Capitol Run,60,Red train (moving),Rush + Shield,50.92,Roof,Roof,Roof,PASS
+Capitol Run,60,Blue train (static),Base,24,Front,Catch,Catch,PASS
+Capitol Run,60,Blue train (static),Base,24,Side,Close,Close,PASS
+Capitol Run,60,Blue train (static),Base,24,Roof,Roof,Roof,PASS
+Capitol Run,60,Blue train (static),Top,38,Front,Catch,Catch,PASS
+Capitol Run,60,Blue train (static),Top,38,Side,Close,Close,PASS
+Capitol Run,60,Blue train (static),Top,38,Roof,Roof,Roof,PASS
+Capitol Run,60,Blue train (static),Board,41.23,Front,Board save,Board save,PASS
+Capitol Run,60,Blue train (static),Board,41.23,Side,Board save,Board save,PASS
+Capitol Run,60,Blue train (static),Board,41.23,Roof,Roof,Roof,PASS
+Capitol Run,60,Blue train (static),Rush,50.92,Front,Catch,Catch,PASS
+Capitol Run,60,Blue train (static),Rush,50.92,Side,Close,Close,PASS
+Capitol Run,60,Blue train (static),Rush,50.92,Roof,Roof,Roof,PASS
+Capitol Run,60,Blue train (static),Shield,38,Front,Shield save,Shield save,PASS
+Capitol Run,60,Blue train (static),Shield,38,Side,Shield save,Shield save,PASS
+Capitol Run,60,Blue train (static),Shield,38,Roof,Roof,Roof,PASS
+Capitol Run,60,Blue train (static),Rush + Board,54.15,Front,Board save,Board save,PASS
+Capitol Run,60,Blue train (static),Rush + Board,54.15,Side,Board save,Board save,PASS
+Capitol Run,60,Blue train (static),Rush + Board,54.15,Roof,Roof,Roof,PASS
+Capitol Run,60,Blue train (static),Rush + Shield,50.92,Front,Shield save,Shield save,PASS
+Capitol Run,60,Blue train (static),Rush + Shield,50.92,Side,Shield save,Shield save,PASS
+Capitol Run,60,Blue train (static),Rush + Shield,50.92,Roof,Roof,Roof,PASS
+Capitol Run,60,Blue train (moving),Base,24,Front,Catch,Catch,PASS
+Capitol Run,60,Blue train (moving),Base,24,Side,Close,Close,PASS
+Capitol Run,60,Blue train (moving),Base,24,Roof,Roof,Roof,PASS
+Capitol Run,60,Blue train (moving),Top,38,Front,Catch,Catch,PASS
+Capitol Run,60,Blue train (moving),Top,38,Side,Close,Close,PASS
+Capitol Run,60,Blue train (moving),Top,38,Roof,Roof,Roof,PASS
+Capitol Run,60,Blue train (moving),Board,41.23,Front,Board save,Board save,PASS
+Capitol Run,60,Blue train (moving),Board,41.23,Side,Board save,Board save,PASS
+Capitol Run,60,Blue train (moving),Board,41.23,Roof,Roof,Roof,PASS
+Capitol Run,60,Blue train (moving),Rush,50.92,Front,Catch,Catch,PASS
+Capitol Run,60,Blue train (moving),Rush,50.92,Side,Close,Close,PASS
+Capitol Run,60,Blue train (moving),Rush,50.92,Roof,Roof,Roof,PASS
+Capitol Run,60,Blue train (moving),Shield,38,Front,Shield save,Shield save,PASS
+Capitol Run,60,Blue train (moving),Shield,38,Side,Shield save,Shield save,PASS
+Capitol Run,60,Blue train (moving),Shield,38,Roof,Roof,Roof,PASS
+Capitol Run,60,Blue train (moving),Rush + Board,54.15,Front,Board save,Board save,PASS
+Capitol Run,60,Blue train (moving),Rush + Board,54.15,Side,Board save,Board save,PASS
+Capitol Run,60,Blue train (moving),Rush + Board,54.15,Roof,Roof,Roof,PASS
+Capitol Run,60,Blue train (moving),Rush + Shield,50.92,Front,Shield save,Shield save,PASS
+Capitol Run,60,Blue train (moving),Rush + Shield,50.92,Side,Shield save,Shield save,PASS
+Capitol Run,60,Blue train (moving),Rush + Shield,50.92,Roof,Roof,Roof,PASS
+Capitol Run,60,Teal train (static),Base,24,Front,Catch,Catch,PASS
+Capitol Run,60,Teal train (static),Base,24,Side,Close,Close,PASS
+Capitol Run,60,Teal train (static),Base,24,Roof,Roof,Roof,PASS
+Capitol Run,60,Teal train (static),Top,38,Front,Catch,Catch,PASS
+Capitol Run,60,Teal train (static),Top,38,Side,Close,Close,PASS
+Capitol Run,60,Teal train (static),Top,38,Roof,Roof,Roof,PASS
+Capitol Run,60,Teal train (static),Board,41.23,Front,Board save,Board save,PASS
+Capitol Run,60,Teal train (static),Board,41.23,Side,Board save,Board save,PASS
+Capitol Run,60,Teal train (static),Board,41.23,Roof,Roof,Roof,PASS
+Capitol Run,60,Teal train (static),Rush,50.92,Front,Catch,Catch,PASS
+Capitol Run,60,Teal train (static),Rush,50.92,Side,Close,Close,PASS
+Capitol Run,60,Teal train (static),Rush,50.92,Roof,Roof,Roof,PASS
+Capitol Run,60,Teal train (static),Shield,38,Front,Shield save,Shield save,PASS
+Capitol Run,60,Teal train (static),Shield,38,Side,Shield save,Shield save,PASS
+Capitol Run,60,Teal train (static),Shield,38,Roof,Roof,Roof,PASS
+Capitol Run,60,Teal train (static),Rush + Board,54.15,Front,Board save,Board save,PASS
+Capitol Run,60,Teal train (static),Rush + Board,54.15,Side,Board save,Board save,PASS
+Capitol Run,60,Teal train (static),Rush + Board,54.15,Roof,Roof,Roof,PASS
+Capitol Run,60,Teal train (static),Rush + Shield,50.92,Front,Shield save,Shield save,PASS
+Capitol Run,60,Teal train (static),Rush + Shield,50.92,Side,Shield save,Shield save,PASS
+Capitol Run,60,Teal train (static),Rush + Shield,50.92,Roof,Roof,Roof,PASS
+Capitol Run,60,Teal train (moving),Base,24,Front,Catch,Catch,PASS
+Capitol Run,60,Teal train (moving),Base,24,Side,Close,Close,PASS
+Capitol Run,60,Teal train (moving),Base,24,Roof,Roof,Roof,PASS
+Capitol Run,60,Teal train (moving),Top,38,Front,Catch,Catch,PASS
+Capitol Run,60,Teal train (moving),Top,38,Side,Close,Close,PASS
+Capitol Run,60,Teal train (moving),Top,38,Roof,Roof,Roof,PASS
+Capitol Run,60,Teal train (moving),Board,41.23,Front,Board save,Board save,PASS
+Capitol Run,60,Teal train (moving),Board,41.23,Side,Board save,Board save,PASS
+Capitol Run,60,Teal train (moving),Board,41.23,Roof,Roof,Roof,PASS
+Capitol Run,60,Teal train (moving),Rush,50.92,Front,Catch,Catch,PASS
+Capitol Run,60,Teal train (moving),Rush,50.92,Side,Close,Close,PASS
+Capitol Run,60,Teal train (moving),Rush,50.92,Roof,Roof,Roof,PASS
+Capitol Run,60,Teal train (moving),Shield,38,Front,Shield save,Shield save,PASS
+Capitol Run,60,Teal train (moving),Shield,38,Side,Shield save,Shield save,PASS
+Capitol Run,60,Teal train (moving),Shield,38,Roof,Roof,Roof,PASS
+Capitol Run,60,Teal train (moving),Rush + Board,54.15,Front,Board save,Board save,PASS
+Capitol Run,60,Teal train (moving),Rush + Board,54.15,Side,Board save,Board save,PASS
+Capitol Run,60,Teal train (moving),Rush + Board,54.15,Roof,Roof,Roof,PASS
+Capitol Run,60,Teal train (moving),Rush + Shield,50.92,Front,Shield save,Shield save,PASS
+Capitol Run,60,Teal train (moving),Rush + Shield,50.92,Side,Shield save,Shield save,PASS
+Capitol Run,60,Teal train (moving),Rush + Shield,50.92,Roof,Roof,Roof,PASS
+Capitol Run,60,Orange train (static),Base,24,Front,Catch,Catch,PASS
+Capitol Run,60,Orange train (static),Base,24,Side,Close,Close,PASS
+Capitol Run,60,Orange train (static),Base,24,Roof,Roof,Roof,PASS
+Capitol Run,60,Orange train (static),Top,38,Front,Catch,Catch,PASS
+Capitol Run,60,Orange train (static),Top,38,Side,Close,Close,PASS
+Capitol Run,60,Orange train (static),Top,38,Roof,Roof,Roof,PASS
+Capitol Run,60,Orange train (static),Board,41.23,Front,Board save,Board save,PASS
+Capitol Run,60,Orange train (static),Board,41.23,Side,Board save,Board save,PASS
+Capitol Run,60,Orange train (static),Board,41.23,Roof,Roof,Roof,PASS
+Capitol Run,60,Orange train (static),Rush,50.92,Front,Catch,Catch,PASS
+Capitol Run,60,Orange train (static),Rush,50.92,Side,Close,Close,PASS
+Capitol Run,60,Orange train (static),Rush,50.92,Roof,Roof,Roof,PASS
+Capitol Run,60,Orange train (static),Shield,38,Front,Shield save,Shield save,PASS
+Capitol Run,60,Orange train (static),Shield,38,Side,Shield save,Shield save,PASS
+Capitol Run,60,Orange train (static),Shield,38,Roof,Roof,Roof,PASS
+Capitol Run,60,Orange train (static),Rush + Board,54.15,Front,Board save,Board save,PASS
+Capitol Run,60,Orange train (static),Rush + Board,54.15,Side,Board save,Board save,PASS
+Capitol Run,60,Orange train (static),Rush + Board,54.15,Roof,Roof,Roof,PASS
+Capitol Run,60,Orange train (static),Rush + Shield,50.92,Front,Shield save,Shield save,PASS
+Capitol Run,60,Orange train (static),Rush + Shield,50.92,Side,Shield save,Shield save,PASS
+Capitol Run,60,Orange train (static),Rush + Shield,50.92,Roof,Roof,Roof,PASS
+Capitol Run,60,Orange train (moving),Base,24,Front,Catch,Catch,PASS
+Capitol Run,60,Orange train (moving),Base,24,Side,Close,Close,PASS
+Capitol Run,60,Orange train (moving),Base,24,Roof,Roof,Roof,PASS
+Capitol Run,60,Orange train (moving),Top,38,Front,Catch,Catch,PASS
+Capitol Run,60,Orange train (moving),Top,38,Side,Close,Close,PASS
+Capitol Run,60,Orange train (moving),Top,38,Roof,Roof,Roof,PASS
+Capitol Run,60,Orange train (moving),Board,41.23,Front,Board save,Board save,PASS
+Capitol Run,60,Orange train (moving),Board,41.23,Side,Board save,Board save,PASS
+Capitol Run,60,Orange train (moving),Board,41.23,Roof,Roof,Roof,PASS
+Capitol Run,60,Orange train (moving),Rush,50.92,Front,Catch,Catch,PASS
+Capitol Run,60,Orange train (moving),Rush,50.92,Side,Close,Close,PASS
+Capitol Run,60,Orange train (moving),Rush,50.92,Roof,Roof,Roof,PASS
+Capitol Run,60,Orange train (moving),Shield,38,Front,Shield save,Shield save,PASS
+Capitol Run,60,Orange train (moving),Shield,38,Side,Shield save,Shield save,PASS
+Capitol Run,60,Orange train (moving),Shield,38,Roof,Roof,Roof,PASS
+Capitol Run,60,Orange train (moving),Rush + Board,54.15,Front,Board save,Board save,PASS
+Capitol Run,60,Orange train (moving),Rush + Board,54.15,Side,Board save,Board save,PASS
+Capitol Run,60,Orange train (moving),Rush + Board,54.15,Roof,Roof,Roof,PASS
+Capitol Run,60,Orange train (moving),Rush + Shield,50.92,Front,Shield save,Shield save,PASS
+Capitol Run,60,Orange train (moving),Rush + Shield,50.92,Side,Shield save,Shield save,PASS
+Capitol Run,60,Orange train (moving),Rush + Shield,50.92,Roof,Roof,Roof,PASS
+Capitol Run,60,Orange train (switch),Base,24,Front,Catch,Catch,PASS
+Capitol Run,60,Orange train (switch),Base,24,Side,Close,Close,PASS
+Capitol Run,60,Orange train (switch),Base,24,Roof,Roof,Roof,PASS
+Capitol Run,60,Orange train (switch),Top,38,Front,Catch,Catch,PASS
+Capitol Run,60,Orange train (switch),Top,38,Side,Close,Close,PASS
+Capitol Run,60,Orange train (switch),Top,38,Roof,Roof,Roof,PASS
+Capitol Run,60,Orange train (switch),Board,41.23,Front,Board save,Board save,PASS
+Capitol Run,60,Orange train (switch),Board,41.23,Side,Board save,Board save,PASS
+Capitol Run,60,Orange train (switch),Board,41.23,Roof,Roof,Roof,PASS
+Capitol Run,60,Orange train (switch),Rush,50.92,Front,Catch,Catch,PASS
+Capitol Run,60,Orange train (switch),Rush,50.92,Side,Close,Close,PASS
+Capitol Run,60,Orange train (switch),Rush,50.92,Roof,Roof,Roof,PASS
+Capitol Run,60,Orange train (switch),Shield,38,Front,Shield save,Shield save,PASS
+Capitol Run,60,Orange train (switch),Shield,38,Side,Shield save,Shield save,PASS
+Capitol Run,60,Orange train (switch),Shield,38,Roof,Roof,Roof,PASS
+Capitol Run,60,Orange train (switch),Rush + Board,54.15,Front,Board save,Board save,PASS
+Capitol Run,60,Orange train (switch),Rush + Board,54.15,Side,Board save,Board save,PASS
+Capitol Run,60,Orange train (switch),Rush + Board,54.15,Roof,Roof,Roof,PASS
+Capitol Run,60,Orange train (switch),Rush + Shield,50.92,Front,Shield save,Shield save,PASS
+Capitol Run,60,Orange train (switch),Rush + Shield,50.92,Side,Shield save,Shield save,PASS
+Capitol Run,60,Orange train (switch),Rush + Shield,50.92,Roof,Roof,Roof,PASS
+Capitol Run,60,Purple train (static),Base,24,Front,Catch,Catch,PASS
+Capitol Run,60,Purple train (static),Base,24,Side,Close,Close,PASS
+Capitol Run,60,Purple train (static),Base,24,Roof,Roof,Roof,PASS
+Capitol Run,60,Purple train (static),Top,38,Front,Catch,Catch,PASS
+Capitol Run,60,Purple train (static),Top,38,Side,Close,Close,PASS
+Capitol Run,60,Purple train (static),Top,38,Roof,Roof,Roof,PASS
+Capitol Run,60,Purple train (static),Board,41.23,Front,Board save,Board save,PASS
+Capitol Run,60,Purple train (static),Board,41.23,Side,Board save,Board save,PASS
+Capitol Run,60,Purple train (static),Board,41.23,Roof,Roof,Roof,PASS
+Capitol Run,60,Purple train (static),Rush,50.92,Front,Catch,Catch,PASS
+Capitol Run,60,Purple train (static),Rush,50.92,Side,Close,Close,PASS
+Capitol Run,60,Purple train (static),Rush,50.92,Roof,Roof,Roof,PASS
+Capitol Run,60,Purple train (static),Shield,38,Front,Shield save,Shield save,PASS
+Capitol Run,60,Purple train (static),Shield,38,Side,Shield save,Shield save,PASS
+Capitol Run,60,Purple train (static),Shield,38,Roof,Roof,Roof,PASS
+Capitol Run,60,Purple train (static),Rush + Board,54.15,Front,Board save,Board save,PASS
+Capitol Run,60,Purple train (static),Rush + Board,54.15,Side,Board save,Board save,PASS
+Capitol Run,60,Purple train (static),Rush + Board,54.15,Roof,Roof,Roof,PASS
+Capitol Run,60,Purple train (static),Rush + Shield,50.92,Front,Shield save,Shield save,PASS
+Capitol Run,60,Purple train (static),Rush + Shield,50.92,Side,Shield save,Shield save,PASS
+Capitol Run,60,Purple train (static),Rush + Shield,50.92,Roof,Roof,Roof,PASS
+Capitol Run,60,Purple train (moving),Base,24,Front,Catch,Catch,PASS
+Capitol Run,60,Purple train (moving),Base,24,Side,Close,Close,PASS
+Capitol Run,60,Purple train (moving),Base,24,Roof,Roof,Roof,PASS
+Capitol Run,60,Purple train (moving),Top,38,Front,Catch,Catch,PASS
+Capitol Run,60,Purple train (moving),Top,38,Side,Close,Close,PASS
+Capitol Run,60,Purple train (moving),Top,38,Roof,Roof,Roof,PASS
+Capitol Run,60,Purple train (moving),Board,41.23,Front,Board save,Board save,PASS
+Capitol Run,60,Purple train (moving),Board,41.23,Side,Board save,Board save,PASS
+Capitol Run,60,Purple train (moving),Board,41.23,Roof,Roof,Roof,PASS
+Capitol Run,60,Purple train (moving),Rush,50.92,Front,Catch,Catch,PASS
+Capitol Run,60,Purple train (moving),Rush,50.92,Side,Close,Close,PASS
+Capitol Run,60,Purple train (moving),Rush,50.92,Roof,Roof,Roof,PASS
+Capitol Run,60,Purple train (moving),Shield,38,Front,Shield save,Shield save,PASS
+Capitol Run,60,Purple train (moving),Shield,38,Side,Shield save,Shield save,PASS
+Capitol Run,60,Purple train (moving),Shield,38,Roof,Roof,Roof,PASS
+Capitol Run,60,Purple train (moving),Rush + Board,54.15,Front,Board save,Board save,PASS
+Capitol Run,60,Purple train (moving),Rush + Board,54.15,Side,Board save,Board save,PASS
+Capitol Run,60,Purple train (moving),Rush + Board,54.15,Roof,Roof,Roof,PASS
+Capitol Run,60,Purple train (moving),Rush + Shield,50.92,Front,Shield save,Shield save,PASS
+Capitol Run,60,Purple train (moving),Rush + Shield,50.92,Side,Shield save,Shield save,PASS
+Capitol Run,60,Purple train (moving),Rush + Shield,50.92,Roof,Roof,Roof,PASS
+Capitol Run,60,Purple train (switch),Base,24,Front,Catch,Catch,PASS
+Capitol Run,60,Purple train (switch),Base,24,Side,Close,Close,PASS
+Capitol Run,60,Purple train (switch),Base,24,Roof,Roof,Roof,PASS
+Capitol Run,60,Purple train (switch),Top,38,Front,Catch,Catch,PASS
+Capitol Run,60,Purple train (switch),Top,38,Side,Close,Close,PASS
+Capitol Run,60,Purple train (switch),Top,38,Roof,Roof,Roof,PASS
+Capitol Run,60,Purple train (switch),Board,41.23,Front,Board save,Board save,PASS
+Capitol Run,60,Purple train (switch),Board,41.23,Side,Board save,Board save,PASS
+Capitol Run,60,Purple train (switch),Board,41.23,Roof,Roof,Roof,PASS
+Capitol Run,60,Purple train (switch),Rush,50.92,Front,Catch,Catch,PASS
+Capitol Run,60,Purple train (switch),Rush,50.92,Side,Close,Close,PASS
+Capitol Run,60,Purple train (switch),Rush,50.92,Roof,Roof,Roof,PASS
+Capitol Run,60,Purple train (switch),Shield,38,Front,Shield save,Shield save,PASS
+Capitol Run,60,Purple train (switch),Shield,38,Side,Shield save,Shield save,PASS
+Capitol Run,60,Purple train (switch),Shield,38,Roof,Roof,Roof,PASS
+Capitol Run,60,Purple train (switch),Rush + Board,54.15,Front,Board save,Board save,PASS
+Capitol Run,60,Purple train (switch),Rush + Board,54.15,Side,Board save,Board save,PASS
+Capitol Run,60,Purple train (switch),Rush + Board,54.15,Roof,Roof,Roof,PASS
+Capitol Run,60,Purple train (switch),Rush + Shield,50.92,Front,Shield save,Shield save,PASS
+Capitol Run,60,Purple train (switch),Rush + Shield,50.92,Side,Shield save,Shield save,PASS
+Capitol Run,60,Purple train (switch),Rush + Shield,50.92,Roof,Roof,Roof,PASS
+Capitol Run,60,Midnight train (static),Base,24,Front,Catch,Catch,PASS
+Capitol Run,60,Midnight train (static),Base,24,Side,Close,Close,PASS
+Capitol Run,60,Midnight train (static),Base,24,Roof,Roof,Roof,PASS
+Capitol Run,60,Midnight train (static),Top,38,Front,Catch,Catch,PASS
+Capitol Run,60,Midnight train (static),Top,38,Side,Close,Close,PASS
+Capitol Run,60,Midnight train (static),Top,38,Roof,Roof,Roof,PASS
+Capitol Run,60,Midnight train (static),Board,41.23,Front,Board save,Board save,PASS
+Capitol Run,60,Midnight train (static),Board,41.23,Side,Board save,Board save,PASS
+Capitol Run,60,Midnight train (static),Board,41.23,Roof,Roof,Roof,PASS
+Capitol Run,60,Midnight train (static),Rush,50.92,Front,Catch,Catch,PASS
+Capitol Run,60,Midnight train (static),Rush,50.92,Side,Close,Close,PASS
+Capitol Run,60,Midnight train (static),Rush,50.92,Roof,Roof,Roof,PASS
+Capitol Run,60,Midnight train (static),Shield,38,Front,Shield save,Shield save,PASS
+Capitol Run,60,Midnight train (static),Shield,38,Side,Shield save,Shield save,PASS
+Capitol Run,60,Midnight train (static),Shield,38,Roof,Roof,Roof,PASS
+Capitol Run,60,Midnight train (static),Rush + Board,54.15,Front,Board save,Board save,PASS
+Capitol Run,60,Midnight train (static),Rush + Board,54.15,Side,Board save,Board save,PASS
+Capitol Run,60,Midnight train (static),Rush + Board,54.15,Roof,Roof,Roof,PASS
+Capitol Run,60,Midnight train (static),Rush + Shield,50.92,Front,Shield save,Shield save,PASS
+Capitol Run,60,Midnight train (static),Rush + Shield,50.92,Side,Shield save,Shield save,PASS
+Capitol Run,60,Midnight train (static),Rush + Shield,50.92,Roof,Roof,Roof,PASS
+Capitol Run,60,Midnight train (moving),Base,24,Front,Catch,Catch,PASS
+Capitol Run,60,Midnight train (moving),Base,24,Side,Close,Close,PASS
+Capitol Run,60,Midnight train (moving),Base,24,Roof,Roof,Roof,PASS
+Capitol Run,60,Midnight train (moving),Top,38,Front,Catch,Catch,PASS
+Capitol Run,60,Midnight train (moving),Top,38,Side,Close,Close,PASS
+Capitol Run,60,Midnight train (moving),Top,38,Roof,Roof,Roof,PASS
+Capitol Run,60,Midnight train (moving),Board,41.23,Front,Board save,Board save,PASS
+Capitol Run,60,Midnight train (moving),Board,41.23,Side,Board save,Board save,PASS
+Capitol Run,60,Midnight train (moving),Board,41.23,Roof,Roof,Roof,PASS
+Capitol Run,60,Midnight train (moving),Rush,50.92,Front,Catch,Catch,PASS
+Capitol Run,60,Midnight train (moving),Rush,50.92,Side,Close,Close,PASS
+Capitol Run,60,Midnight train (moving),Rush,50.92,Roof,Roof,Roof,PASS
+Capitol Run,60,Midnight train (moving),Shield,38,Front,Shield save,Shield save,PASS
+Capitol Run,60,Midnight train (moving),Shield,38,Side,Shield save,Shield save,PASS
+Capitol Run,60,Midnight train (moving),Shield,38,Roof,Roof,Roof,PASS
+Capitol Run,60,Midnight train (moving),Rush + Board,54.15,Front,Board save,Board save,PASS
+Capitol Run,60,Midnight train (moving),Rush + Board,54.15,Side,Board save,Board save,PASS
+Capitol Run,60,Midnight train (moving),Rush + Board,54.15,Roof,Roof,Roof,PASS
+Capitol Run,60,Midnight train (moving),Rush + Shield,50.92,Front,Shield save,Shield save,PASS
+Capitol Run,60,Midnight train (moving),Rush + Shield,50.92,Side,Shield save,Shield save,PASS
+Capitol Run,60,Midnight train (moving),Rush + Shield,50.92,Roof,Roof,Roof,PASS
+Capitol Run,60,Midnight train (switch),Base,24,Front,Catch,Catch,PASS
+Capitol Run,60,Midnight train (switch),Base,24,Side,Close,Close,PASS
+Capitol Run,60,Midnight train (switch),Base,24,Roof,Roof,Roof,PASS
+Capitol Run,60,Midnight train (switch),Top,38,Front,Catch,Catch,PASS
+Capitol Run,60,Midnight train (switch),Top,38,Side,Close,Close,PASS
+Capitol Run,60,Midnight train (switch),Top,38,Roof,Roof,Roof,PASS
+Capitol Run,60,Midnight train (switch),Board,41.23,Front,Board save,Board save,PASS
+Capitol Run,60,Midnight train (switch),Board,41.23,Side,Board save,Board save,PASS
+Capitol Run,60,Midnight train (switch),Board,41.23,Roof,Roof,Roof,PASS
+Capitol Run,60,Midnight train (switch),Rush,50.92,Front,Catch,Catch,PASS
+Capitol Run,60,Midnight train (switch),Rush,50.92,Side,Close,Close,PASS
+Capitol Run,60,Midnight train (switch),Rush,50.92,Roof,Roof,Roof,PASS
+Capitol Run,60,Midnight train (switch),Shield,38,Front,Shield save,Shield save,PASS
+Capitol Run,60,Midnight train (switch),Shield,38,Side,Shield save,Shield save,PASS
+Capitol Run,60,Midnight train (switch),Shield,38,Roof,Roof,Roof,PASS
+Capitol Run,60,Midnight train (switch),Rush + Board,54.15,Front,Board save,Board save,PASS
+Capitol Run,60,Midnight train (switch),Rush + Board,54.15,Side,Board save,Board save,PASS
+Capitol Run,60,Midnight train (switch),Rush + Board,54.15,Roof,Roof,Roof,PASS
+Capitol Run,60,Midnight train (switch),Rush + Shield,50.92,Front,Shield save,Shield save,PASS
+Capitol Run,60,Midnight train (switch),Rush + Shield,50.92,Side,Shield save,Shield save,PASS
+Capitol Run,60,Midnight train (switch),Rush + Shield,50.92,Roof,Roof,Roof,PASS
+Capitol Run,60,Blue freight crate,Base,24,Front,Catch,Catch,PASS
+Capitol Run,60,Blue freight crate,Base,24,Side,Close,Close,PASS
+Capitol Run,60,Blue freight crate,Base,24,Roof,Roof,Roof,PASS
+Capitol Run,60,Blue freight crate,Top,38,Front,Catch,Catch,PASS
+Capitol Run,60,Blue freight crate,Top,38,Side,Close,Close,PASS
+Capitol Run,60,Blue freight crate,Top,38,Roof,Roof,Roof,PASS
+Capitol Run,60,Blue freight crate,Board,41.23,Front,Board save,Board save,PASS
+Capitol Run,60,Blue freight crate,Board,41.23,Side,Board save,Board save,PASS
+Capitol Run,60,Blue freight crate,Board,41.23,Roof,Roof,Roof,PASS
+Capitol Run,60,Blue freight crate,Rush,50.92,Front,Catch,Catch,PASS
+Capitol Run,60,Blue freight crate,Rush,50.92,Side,Close,Close,PASS
+Capitol Run,60,Blue freight crate,Rush,50.92,Roof,Roof,Roof,PASS
+Capitol Run,60,Blue freight crate,Shield,38,Front,Shield save,Shield save,PASS
+Capitol Run,60,Blue freight crate,Shield,38,Side,Shield save,Shield save,PASS
+Capitol Run,60,Blue freight crate,Shield,38,Roof,Roof,Roof,PASS
+Capitol Run,60,Blue freight crate,Rush + Board,54.15,Front,Board save,Board save,PASS
+Capitol Run,60,Blue freight crate,Rush + Board,54.15,Side,Board save,Board save,PASS
+Capitol Run,60,Blue freight crate,Rush + Board,54.15,Roof,Roof,Roof,PASS
+Capitol Run,60,Blue freight crate,Rush + Shield,50.92,Front,Shield save,Shield save,PASS
+Capitol Run,60,Blue freight crate,Rush + Shield,50.92,Side,Shield save,Shield save,PASS
+Capitol Run,60,Blue freight crate,Rush + Shield,50.92,Roof,Roof,Roof,PASS
+Capitol Run,60,Red freight crate,Base,24,Front,Catch,Catch,PASS
+Capitol Run,60,Red freight crate,Base,24,Side,Close,Close,PASS
+Capitol Run,60,Red freight crate,Base,24,Roof,Roof,Roof,PASS
+Capitol Run,60,Red freight crate,Top,38,Front,Catch,Catch,PASS
+Capitol Run,60,Red freight crate,Top,38,Side,Close,Close,PASS
+Capitol Run,60,Red freight crate,Top,38,Roof,Roof,Roof,PASS
+Capitol Run,60,Red freight crate,Board,41.23,Front,Board save,Board save,PASS
+Capitol Run,60,Red freight crate,Board,41.23,Side,Board save,Board save,PASS
+Capitol Run,60,Red freight crate,Board,41.23,Roof,Roof,Roof,PASS
+Capitol Run,60,Red freight crate,Rush,50.92,Front,Catch,Catch,PASS
+Capitol Run,60,Red freight crate,Rush,50.92,Side,Close,Close,PASS
+Capitol Run,60,Red freight crate,Rush,50.92,Roof,Roof,Roof,PASS
+Capitol Run,60,Red freight crate,Shield,38,Front,Shield save,Shield save,PASS
+Capitol Run,60,Red freight crate,Shield,38,Side,Shield save,Shield save,PASS
+Capitol Run,60,Red freight crate,Shield,38,Roof,Roof,Roof,PASS
+Capitol Run,60,Red freight crate,Rush + Board,54.15,Front,Board save,Board save,PASS
+Capitol Run,60,Red freight crate,Rush + Board,54.15,Side,Board save,Board save,PASS
+Capitol Run,60,Red freight crate,Rush + Board,54.15,Roof,Roof,Roof,PASS
+Capitol Run,60,Red freight crate,Rush + Shield,50.92,Front,Shield save,Shield save,PASS
+Capitol Run,60,Red freight crate,Rush + Shield,50.92,Side,Shield save,Shield save,PASS
+Capitol Run,60,Red freight crate,Rush + Shield,50.92,Roof,Roof,Roof,PASS
+Capitol Run,60,Taxi,Base,24,Front,Catch,Catch,PASS
+Capitol Run,60,Taxi,Base,24,Side,Close,Close,PASS
+Capitol Run,60,Taxi,Base,24,Roof,Roof,Roof,PASS
+Capitol Run,60,Taxi,Top,38,Front,Catch,Catch,PASS
+Capitol Run,60,Taxi,Top,38,Side,Close,Close,PASS
+Capitol Run,60,Taxi,Top,38,Roof,Roof,Roof,PASS
+Capitol Run,60,Taxi,Board,41.23,Front,Board save,Board save,PASS
+Capitol Run,60,Taxi,Board,41.23,Side,Board save,Board save,PASS
+Capitol Run,60,Taxi,Board,41.23,Roof,Roof,Roof,PASS
+Capitol Run,60,Taxi,Rush,50.92,Front,Catch,Catch,PASS
+Capitol Run,60,Taxi,Rush,50.92,Side,Close,Close,PASS
+Capitol Run,60,Taxi,Rush,50.92,Roof,Roof,Roof,PASS
+Capitol Run,60,Taxi,Shield,38,Front,Shield save,Shield save,PASS
+Capitol Run,60,Taxi,Shield,38,Side,Shield save,Shield save,PASS
+Capitol Run,60,Taxi,Shield,38,Roof,Roof,Roof,PASS
+Capitol Run,60,Taxi,Rush + Board,54.15,Front,Board save,Board save,PASS
+Capitol Run,60,Taxi,Rush + Board,54.15,Side,Board save,Board save,PASS
+Capitol Run,60,Taxi,Rush + Board,54.15,Roof,Roof,Roof,PASS
+Capitol Run,60,Taxi,Rush + Shield,50.92,Front,Shield save,Shield save,PASS
+Capitol Run,60,Taxi,Rush + Shield,50.92,Side,Shield save,Shield save,PASS
+Capitol Run,60,Taxi,Rush + Shield,50.92,Roof,Roof,Roof,PASS
+Capitol Run,60,SUV,Base,24,Front,Catch,Catch,PASS
+Capitol Run,60,SUV,Base,24,Side,Close,Close,PASS
+Capitol Run,60,SUV,Base,24,Roof,Roof,Roof,PASS
+Capitol Run,60,SUV,Top,38,Front,Catch,Catch,PASS
+Capitol Run,60,SUV,Top,38,Side,Close,Close,PASS
+Capitol Run,60,SUV,Top,38,Roof,Roof,Roof,PASS
+Capitol Run,60,SUV,Board,41.23,Front,Board save,Board save,PASS
+Capitol Run,60,SUV,Board,41.23,Side,Board save,Board save,PASS
+Capitol Run,60,SUV,Board,41.23,Roof,Roof,Roof,PASS
+Capitol Run,60,SUV,Rush,50.92,Front,Catch,Catch,PASS
+Capitol Run,60,SUV,Rush,50.92,Side,Close,Close,PASS
+Capitol Run,60,SUV,Rush,50.92,Roof,Roof,Roof,PASS
+Capitol Run,60,SUV,Shield,38,Front,Shield save,Shield save,PASS
+Capitol Run,60,SUV,Shield,38,Side,Shield save,Shield save,PASS
+Capitol Run,60,SUV,Shield,38,Roof,Roof,Roof,PASS
+Capitol Run,60,SUV,Rush + Board,54.15,Front,Board save,Board save,PASS
+Capitol Run,60,SUV,Rush + Board,54.15,Side,Board save,Board save,PASS
+Capitol Run,60,SUV,Rush + Board,54.15,Roof,Roof,Roof,PASS
+Capitol Run,60,SUV,Rush + Shield,50.92,Front,Shield save,Shield save,PASS
+Capitol Run,60,SUV,Rush + Shield,50.92,Side,Shield save,Shield save,PASS
+Capitol Run,60,SUV,Rush + Shield,50.92,Roof,Roof,Roof,PASS
+Capitol Run,60,Sports car,Base,24,Front,Catch,Catch,PASS
+Capitol Run,60,Sports car,Base,24,Side,Close,Close,PASS
+Capitol Run,60,Sports car,Base,24,Roof,Roof,Roof,PASS
+Capitol Run,60,Sports car,Top,38,Front,Catch,Catch,PASS
+Capitol Run,60,Sports car,Top,38,Side,Close,Close,PASS
+Capitol Run,60,Sports car,Top,38,Roof,Roof,Roof,PASS
+Capitol Run,60,Sports car,Board,41.23,Front,Board save,Board save,PASS
+Capitol Run,60,Sports car,Board,41.23,Side,Board save,Board save,PASS
+Capitol Run,60,Sports car,Board,41.23,Roof,Roof,Roof,PASS
+Capitol Run,60,Sports car,Rush,50.92,Front,Catch,Catch,PASS
+Capitol Run,60,Sports car,Rush,50.92,Side,Close,Close,PASS
+Capitol Run,60,Sports car,Rush,50.92,Roof,Roof,Roof,PASS
+Capitol Run,60,Sports car,Shield,38,Front,Shield save,Shield save,PASS
+Capitol Run,60,Sports car,Shield,38,Side,Shield save,Shield save,PASS
+Capitol Run,60,Sports car,Shield,38,Roof,Roof,Roof,PASS
+Capitol Run,60,Sports car,Rush + Board,54.15,Front,Board save,Board save,PASS
+Capitol Run,60,Sports car,Rush + Board,54.15,Side,Board save,Board save,PASS
+Capitol Run,60,Sports car,Rush + Board,54.15,Roof,Roof,Roof,PASS
+Capitol Run,60,Sports car,Rush + Shield,50.92,Front,Shield save,Shield save,PASS
+Capitol Run,60,Sports car,Rush + Shield,50.92,Side,Shield save,Shield save,PASS
+Capitol Run,60,Sports car,Rush + Shield,50.92,Roof,Roof,Roof,PASS
+Capitol Run,60,Sports car (switch),Base,24,Front,Catch,Catch,PASS
+Capitol Run,60,Sports car (switch),Base,24,Side,Close,Close,PASS
+Capitol Run,60,Sports car (switch),Base,24,Roof,Roof,Roof,PASS
+Capitol Run,60,Sports car (switch),Top,38,Front,Catch,Catch,PASS
+Capitol Run,60,Sports car (switch),Top,38,Side,Close,Close,PASS
+Capitol Run,60,Sports car (switch),Top,38,Roof,Roof,Roof,PASS
+Capitol Run,60,Sports car (switch),Board,41.23,Front,Board save,Board save,PASS
+Capitol Run,60,Sports car (switch),Board,41.23,Side,Board save,Board save,PASS
+Capitol Run,60,Sports car (switch),Board,41.23,Roof,Roof,Roof,PASS
+Capitol Run,60,Sports car (switch),Rush,50.92,Front,Catch,Catch,PASS
+Capitol Run,60,Sports car (switch),Rush,50.92,Side,Close,Close,PASS
+Capitol Run,60,Sports car (switch),Rush,50.92,Roof,Roof,Roof,PASS
+Capitol Run,60,Sports car (switch),Shield,38,Front,Shield save,Shield save,PASS
+Capitol Run,60,Sports car (switch),Shield,38,Side,Shield save,Shield save,PASS
+Capitol Run,60,Sports car (switch),Shield,38,Roof,Roof,Roof,PASS
+Capitol Run,60,Sports car (switch),Rush + Board,54.15,Front,Board save,Board save,PASS
+Capitol Run,60,Sports car (switch),Rush + Board,54.15,Side,Board save,Board save,PASS
+Capitol Run,60,Sports car (switch),Rush + Board,54.15,Roof,Roof,Roof,PASS
+Capitol Run,60,Sports car (switch),Rush + Shield,50.92,Front,Shield save,Shield save,PASS
+Capitol Run,60,Sports car (switch),Rush + Shield,50.92,Side,Shield save,Shield save,PASS
+Capitol Run,60,Sports car (switch),Rush + Shield,50.92,Roof,Roof,Roof,PASS
+Capitol Run,60,Delivery van,Base,24,Front,Catch,Catch,PASS
+Capitol Run,60,Delivery van,Base,24,Side,Close,Close,PASS
+Capitol Run,60,Delivery van,Base,24,Roof,Roof,Roof,PASS
+Capitol Run,60,Delivery van,Top,38,Front,Catch,Catch,PASS
+Capitol Run,60,Delivery van,Top,38,Side,Close,Close,PASS
+Capitol Run,60,Delivery van,Top,38,Roof,Roof,Roof,PASS
+Capitol Run,60,Delivery van,Board,41.23,Front,Board save,Board save,PASS
+Capitol Run,60,Delivery van,Board,41.23,Side,Board save,Board save,PASS
+Capitol Run,60,Delivery van,Board,41.23,Roof,Roof,Roof,PASS
+Capitol Run,60,Delivery van,Rush,50.92,Front,Catch,Catch,PASS
+Capitol Run,60,Delivery van,Rush,50.92,Side,Close,Close,PASS
+Capitol Run,60,Delivery van,Rush,50.92,Roof,Roof,Roof,PASS
+Capitol Run,60,Delivery van,Shield,38,Front,Shield save,Shield save,PASS
+Capitol Run,60,Delivery van,Shield,38,Side,Shield save,Shield save,PASS
+Capitol Run,60,Delivery van,Shield,38,Roof,Roof,Roof,PASS
+Capitol Run,60,Delivery van,Rush + Board,54.15,Front,Board save,Board save,PASS
+Capitol Run,60,Delivery van,Rush + Board,54.15,Side,Board save,Board save,PASS
+Capitol Run,60,Delivery van,Rush + Board,54.15,Roof,Roof,Roof,PASS
+Capitol Run,60,Delivery van,Rush + Shield,50.92,Front,Shield save,Shield save,PASS
+Capitol Run,60,Delivery van,Rush + Shield,50.92,Side,Shield save,Shield save,PASS
+Capitol Run,60,Delivery van,Rush + Shield,50.92,Roof,Roof,Roof,PASS
+Capitol Run,60,Delivery van (switch),Base,24,Front,Catch,Catch,PASS
+Capitol Run,60,Delivery van (switch),Base,24,Side,Close,Close,PASS
+Capitol Run,60,Delivery van (switch),Base,24,Roof,Roof,Roof,PASS
+Capitol Run,60,Delivery van (switch),Top,38,Front,Catch,Catch,PASS
+Capitol Run,60,Delivery van (switch),Top,38,Side,Close,Close,PASS
+Capitol Run,60,Delivery van (switch),Top,38,Roof,Roof,Roof,PASS
+Capitol Run,60,Delivery van (switch),Board,41.23,Front,Board save,Board save,PASS
+Capitol Run,60,Delivery van (switch),Board,41.23,Side,Board save,Board save,PASS
+Capitol Run,60,Delivery van (switch),Board,41.23,Roof,Roof,Roof,PASS
+Capitol Run,60,Delivery van (switch),Rush,50.92,Front,Catch,Catch,PASS
+Capitol Run,60,Delivery van (switch),Rush,50.92,Side,Close,Close,PASS
+Capitol Run,60,Delivery van (switch),Rush,50.92,Roof,Roof,Roof,PASS
+Capitol Run,60,Delivery van (switch),Shield,38,Front,Shield save,Shield save,PASS
+Capitol Run,60,Delivery van (switch),Shield,38,Side,Shield save,Shield save,PASS
+Capitol Run,60,Delivery van (switch),Shield,38,Roof,Roof,Roof,PASS
+Capitol Run,60,Delivery van (switch),Rush + Board,54.15,Front,Board save,Board save,PASS
+Capitol Run,60,Delivery van (switch),Rush + Board,54.15,Side,Board save,Board save,PASS
+Capitol Run,60,Delivery van (switch),Rush + Board,54.15,Roof,Roof,Roof,PASS
+Capitol Run,60,Delivery van (switch),Rush + Shield,50.92,Front,Shield save,Shield save,PASS
+Capitol Run,60,Delivery van (switch),Rush + Shield,50.92,Side,Shield save,Shield save,PASS
+Capitol Run,60,Delivery van (switch),Rush + Shield,50.92,Roof,Roof,Roof,PASS
+Capitol Run,60,Ambulance,Base,24,Front,Catch,Catch,PASS
+Capitol Run,60,Ambulance,Base,24,Side,Close,Close,PASS
+Capitol Run,60,Ambulance,Base,24,Roof,Roof,Roof,PASS
+Capitol Run,60,Ambulance,Top,38,Front,Catch,Catch,PASS
+Capitol Run,60,Ambulance,Top,38,Side,Close,Close,PASS
+Capitol Run,60,Ambulance,Top,38,Roof,Roof,Roof,PASS
+Capitol Run,60,Ambulance,Board,41.23,Front,Board save,Board save,PASS
+Capitol Run,60,Ambulance,Board,41.23,Side,Board save,Board save,PASS
+Capitol Run,60,Ambulance,Board,41.23,Roof,Roof,Roof,PASS
+Capitol Run,60,Ambulance,Rush,50.92,Front,Catch,Catch,PASS
+Capitol Run,60,Ambulance,Rush,50.92,Side,Close,Close,PASS
+Capitol Run,60,Ambulance,Rush,50.92,Roof,Roof,Roof,PASS
+Capitol Run,60,Ambulance,Shield,38,Front,Shield save,Shield save,PASS
+Capitol Run,60,Ambulance,Shield,38,Side,Shield save,Shield save,PASS
+Capitol Run,60,Ambulance,Shield,38,Roof,Roof,Roof,PASS
+Capitol Run,60,Ambulance,Rush + Board,54.15,Front,Board save,Board save,PASS
+Capitol Run,60,Ambulance,Rush + Board,54.15,Side,Board save,Board save,PASS
+Capitol Run,60,Ambulance,Rush + Board,54.15,Roof,Roof,Roof,PASS
+Capitol Run,60,Ambulance,Rush + Shield,50.92,Front,Shield save,Shield save,PASS
+Capitol Run,60,Ambulance,Rush + Shield,50.92,Side,Shield save,Shield save,PASS
+Capitol Run,60,Ambulance,Rush + Shield,50.92,Roof,Roof,Roof,PASS
+Capitol Run,60,Ambulance (switch),Base,24,Front,Catch,Catch,PASS
+Capitol Run,60,Ambulance (switch),Base,24,Side,Close,Close,PASS
+Capitol Run,60,Ambulance (switch),Base,24,Roof,Roof,Roof,PASS
+Capitol Run,60,Ambulance (switch),Top,38,Front,Catch,Catch,PASS
+Capitol Run,60,Ambulance (switch),Top,38,Side,Close,Close,PASS
+Capitol Run,60,Ambulance (switch),Top,38,Roof,Roof,Roof,PASS
+Capitol Run,60,Ambulance (switch),Board,41.23,Front,Board save,Board save,PASS
+Capitol Run,60,Ambulance (switch),Board,41.23,Side,Board save,Board save,PASS
+Capitol Run,60,Ambulance (switch),Board,41.23,Roof,Roof,Roof,PASS
+Capitol Run,60,Ambulance (switch),Rush,50.92,Front,Catch,Catch,PASS
+Capitol Run,60,Ambulance (switch),Rush,50.92,Side,Close,Close,PASS
+Capitol Run,60,Ambulance (switch),Rush,50.92,Roof,Roof,Roof,PASS
+Capitol Run,60,Ambulance (switch),Shield,38,Front,Shield save,Shield save,PASS
+Capitol Run,60,Ambulance (switch),Shield,38,Side,Shield save,Shield save,PASS
+Capitol Run,60,Ambulance (switch),Shield,38,Roof,Roof,Roof,PASS
+Capitol Run,60,Ambulance (switch),Rush + Board,54.15,Front,Board save,Board save,PASS
+Capitol Run,60,Ambulance (switch),Rush + Board,54.15,Side,Board save,Board save,PASS
+Capitol Run,60,Ambulance (switch),Rush + Board,54.15,Roof,Roof,Roof,PASS
+Capitol Run,60,Ambulance (switch),Rush + Shield,50.92,Front,Shield save,Shield save,PASS
+Capitol Run,60,Ambulance (switch),Rush + Shield,50.92,Side,Shield save,Shield save,PASS
+Capitol Run,60,Ambulance (switch),Rush + Shield,50.92,Roof,Roof,Roof,PASS

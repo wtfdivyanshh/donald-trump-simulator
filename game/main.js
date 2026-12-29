@@ -98,7 +98,7 @@ let lane,x,meters,time,phase,coins,stacks,inv,air,duck,speed,mark,pattern,toastC
 let line,height=0,vertical=0,ground=0,lift=0,camLift=0,board=0,reload=0,ride=0,tap=0,jolt=0
 const duration=12,cooldown=9,span=.76,slideSpan=.65,gravity=8*1.95/(span**2)
 const shieldCost=40,messages=[]
-let flight=0,flightY=0,skyMark=600,airCoin=0,landing=null,flightOrigin=0,flash=0,lastClear=-1,magnet=0,fx,charge=0,rush=0,boost=0,steps=0,grace=0
+let flight=0,flightY=0,skyMark=600,airCoin=0,landing=null,flightOrigin=0,flash=0,lastClear=-1,magnet=0,fx,charge=0,rush=0,boost=0,steps=0,runwayLane=null,frontStop=false
 const lanes=2.64,clamp=T.MathUtils.clamp,random=arr=>arr[Math.floor(Math.random()*arr.length)]
 let pixelLimit=1920000,lagTime=0,stalls=0,slow=0,camX=0,lean=0,land=0,queue=0
 const pace=m=>Math.min(38,24+m*.017)
@@ -167,6 +167,8 @@ function init(){
  key.shadow.mapSize.set(1024,1024)
  Object.assign(key.shadow.camera,{left:-21,right:21,top:21,bottom:-21,near:.5,far:70})
  key.shadow.normalBias=.023;key.shadow.bias=-.00028;scene.add(key,key.target)
+ camera.layers.enable(1)
+ scene.traverse(m=>{if(m.isLight)m.layers.enable(1)})
  player=runner(scene);chase=pursuit(scene);line=railway(scene,add,cue)
  templates={sky:skyPickup(),fence:newObstacle(false),gate:newObstacle(true),jump:hurdle(false),slide:hurdle(true),coin:token(),magnet:magnetModel()}
  particles=Array.from({length:42},(_,i)=>{
@@ -188,7 +190,7 @@ function add(type,l,d,h=0,skin=type){
  const item={type,l,d,h,m,skin,done:false};items.push(item);return item
 }
 // One tier per kilometre. Even at top board speed the shortest interval
-// allows a complete jump. Rush has its own collision immunity.
+// allows a complete jump. Rush still requires a safe path around solid obstacles.
 const level=d=>Math.max(0,1+Math.floor((d-1500)/1000))
 function spacing(d){
  const n=level(d)
@@ -314,13 +316,15 @@ function clearToast(){
  $('toast').textContent='';$('toast').className='';toastClock=0
 }
 function toast(t){
+ const saved=t==='BOARD SAVED YOU'||t==='SHIELD USED'
  const warning=t==='OBAMA IS COMING!'
  if(toastClock>0){
-  if(!warning){if(t.startsWith('MISSION COMPLETE')||!messages.includes(t))messages.push(t);return}
-  if(toastClock>.48)messages.unshift($('toast').textContent)
+  if(!warning&&!saved){if(t.startsWith('MISSION COMPLETE')||!messages.includes(t))messages.push(t);return}
+  if(toastClock>.48&&!$('toast').classList.contains('saved'))messages.unshift($('toast').textContent)
  }
  $('toast').classList.toggle('hint',hints.includes(t))
  $('toast').classList.toggle('alert',warning)
+ $('toast').classList.toggle('saved',saved)
  $('toast').classList.toggle('reward',t.startsWith('MISSION COMPLETE'))
  $('toast').getAnimations().forEach(anim=>anim.cancel())
  const duration=hints.includes(t)?.78:1.13
@@ -330,6 +334,7 @@ let seenHints=false
 function start(){
  tutorial=!get('hintsSeen')&&!best&&!seenHints
  seenHints=true;save('hintsSeen',1);hintIndex=0;shieldTime=0
+ runwayLane=null;frontStop=false
  nextSet();runBest=best;afterFlight=alertTime=0;traffic=''
  stopReaction()
  effect(234,680,.24)
@@ -343,7 +348,7 @@ function start(){
  for(const a of items)scene.remove(a.m)
  for(const a of particles)a.visible=false
  items=[];lane=x=meters=time=phase=coins=stacks=inv=air=duck=pattern=hit=toastClock=oldZone=0
- magnet=charge=rush=boost=steps=grace=camX=land=lean=queue=0;mark=35;speed=pace(0);player.root.visible=true;player.root.rotation.set(0,0,0)
+ magnet=charge=rush=boost=steps=camX=land=lean=queue=0;mark=35;speed=pace(0);player.root.visible=true;player.root.rotation.set(0,0,0)
  clearToast()
  while(mark<148)row()
  set('run');render();last=performance.now()
@@ -361,7 +366,8 @@ function panel(paused){
  $('completed').textContent=runStats.completed+'/3 completed'
  missionPanel('resultTasks')
  $('result').textContent=Math.floor(meters)+' m';$('best').textContent=best+' m';$('total').textContent=paused?runStats.earned:0
- $('tip').textContent=paused?'Double-tap or press B to ride a board and absorb a hit. An unprotected hit while Obama is close ends the run.':hitType==='jump'?'Jump over the red barriers.':hitType==='slide'?'Slide under the blue signs.':rail?'Dodge train fronts. Use the teal ramps to reach the roofs.':'Switch lanes to dodge vehicles.'
+ const frontTip='Front hits on trains, vehicles or crates end the run, even in Star Rush. A board or shield saves you once.'
+ $('tip').textContent=paused?frontTip+' Double-tap or press B to skate.':(hitType==='jump'?'Jump red barriers. ':hitType==='slide'?'Slide under blue signs. ':'')+frontTip
  $('again').textContent=paused?'RESUME':'PLAY AGAIN'
 }
 function scoreTick(dt){
@@ -423,32 +429,87 @@ window.addEventListener('pointerup',e=>{
  gesture=null
 })
 window.addEventListener('pointercancel',()=>gesture=null)
-function impact(type){
- if(flight||rush||grace||inv||hit)return
+function clearCatch(){
+ items=items.filter(a=>{
+  if(a.d<meters+11||a.d<meters+65&&['magnet','coin','sky','aircoin'].includes(a.type)){scene.remove(a.m);return false}
+  return true
+ })
+ line.clearView(meters)
+}
+function impact(type,contact,obstacleLane){
+ const small=type==='jump'||type==='slide'
+ const front=!small&&contact!=='side'
+ if(hit||flight||inv||rush&&small)return 'protected'
  buzz(65);earn('crash',1,toast);jolt=1;duckTheme()
- if(board){
-  board=0;reload=cooldown;inv=1.35;burst(x,height+.25,0,28)
-  toast('BOARD SAVED YOU');cue('break',type);return
+ if(board||stacks===shieldCost){
+  const onBoard=board>0
+  if(onBoard){board=0;reload=cooldown;inv=1.35}
+  else{flash=.3;stacks=shieldTime=0;inv=1.4}
+  charge=0;stumble=.78;speed*=.52;chase.stumble(true)
+  burst(x,height+.7,0,24)
+  toast(onBoard?'BOARD SAVED YOU':'SHIELD USED')
+  cue(onBoard?'break':'shield',type)
+  return 'saved'
  }
- if(stacks===shieldCost){
-  flash=.3;charge=0;stacks=0;shieldTime=0;inv=1.4;stumble=.43;chase.stumble(true);toast('SHIELD USED');burst(x,height+1,0,24);cue('shield',type)
- }else if(!chase.stumble()){
-  inv=.79;stumble=.72;charge=0;burst(x,height+1,0,15)
-  // If the first barrier was missed, finish the two remaining instructions
-  // before the next barrier. The danger meter and impact sound stay live.
+ if(!front&&!chase.stumble()){
+  stumble=.72;charge=0;burst(x,height+1,0,15)
   if(tutorial&&hintIndex===2){
    clearToast();toast(hints[hintIndex++]);messages.unshift(hints[hintIndex++])
   }else toast('OBAMA IS CLOSE!')
   cue('impact',type)
- }else{
-  // Clear the camera corridor, including the nearest pickup trail.
-  items=items.filter(a=>{
-   if(a.d<meters+11||a.d<meters+65&&['magnet','coin','sky','aircoin'].includes(a.type)){scene.remove(a.m);return false}
-   return true
-  })
-  if(rail)line.clearView(meters)
-  clearToast();messages.length=0;alertTime=0;traffic=''
-  stopTheme();hit=.001;hitType=type;cue('catch',type);if(!mute)caught(ac);burst(x,height+1,0,23)
+  if(!small){
+   // Push back to the approach lane. Keep the solid object in place.
+   const dir=Math.sign(x-obstacleLane*lanes)||(-Math.sign(obstacleLane)||1)
+   lane=clamp(obstacleLane+dir,-1,1)
+   x=obstacleLane*lanes+dir*(lanes*.5+.01)
+   return 'bounce'
+  }
+  return 'trip'
+ }
+ // Halt at the bumper. Hold it for the initial hit, then clear the shot
+ // for the turn toward the camera at 220 ms.
+ speed=0;frontStop=front;hit=.001;hitType=type
+ if(!front)clearCatch()
+ else for(const a of items)if(['magnet','coin','sky','aircoin'].includes(a.type)&&a.d<meters+65){a.m.visible=false;a.done=true}
+ clearToast();messages.length=0;alertTime=0;traffic=''
+ stopTheme();cue('catch',type);if(!mute)caught(ac);burst(x,height+1,0,23)
+ return 'caught'
+}
+// Keep the normal brakes and the Rush speed multiplier out of collision
+// classification. Use the moving model's front plane and the runner's feet.
+const roofHeights={taxi:2.11,suv:1.89,sport:1.6,van:2.9,rescue:2.64}
+function solidFloor(){
+ let floor=0
+ for(const a of items){
+  if(a.done||a.type!=='suv'&&a.type!=='taxi')continue
+  const moving=a.from!==undefined
+  const z=(meters-a.d)*(moving?1.19:1)
+  const crate=a.m.userData.freight,half=crate?2.25:2.16
+  if(z< -half||z>half)continue
+  const front=!a.pastFront
+  a.pastFront=true
+  if(Math.abs(x-a.l*lanes)>=lanes/2)continue
+  const top=crate?2.64:roofHeights[a.skin]
+  if(height>=top-.045){floor=Math.max(floor,top);continue}
+  a.m.position.z=z
+  const result=impact(crate?'crate':a.skin,front?'front':'side',a.l)
+  if(result==='caught')break
+  if(result!=='bounce'){a.done=true;scene.remove(a.m)}
+ }
+ return floor
+}
+function reserveExit(){
+ // Reserve the lane a second before the final second starts. Only future
+ // rows are affected. A later lane change can still cause a front crash.
+ const v=pace(meters)*(1.34+(board?.085:0))
+ const from=meters+v*(rush-1)-3,to=meters+v*rush+v+5
+ runwayLane=lane
+ while(mark<=to)row()
+ line.runway(lane,from,to)
+ for(const a of items){
+  if((a.l===lane||a.from===lane)&&a.d>=from&&a.d<=to&&['jump','slide','taxi','suv'].includes(a.type)){
+   scene.remove(a.m);a.done=true
+  }
  }
 }
 function launch(){
@@ -478,12 +539,14 @@ function fly(dt){
   if(side)add('aircoin',side,airCoin,6.5)
   airCoin+=3.25
  }
- if(!flight){afterFlight=3;landing=null;ground=0;inv=1.5+dt;land=1;cue('land');toast('SAFE LANDING')}
+ if(!flight){afterFlight=3;landing=null;ground=0;inv=1.5;land=1;cue('land');toast('SAFE LANDING')}
 }
 function moveVertical(dt){
  if(flight){fly(dt);return}
  const wasAirborne=air>0
- ground=rail?line.advance(meters,x,height,impact):0
+ ground=line.advance(meters,x,height,impact)
+ if(!hit)ground=Math.max(ground,solidFloor())
+ if(hit)return
  const descending=height>ground+.001||vertical>0
  if(descending){
   height+=vertical*dt-gravity*dt*dt/2
@@ -505,7 +568,8 @@ function update(dt){
  if(hit){
   const motion=dt*(hit<=.5?.21:1)
   if(hit<1.06){phase+=motion*14;chase.slow(motion)}
-  hit+=dt
+  hit+=dt;jolt*=Math.exp(-dt*6)
+  if(frontStop&&hit>=.21){frontStop=false;clearCatch()}
   if(hit>=1.94)panel(false)
   return
  }
@@ -524,10 +588,10 @@ function update(dt){
  ride+=((board?1:0)-ride)*(1-Math.exp(-dt*9))
  jolt*=Math.exp(-dt*8)
  stumble=Math.max(0,stumble-dt)
- grace=tick(grace,dt)
+ inv=tick(inv,dt)
  if(rush>0){
   rush=tick(rush,dt)
-  if(!rush){charge=0;grace=.54}
+  if(!rush){charge=0;runwayLane=null}
  }
  boost+=((rush>0?1:0)-boost)*(1-Math.exp(-dt*9))
  speed=pace(meters)*(1+boost*.34+ride*.085)*(1-stumble*.62)
@@ -542,6 +606,7 @@ function update(dt){
  lean+=(clamp(delta*1.8,-1,1)-lean)*(1-Math.exp(-dt*19))
  land*=Math.exp(-16*dt)
  moveVertical(dt)
+ if(hit)return
  const foot=Math.floor((phase+.89)/Math.PI)
  if(foot!==steps){
   steps=foot
@@ -551,12 +616,13 @@ function update(dt){
    else {foley(1080,112,.087,.1);effect(98+foot%2*17,48,.079,.046)}}
  }
  queue=Math.max(0,queue-dt)
- duck=tick(duck,dt);inv=tick(inv,dt)
+ duck=tick(duck,dt)
  if(queue&&!air){queue=0;input('jump')}
  if(toastClock>0&&(toastClock-=dt)<=0){
   clearToast()
   while(messages.length){
    const message=messages.shift()
+   if(message==='OBAMA IS CLOSE!'&&!chase.danger)continue
    if(message==='SHIELD READY'&&stacks!==shieldCost)continue
    toast(message);break
   }
@@ -565,11 +631,13 @@ function update(dt){
  const zone=Math.floor((meters+(rail?16:0))/(rail?256:288))
  if(zone!==oldZone){toast(rail?['HUDSON LINE','GRAND CENTRAL','EAST RIVER','MIDTOWN'][zone%4]:['CAPITOL AVENUE','LIBERTY BRIDGE','BLOSSOM PARK'][zone%3]);oldZone=zone}
  while(mark<meters+127)row()
+ if(rush>1.95&&rush<=2&&runwayLane===null)reserveExit()
  const y=height
  chase.advance(dt,meters,x,flight?ground:y,Math.min(1,duck*10,(slideSpan-duck)*16),lean,speed,boost,flight?ground:lift)
  if(chase.escaped()){cue('escape');earn('escape',1,toast)}
  traffic=''
  for(const a of items){
+  if(a.done)continue
   const {type,l,d,h,m}=a
   let z=meters-d
   if(a.from!==undefined){
@@ -610,19 +678,19 @@ function update(dt){
    m.position.x=l*lanes+(x-l*lanes)*pull
    m.rotation.y=time*3.2+d*.11;m.position.y=h+Math.sin(time*5+d)*.079+pull*(1+y-h)
    if(Math.abs(z)<.86&&(a.magnetic||(dx<.91&&Math.abs(h-((duck?.52:1.05)+y))<1.22))){
-    a.done=true;scene.remove(m);coins++;earn('coin',1,toast);if(type==='aircoin')earn('aircoin',1,toast);chase.reward(.055);burst(m.position.x,m.position.y,z)
+    a.done=true;scene.remove(m);coins++;earn('coin',1,toast);if(type==='aircoin')earn('aircoin',1,toast);burst(m.position.x,m.position.y,z)
     cue('coin',(coins-1)%5)
     if(!chase.nearby&&stacks<shieldCost&&++stacks===shieldCost){shieldTime=20;buzz(25);earn('shield',1,toast);flash=.3;toast('SHIELD READY');effect(380,1400,.53,.083,'triangle')}
    }
-  }else if(flight){continue
-  }else if((rush||grace)&&dx<1.28&&Math.abs(z)<(type==='jump'||type==='slide'?.64:2.55)){
+  }else if(flight||type==='suv'||type==='taxi'){continue
+  }else if(rush&&dx<1.28&&Math.abs(z)<.64){
    a.done=true;scene.remove(m);burst(x,1.4,z,17);foley(1760,122,.24,.16)
-  }else if(!a.clear&&!inv&&dx<1.28&&Math.abs(z)<(type==='jump'||type==='slide'?.428:2.16)){
+  }else if(!a.clear&&!inv&&dx<1.28&&Math.abs(z)<.428){
    if((type==='jump'&&y>.89)||(type==='slide'&&duck>0)){
     if(z>=0&&lastClear!==d){
      lastClear=d;chase.clear();earn('clear',1,toast);earn(type,1,toast)
      if(++charge===3){
-      buzz(35);earn('rush',1,toast);rush=3.2;chase.reward(6);burst(x,1+y,0,23);foley(340,3800,.88,.3);effect(114,792,.48,.096,'triangle')
+      buzz(35);earn('rush',1,toast);rush=3.2;runwayLane=null;burst(x,1+y,0,23);foley(340,3800,.88,.3);effect(114,792,.48,.096,'triangle')
      }else{foley(930,2550,.15,.073);effect(330,690,.113,.042,'triangle')}
     }
     if(z>=0)a.clear=true
@@ -633,6 +701,41 @@ function update(dt){
   }
  }
  items=items.filter(a=>!a.done)
+}
+// Only foreground tokens that actually cross the camera-to-body corridor fade.
+// Keep the shared coin material intact for the rest of the trail.
+let ghostCoin
+function fadeCoins(){
+ const eye=camera.position,hero=player.root.position
+ for(const a of items){
+  if(a.done||a.type!=='coin'&&a.type!=='aircoin')continue
+  const p=a.m.position,t=p.z/eye.z
+  const blocked=t>0&&t<1&&Math.abs(p.x-T.MathUtils.lerp(hero.x,eye.x,t))<.94&&
+   Math.abs(p.y-T.MathUtils.lerp(height+1.18,eye.y,t))<1.24*(1-t)+.4
+  if(blocked===!!a.occluded)continue
+  const mesh=a.m.children[0].children[0]
+  if(blocked){
+   a.solid=mesh.material
+   if(!ghostCoin){
+    ghostCoin=a.solid.clone()
+    ghostCoin.transparent=true;ghostCoin.opacity=.18;ghostCoin.depthWrite=false
+   }
+   mesh.material=ghostCoin
+  }else mesh.material=a.solid
+  a.occluded=blocked
+ }
+}
+function drawScene(){
+ const foreground=!!(hit||chase.danger)
+ if(renderer.software){renderer.render(scene,camera,foreground);return}
+ if(!foreground){renderer.render(scene,camera);return}
+ // Keep all track surfaces, shadows and transparent windows in the first pass.
+ camera.layers.set(0)
+ renderer.render(scene,camera)
+ camera.layers.set(1);renderer.autoClear=false
+ renderer.clearDepth()
+ renderer.render(scene,camera)
+ renderer.autoClear=true;camera.layers.enable(0)
 }
 function render(dt=0){
  scroll(meters)
@@ -649,23 +752,30 @@ function render(dt=0){
  player.root.rotation.y=Math.PI*(1-T.MathUtils.smoothstep(time,.51,.96))
  if(hit)player.settle(chase.side,caught,hit)
  const solo=1-chase.focus
- const side=(camX*(1-.69*narrow)+x*.69*narrow)*(.55+narrow*.24)
+ const wide=T.MathUtils.smoothstep(camera.aspect,1,1.55)*(1-intro)
+ const side=T.MathUtils.lerp((camX*(1-.69*narrow)+x*.69*narrow)*(.55+narrow*.24),x*.87+camX*.13,wide)
  const jump=height-lift
- const sway=jolt*.09*Math.sin(time*89)
+ const sway=jolt*.13*Math.sin((time+hit)*89)
  camera.position.set(side+sway,4.11+camLift+.28*jump+1.24*narrow-.105*land+.017*Math.sin(phase*2),8.32+.45*narrow+boost*.48+ride*.38)
  camera.position.y+=-intro*2.31-.28*slide-.58*caught-solo*(.38-.62*narrow)+sway
  camera.position.z-=intro*(5.19-.11*narrow)+2.27*caught+solo*(2.13-.19*narrow)+.61*jolt
+ camera.position.z-=wide*(1.26+1.15*(1-solo))
+ camera.position.y-=wide*(.48+.11*(1-solo))
+ if(chase.danger||hit){
+  camera.position.x=T.MathUtils.lerp(camera.position.x,x+chase.side*.49,narrow)
+  camera.position.z=Math.max(camera.position.z,5.92+2.43*narrow)
+ }
  if(hit){
   // Truck to the side of the pair. Both faces stay in the portrait safe area.
   const shift=T.MathUtils.smoothstep(hit,.07,1.13)
-  camera.position.lerp(new T.Vector3(x+chase.side*.58,lift+1.93,3.15+1.68*narrow),shift)
+  camera.position.lerp(new T.Vector3(x+chase.side*.58,lift+1.93,3.48+1.68*narrow),shift)
   $('switch').hidden=true
  }
  chase.draw(time,meters,x,narrow,hit,camera.position.z,camera.position.x,player)
  const fov=(camera.aspect<.83?65:58)+boost*6+ride*3+jump*1.3-jolt*3+2.2*clamp((speed-24)/14,0,1)
  if(Math.abs(camera.fov-fov)>.012){camera.fov=fov;camera.updateProjectionMatrix()}
  const fp=.5/Math.tan(camera.fov*Math.PI/360)
- const pitch=T.MathUtils.lerp(.265+.064*narrow+.011*jump+.022*Math.min(3,camLift)-.086*intro-.028*slide-(.026+.036*narrow)*solo,.2,caught)
+ const pitch=T.MathUtils.lerp(.265+.064*narrow+.011*jump+.022*Math.min(3,camLift)+.033*wide-.086*intro-.028*slide-(.026+.036*narrow)*solo,.2,caught)
  const skyH=rail?Math.max(.54,camera.aspect*.3):Math.min(.59,Math.max(.515,camera.aspect*.272))
  const sky=$('sky').style
  sky.width=Math.max(camera.aspect*1.07,rail?1.76:1.89)*100+'vh'
@@ -689,7 +799,8 @@ function render(dt=0){
   a.dy-=14*dt;m.position.x+=a.dx*dt;m.position.y+=a.dy*dt;m.position.z+=a.dz*dt
   m.rotation.z+=9*dt;m.rotation.y+=6*dt;m.scale.set(.084,.117,.044).multiplyScalar(Math.min(1,a.life*6))
  }
- hud();renderer.render(scene,camera)
+ scene.userData.pursuer=chase.visible?chase.actor.root.position:null
+ fadeCoins();hud();drawScene()
  fx.draw(camera,items,meters,time,x,y,boost,hit,land,inv,scene.userData,board||flight,magnet,themeTime(time),flash,alertTime)
 }
 function loop(now){
