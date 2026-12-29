@@ -1,3 +1,4 @@
+import {windows as lightGrid} from './lighting.js'
 import {box,group,tube,weld,star,shadow} from './models.js'
 import {MathUtils} from 'three'
 const deck=2.62,ramp=12,car=18,span=2.64
@@ -52,7 +53,13 @@ function coach(color,top,trim=0){
   }
   box(g,stripe,0,2.49,8.984,2.12,.082,.14)
  }
- weld(g);shadow(p,3.5,22);return p
+ weld(g);shadow(p,3.5,22)
+ const glow=lightGrid()
+ for(const s of sides){
+  glow.pane(.53*s,1.825,9.052,.84,.48,0,0xffde92)
+  for(let j=-5;j<=5;j++)if(Math.abs(j)!==4)glow.pane(1.258*s,1.799,j*1.53,1.18,.63,s,j%3===0?0xa7eeff:0xffd589)
+ }
+ glow.mount(p);return p
 }
 function incline(){
  const p=group(),g=group(p,0,deck/2,-ramp/2),len=Math.hypot(deck,ramp)
@@ -153,7 +160,12 @@ export function railway(scene,add,cue){
   trains=trains.filter(t=>!t.done)
   return floor
  }
- function lights(list){
+ function lights(list,roofs){
+  roofs.length=0
+  for(const t of trains){
+   const front=t.root.position.z-t.start
+   if(front> -42&&front-t.length<8)roofs.push([t.root.position.x,front,front-t.length+t.start])
+  }
   for(const t of trains)if(!t.start)for(const s of sides)list.push([t.root.position.x+s*.807+Math.sin(t.root.rotation.y)*9,.81,t.root.position.z,1.07])
  }
  return {train,section,advance,lights,reset,reserve,get warning(){return warning},get latest(){return sections.at(-1)},get upcoming(){return sections[0]}}

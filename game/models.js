@@ -288,7 +288,7 @@ export function hurdle(high){
  if(!high)box(g,'#ff6321',0,.23,0,2.14,.12,.11)
  weld(g);shadow(p,3,1.4);return p
 }
-export function car(c){
+export function car(c,variant){
  const p=group(),g=group(p)
  box(g,c,0,.697,0,2.11,.83,4.15,.18)
  box(g,c,0,1.354,-.17,1.97,1.03,3.04,.28)
@@ -318,7 +318,34 @@ export function car(c){
    tube(g,'#b0c0cf',s*1.12,.406,t*1.327,.226,.226,.035,12).rotation.z=pi/2
   }
  }
- if(c==='#ffc002'){
+ if(variant==='sport'){
+  // Twin racing stripes, trunk spoiler and a low fastback silhouette.
+  for(const side of [-1,1]){
+   box(g,'#101629',side*.63,1.35,1.82,.075,.53,.16)
+   box(g,'#fff2cf',side*.18,1.9,-.16,.19,.04,2.68)
+   box(g,'#fff2cf',side*.18,.93,2.11,.19,.3,.018)
+  }
+  box(g,'#171d36',0,1.62,1.81,2.27,.1,.47,.04)
+  g.scale.y=.83
+ }else if(variant==='van'||variant==='rescue'){
+  const rescue=variant==='rescue',accent=rescue?'#ec2940':'#145288'
+  box(g,c,0,1.61,.42,2.13,1.73,3.34,.12)
+  for(const side of [-1,1]){
+   box(g,'#122b47',side*.47,1.78,2.101,.83,.74,.034,.015)
+   box(g,accent,side*1.074,1.19,.45,.033,.32,3.23)
+   box(g,'#ffd896',side*.84,2.3,2.073,.24,.083,.054)
+   box(g,'#fffce8',side*.37,2.04,2.124,.56,.036,.018)
+  }
+  box(g,accent,0,1.207,2.12,2.04,.22,.051)
+  if(rescue){
+   for(const side of [-1,1])box(g,side===1?'#248dff':'#fd1849',side*.41,2.55,.28,.77,.17,.5,.06)
+   for(let j=0;j<3;j++)box(g,'#68c4fa',0,1.78,2.159,.187,.84,.02).rotation.z=j*Math.PI/3
+  }else{
+   star(g,'#ffdd41',0,1.79,2.16,.285)
+   box(g,'#162941',0,2.5,.22,1.84,.1,2.53)
+   for(let j=-1;j<=1;j++)box(g,'#f38c35',j*.558,2.71,.35,.52,.39,1.4,.04)
+  }
+ }else if(c==='#ffc002'){
   box(g,'#ffcb13',0,1.994,0,.79,.24,.42,.06)
   for(let i=0;i<15;i++)box(g,black,(i-7)*.089,1.003+.067*(i%2),2.082,.089,.067,.016)
  }

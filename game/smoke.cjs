@@ -9,7 +9,10 @@ const {chromium}=require('playwright'),fs=require('fs'),assert=require('node:ass
  .replace('const d=mark','const d=mark;plans.push({d,path,action:r[path+1],r})')
  .replace('while(mark<148)','plans=[];while(mark<148)').replace('if(!gl||','if(!gl||'+(process.env.GPU?'false&&':'')).replace('requestAnimationFrame(loop)\n','\n')+`
 let plans=[]
+let seed=73817
+Math.random=()=>((seed=(Math.imul(1664525,seed)+1013904223)>>>0)/4294967296)
 window.demo={
+ weather(){return scene.userData.weather},
  status(){return {height,ground,magnet,board,reload,air,hit,lane}},
  pursuit(){return [chase.visible,chase.danger>0,getComputedStyle($('pursuit')).display!=='none']},
  step(m){let n=0;while(mode==='run'&&meters<m&&n++<15000)update(1/120);if(!hit)render(.016);return [mode,meters,coins,stacks,hit,lane,renderer.info.render.triangles,rush,speed,charge]},
@@ -25,12 +28,25 @@ window.demo={
   if(next.d-meters<speed*.35&&next.d>meters&&duck===0&&air===0)input(next.action)
  }
  update(1/120)
+ if(flight&&(chase.nearby||chase.warning))throw Error('Skyboard overlaps pursuit')
+ if((chase.warning||chase.sprint)&&items.some(a=>a.type==='sky'))throw Error('Contested pickup')
  }return this.step(0)}
 }`,resolveDir:process.cwd()},bundle:true,write:false}).outputFiles[0].text
  const html=fs.readFileSync('../Trump-Simulator.html','utf8').replace(/<script>[\s\S]*?<\/script>/,()=>'<script>'+js.replace(/<\/script/gi,'<\\/script')+'</script>')
  await p.setContent(html);await p.evaluate(()=>document.fonts.ready)
  async function snap(name){await p.screenshot({path:'/tmp/'+(process.env.GPU?'gpu':'')+name+'.jpg',quality:90})}
  async function step(m,bot=false){let s=await p.evaluate(([m,bot])=>demo[bot?'bot':'step'](m),[m,bot]);console.log(s);return s}
+ async function districts(id){
+  for(const [m,stage] of [[1100,'night'],[2010,'rain'],[3100,'dawn'],[5600,null]]){
+   const status=await step(m,true)
+   assert.equal(status[0],'run')
+   assert(status[1]>=m)
+   if(stage){
+    assert.equal((await p.evaluate(()=>demo.weather()))[stage],1)
+    await snap(id+stage)
+   }
+  }
+ }
  async function verifyChase(visible,danger){
    assert.deepEqual(await p.evaluate(()=>demo.pursuit()),[visible,danger,danger])
  }
@@ -52,7 +68,7 @@ window.demo={
  await step(220,true);await verifyChase(false,false);s=await step(340,true);assert.equal(s[0],'run');await snap('bridge')
  await p.setViewportSize({width:960,height:540})
  await p.waitForTimeout(100);await step(425,true);await snap('tunnel');s=await step(640,true);assert.equal(s[0],'run');await snap('park')
- await step(867,true);await snap('city');s=await step(2450,true);assert.equal(s[0],'run')
+ await step(867,true);await snap('city');await districts('rail')
  await p.keyboard.press('p');await p.click('#back')
  await p.setViewportSize({width:390,height:844});await snap('mobhome')
  await p.click('#start');s=await step(45);assert.equal(s[0],'run')
@@ -73,7 +89,7 @@ window.demo={
  await step(170,true)
  assert.deepEqual((await p.evaluate(()=>demo.pursuit())).slice(1),[false,false])
  await step(198,true);await verifyChase(false,false)
- s=await step(1600,true);assert.equal(s[0],'run');await p.keyboard.press('p');await p.click('#back');await p.click('#rail');await p.click('#start');await step(18);await snap('return');assert.equal(errors.length,0)
+ await districts('street');await p.keyboard.press('p');await p.click('#back');await p.click('#rail');await p.click('#start');await step(18);await snap('return');assert.equal(errors.length,0)
  await p.mouse.dblclick(195,637);assert.equal((await p.evaluate(()=>demo.status())).board,12)
  await p.keyboard.press('ArrowRight');await step(39);let save=await p.evaluate(()=>demo.status());assert(save.reload>0&&!save.board)
  await step(59);await verifyChase(false,false)

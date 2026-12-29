@@ -1,3 +1,4 @@
+import {windows as lightGrid,district} from './lighting.js'
 import * as T from 'three'
 import {group,box,tube,weld,shadow,star} from './models.js'
 const sides=[-1,1],iron='#2c3746',silver='#a6afbb',gold='#ffb627',white='#fff8d9'
@@ -76,6 +77,7 @@ function arch(p,z,r,y,depth,w,c){
  }
 }
 function block(zone,i,brick,glass,ads){
+ const lit=lightGrid()
  const root=group(),p=group(root)
  for(const s of sides){
   const blockSide=(i+(s>0?1:0))%4
@@ -114,6 +116,11 @@ function block(zone,i,brick,glass,ads){
    const x=s*(14+blockSide*.8),L=i%2?30.5:26.8
    box(p,zone===0?'#704337':'#38516a',x+s*3.6,height*.5-7.7,0,7,height,L)
    facade(root,zone===0?brick:glass,x,0,height*.5-7.7,L,height,zone===0?blockSide*.25:0,zone===0?.25:1)
+   for(let row=0;row<10&&row*2.9<height-8;row++){
+    for(let j=0;j<11;j++){
+     if((j*47+row*29+i*11+s+5)%13<5)lit.pane(x-s*.08,row*2.9,(j-5)*2.46,1.12,1.38,s,(row+j)%3?0xffda89:0x84dbff)
+    }
+   }
    box(p,'#423d42',x,height-7.65,0,.8,.55,L+.5)
    if(zone===0){
     for(let a of [-1,1])box(p,iron,x+1.85*s,height-6,a*1.5,.17,3,.17)
@@ -179,7 +186,7 @@ function block(zone,i,brick,glass,ads){
   for(let x=-15;x<=15;x+=2)box(p,iron,x,11.7,6.32,.11,2.46,.1)
   box(p,'#f5c266',0,10.2,6.28,30,.097,.06)
  }
- weld(p);return root
+ weld(p);lit.mount(root);district(root);return root
 }
 function coach(){
  const p=group()
@@ -234,7 +241,7 @@ export function express(scene){
  const chunks=Array.from({length:5},()=>group(scene))
  const car=coach(),trains=sides.map(s=>Array.from({length:4},()=>{const p=car.clone();p.position.x=6.34*s;scene.add(p);return p}))
  const walls=[],lights=[]
- scene.userData={road:tex,walls,lights,rail:true}
+ scene.userData={road:tex,walls,lights,roofs:[],rail:true}
  scene.fog=new T.FogExp2(0xffdcae,.0148)
  return meters=>{
   const base=Math.floor((meters+16)/32)
@@ -258,6 +265,7 @@ export function express(scene){
     const {x,y}=m.position,d=-z-m.position.z
     walls.push({x,top:y+height/2,height,near:d-len/2,len,u,slice,tex:m.material.map})
    }
+   if(zone===0||zone===3)for(const s of sides)for(const dz of [-12,4])lights.push([s*7.4,5.94,z+dz,2.4,'city'])
    if(zone===1)for(let t=-12;t<=12;t+=8)lights.push([0,10.17,z+t,2.55])
   })
   trains.forEach((train,k)=>{

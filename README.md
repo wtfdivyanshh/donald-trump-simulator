@@ -4,23 +4,22 @@
 
 ![Donald Trump Simulator title screen with the dancing runner and the US Capitol](media/title.jpg)
 
-A fictional 3D endless runner built with Three.js. Play as Donald Trump and try to outrun Barack Obama. Obama closes in after a mistake and sprints every 500–700 meters. An unprotected hit while the meter is red ends the run. Clear two obstacles to escape a sprint early.
+A fictional 3D endless runner built with Three.js. Play as Donald Trump and try to outrun Barack Obama. Obama closes in after a mistake. Scheduled sprints are 500–700 meters apart unless a flight delays one. An unprotected hit while the meter is red ends the run. Clear two obstacles to escape a sprint early.
 
 ## Gameplay
 
-[![Catch the glowing Skyboard and fly over the trains. Select to watch the full minute with sound.](media/skyboard.gif)](https://wtfdivyanshh.github.io/donald-trump-simulator/gameplay.mp4)
+[![Obama sprints through Capitol Run at night. Watch both routes with sound.](media/night-sprint.gif)](https://wtfdivyanshh.github.io/donald-trump-simulator/gameplay.mp4)
 
-**One continuous minute on Skyline Express.** The [gameplay video](site/gameplay.mp4) follows a run from the first jump to the shop.
+**Two routes in one minute.** The [gameplay video](site/gameplay.mp4) uses two 30-second excerpts from runs played at normal speed.
 
 | Time | What to watch for |
 | --- | --- |
-| 0:18 | Obama sprints into view. The red meter counts down from five seconds. |
-| 0:20 | The Skyboard carries Trump over the trains for seven seconds. |
-| 0:29 | Night falls as the express changes lanes. |
-| 0:48 | Rain streaks across the track. |
-| 0:56 | The shop shows the missions, Comet board and Merlot suit. |
-
-The game itself is endless. The recording script sends keyboard and menu inputs on a fixed clock. The game handles movement, collisions, scoring and purchases.
+| 0:00 | Capitol Run crosses the bridge. Look for the lane switch warning. |
+| 0:09 | The Skyboard takes off for seven seconds. Watch the board and magnet clocks pause. |
+| 0:18 | The red warning arrives after landing, then Obama sprints through the city at night. |
+| 0:30 | Skyline Express enters morning light. |
+| 0:33 | The 3,000 m mission awards 200 coins. |
+| 0:55 | The results show coins earned, completed missions and a new best. |
 
 ## Play
 
@@ -42,9 +41,18 @@ Tap a route or open the shop to hear the menu music. A percussion layer joins th
 
 A board absorbs one hit. **40 coins** charge a shield. During a chase, coins still go into your wallet while the shield meter stays frozen. Clear three obstacles with timed jumps and slides to trigger Star Rush.
 
-Look for the glowing **Skyboard** near 600 m. Steer along the airborne coins. The board picks a safe landing lane and gives you 1.5 seconds of protection. Watch for a horn and an arrow before a train changes lanes. Jump the red fences and slide under the blue gates. The sky cycles from sunset through night, rain and morning every four kilometers.
+Look for the glowing **Skyboard** near 600 m. Steer along the airborne coins. The board picks a safe landing lane and gives you 1.5 seconds of protection. Board, recharge and magnet timers pause during flight. A scheduled sprint waits until at least three seconds after touchdown. Watch for a horn and an arrow before a train or car changes lanes. Jump the red fences and slide under the blue gates. The sky cycles from sunset through night, rain and morning every four kilometers.
 
-Open **Shop** on the title screen to see all three missions. Collect 50 coins for 25 extra, clear four obstacles for 40 and run 500 m for 50. Completing a set unlocks a new set on the next run. Your wallet buys four boards and three suit colors, with no real-money purchases. Progress and purchases stay in this browser when local storage is available. Offline files and the website can have separate saves.
+At 1,500 m the patterns get tighter. Each additional kilometer reduces the gap toward a safe minimum. Capitol Run adds a racing coupe, delivery van and ambulance. Both routes have illuminated windows, streetlights and rain reflections.
+
+**Missions** appear on the title, pause and results screens. There are eight goals per difficulty. Each completed goal awards its coins immediately and rotates at the start of the next run. Single-run goals reset on restart. Other goals keep their progress. The results include reward coins.
+
+| Shop | Coin prices |
+| --- | --- |
+| Skateboards | Solar 500 · Comet 1,200 · Glacier 2,500 · Venom 5,000 |
+| Suits | Merlot 800 · Ivory 2,000 · Pacific 4,000 |
+
+Everything is earned through play. Existing unlocks stay yours. Progress and purchases stay in this browser when local storage is available. Offline files and the website can have separate saves.
 
 ## Make your own runner
 

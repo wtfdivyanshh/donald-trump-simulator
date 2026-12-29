@@ -6,9 +6,9 @@ function ramp(x,a,b){
 }
 export function weather(m){
  const d=m%4000
- const night=ramp(d,620,1020)-ramp(d,2590,3100)
- const rain=ramp(d,1570,1930)-ramp(d,2550,2980)
- const dawn=ramp(d,2580,3100)-ramp(d,3600,4000)
+ const night=ramp(d,620,1020)-ramp(d,2580,3000)
+ const rain=ramp(d,1570,1930)-ramp(d,2550,2890)
+ const dawn=ramp(d,2570,3000)-ramp(d,3780,4000)
  return {night,rain,dawn}
 }
 export function atmosphere(){
@@ -23,19 +23,25 @@ export function atmosphere(){
  const moon=s.createRadialGradient(880,241,17,880,241,103)
  moon.addColorStop(0,'#b6edff90');moon.addColorStop(1,'#85ccff00')
  s.fillStyle=moon;s.fillRect(770,130,220,220)
- s.beginPath();s.arc(880,241,26,0,Math.PI*2);s.fillStyle='#fff7cf';s.fill()
- s.globalCompositeOperation='destination-out';s.beginPath();s.arc(892,230,25,0,Math.PI*2);s.fill()
+ // Trace only the illuminated limb. The inner edge leaves the sky untouched.
+ s.beginPath();s.moveTo(876,215)
+ s.bezierCurveTo(840,223,852,279,889,266)
+ s.quadraticCurveTo(903,261,906,246)
+ s.bezierCurveTo(887,262,860,237,876,215)
+ s.fillStyle='#fff6ca';s.fill()
  const sky=document.getElementById('sky'),field=document.getElementById('starscape')
  field.style.backgroundImage='url('+stars.toDataURL()+')'
  let prev=''
- function set(m){
+ function set(m,rail=true){
   const state=weather(m),{night,rain,dawn}=state
-  const key=[night,rain,dawn].map(n=>Math.round(n*80)).join('/')
+  state.rail=rail
+  const key=rail+[night,rain,dawn].map(n=>Math.round(n*80)).join('/')
   if(key!==prev){
    prev=key
-   const filter='brightness('+(1-night*.59+dawn*.13)+') saturate('+(1-.6*rain-.22*dawn)+') hue-rotate('+(night*184+dawn*18)+'deg)'
-   sky.style.filter=filter;document.getElementById('river').style.filter=filter
-   field.style.opacity=night*(1-rain)
+   const filter='brightness('+(1-night*.48+dawn*.13)+') saturate('+(1-.34*rain-.25*dawn-.37*night)+')'
+   sky.parentElement.style.setProperty('--sky-filter',filter);document.getElementById('river').style.filter=filter
+   field.style.opacity=night*(1-rain*.93)
+   sky.parentElement.style.backgroundColor='color-mix(in srgb,'+(rail?'#162a50':'#37245c')+' '+(night*100)+'%,'+(rail?'#806957':'#8c9ab1')+')'
    document.getElementById('tint').style.background='linear-gradient(#061248'+hex(night*.79)+',#405d90'+hex(night*.42)+' 35%,transparent 64%),linear-gradient(#8cddff'+hex(dawn*.85)+',#fff2bf'+hex(dawn*.45)+' 30%,transparent 55%)'
   }
   return state
@@ -48,23 +54,23 @@ export function finishWeather(g,w,h,time,state,reduced){
  g.save()
  if(night){
   const grad=g.createLinearGradient(0,0,0,h)
-  grad.addColorStop(0,'#061438b8');grad.addColorStop(.42,'#0b19464a');grad.addColorStop(.69,'#14255827');grad.addColorStop(1,'#0d1e4d66')
+  grad.addColorStop(0,state.rail?'#06143856':'#30105c6e');grad.addColorStop(.36,'#0b19461c');grad.addColorStop(.69,'#14255808');grad.addColorStop(1,'#0d1e4d44')
   g.globalAlpha=night;g.fillStyle=grad;g.fillRect(0,0,w,h)
  }
  if(dawn){g.globalAlpha=dawn*.09;g.fillStyle='#ffebbf';g.fillRect(0,0,w,h)}
  if(rain){
-  g.globalAlpha=.12*rain;g.fillStyle='#809ab7';g.fillRect(0,0,w,h)
-  g.strokeStyle='#d5f4ff'
+  g.globalAlpha=.085*rain;g.fillStyle=state.rail?'#5fd3ff':'#959dfd';g.fillRect(0,0,w,h)
+  g.strokeStyle=state.rail?'#ceeeff':'#eee6ff'
   for(let layer=0;layer<3;layer++){
    g.beginPath()
    const t=time*(reduced?.4:1)*(.91+layer*.32)
-   for(let i=0;i<(reduced?18:70);i++){
+   for(let i=0;i<(reduced?26:94);i++){
     const x=((i*.618+layer*.31+1-t*.09%1)%1)*w
     const y=((i*.237+t+layer*.58)%1)*h
-    const length=h*(.012+.006*layer)
+    const length=h*(.014+.008*layer)
     g.moveTo(x,y);g.lineTo(x-length*.27,y+length)
    }
-   g.globalAlpha=(.23+.095*layer)*rain;g.lineWidth=.8+layer*.36;g.stroke()
+   g.globalAlpha=(.36+.107*layer)*rain;g.lineWidth=Math.max(1,w/625)*(.93+layer*.32);g.stroke()
   }
   g.globalAlpha=.5*rain;g.lineWidth=1
   for(let i=0;i<18;i++){

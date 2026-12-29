@@ -5,6 +5,7 @@ import * as T from 'three'
 export function softwareRenderer(){
  const domElement=document.createElement('canvas'),ctx=domElement.getContext('2d')
  let w,h,frame,pixels,depth,ratio=1,verts=new Float32Array(0),distance=new Float32Array(0)
+ let night=0
  const info={render:{triangles:0}},memo=new WeakMap()
  const vp=new T.Matrix4(),mat=new T.Matrix4(),norm=new T.Matrix3(),color=new T.Color()
  const get=(g,m)=>{
@@ -74,7 +75,9 @@ export function softwareRenderer(){
  function draw(m){
   const g=m.geometry,material=m.material
   if(m.userData.front&&m.matrixWorld.elements[10]>.459&&m.matrixWorld.elements[14]<.5)return
-  if(material.transparent||(material.map&&!m.userData.portrait)||!g.attributes.normal)return
+  const litWindow=material.userData.lit
+  if(litWindow&&!material.visible)return
+  if((material.transparent&&!litWindow)||(material.map&&!m.userData.portrait)||!g.attributes.normal)return
   const mw=m.matrixWorld,dist=-mw.elements[14]
   if(dist>78||dist< -14)return
   const {v,ind,colored}=get(g,material)
@@ -87,6 +90,8 @@ export function softwareRenderer(){
   const p=verts,coin=m.userData.coin,portrait=m.userData.portrait
   let fog=Math.min(.96,Math.max(0,(dist-8)/79))
   fog=fog*fog
+  const env=material.userData.district
+  const red=env?col.r:1,green=env?col.g:1,blue=env?col.b:1
   const lightX=.77*n[0]+.58*n[1]-.24*n[2],lightY=.77*n[3]+.58*n[4]-.24*n[5],lightZ=.77*n[6]+.58*n[7]-.24*n[8]
   for(let i=0,j=0;i<v.length;i+=9,j+=6){
    const x=v[i],y=v[i+1],z=v[i+2],d=matrix[3]*x+matrix[7]*y+matrix[11]*z+matrix[15]
@@ -96,6 +101,10 @@ export function softwareRenderer(){
    p[j]=w*.5*(1+(matrix[0]*x+matrix[4]*y+matrix[8]*z+matrix[12])*iz)
    p[j+1]=h*.5*(1-(matrix[1]*x+matrix[5]*y+matrix[9]*z+matrix[13])*iz)
    p[j+2]=iz
+   if(litWindow){
+    p[j+3]=v[i+6]*night;p[j+4]=v[i+7]*night;p[j+5]=v[i+8]*night
+    continue
+   }
    const a=v[i+3],b=v[i+4],c=v[i+5],ny=n[1]*a+n[4]*b+n[7]*c
    let sun=Math.max(0,a*lightX+b*lightY+c*lightZ),up=ny
    if(!colored){
@@ -105,9 +114,9 @@ export function softwareRenderer(){
    const amb=portrait?.91+.04*up:.725+.164*up,lit=coin?.925:amb+(portrait?.16:.45)*sun
    const shine=coin?13:Math.max(0,sun-.48)*55
    const r=colored?v[i+6]:col.r*255,g=colored?v[i+7]:col.g*255,bv=colored?v[i+8]:col.b*255
-   p[j+3]=Math.min(255,(r*lit+shine)*(1-fog)+253*fog)
-   p[j+4]=Math.min(255,(g*(lit+(coin?-.048:.056-.098*sun))+shine*.84)*(1-fog)+217*fog)
-   p[j+5]=Math.min(255,(bv*(lit+(coin?-.117:.17-.285*sun))+shine*.53+5)*(1-fog)+199*fog)
+   p[j+3]=Math.min(255,(r*lit+shine)*red*(1-fog)+(253-208*night)*fog)
+   p[j+4]=Math.min(255,(g*(lit+(coin?-.048:.056-.098*sun))+shine*.84)*green*(1-fog)+(217-158*night)*fog)
+   p[j+5]=Math.min(255,(bv*(lit+(coin?-.117:.17-.285*sun))+shine*.53+5)*blue*(1-fog)+(199-87*night)*fog)
   }
   for(let i=0;i<ind.length;i+=3){
    const a=ind[i]*6,b=ind[i+1]*6,c=ind[i+2]*6
@@ -153,6 +162,10 @@ export function softwareRenderer(){
      if(depth[idx]>=iz)continue
      const px=src[(v|0)*tw+((u0+z*dx)|0)]
      pixels[idx]=0xff000000|(((px&0xff00ff)*mix+(256-mix)*0xb000ff)>>>8&0xff00ff)|(((px&0xff00)*mix+(256-mix)*0xdc00)>>8&0xff00)
+     if(night){
+      const v=pixels[idx]
+      pixels[idx]=0xff000000|((v&255)*(1-.76*night))|((((v>>8)&255)*(1-.66*night))<<8)|((((v>>16)&255)*(1-.41*night))<<16)
+     }
      depth[idx]=iz
     }
    }
@@ -236,6 +249,7 @@ export function softwareRenderer(){
   frame=ctx.createImageData(w,h);pixels=new Uint32Array(frame.data.buffer);depth=new Float32Array(w*h)
  },
  render(scene,camera){
+  night=scene.userData.weather?.night||0
   scene.updateMatrixWorld();camera.updateMatrixWorld()
   vp.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse)
   depth.fill(0);pixels.fill(0);info.render.triangles=0

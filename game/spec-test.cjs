@@ -10,7 +10,7 @@ const fs=require('node:fs'),assert=require('node:assert/strict'),{chromium}=requ
   .replace('const d=mark','const d=mark;plans.push({r,path,d})')
   .replace('requestAnimationFrame(loop)\n','')+ `
  let plans=[]
- window.audit=()=>{
+ window.audit=testRail=>{
   let seed=10827
   Math.random=()=>((seed=(Math.imul(1664525,seed)+1013904223)>>>0)/4294967296)
   const checks=[]
@@ -22,7 +22,7 @@ const fs=require('node:fs'),assert=require('node:assert/strict'),{chromium}=requ
   function advance(n){for(let i=0;i<n;i++)update(1/120)}
   // Keep the actual movement, exposure timers and contact logic on an empty road.
   function clearRoad(){
-   choose(false);start()
+   choose(testRail);start();line.reset()
    for(const a of items)scene.remove(a.m)
    mark=Infinity;items=[]
   }
@@ -33,7 +33,13 @@ const fs=require('node:fs'),assert=require('node:assert/strict'),{chromium}=requ
    while(plans.length<120)row()
    const skies=items.filter(a=>a.type==='sky')
    check(skies.length>=3&&Math.abs(skies[0].d-600)<50&&skies.slice(1).every((a,i)=>a.d-skies[i].d>=1150),'rare Skyboards from 600 m '+name)
-   if(route)check(plans.every(({r,path},i)=>i%6!==3||Math.abs(path)===1&&r.every(v=>v===null)),'outside lane reserved at switches')
+   if(!route){
+    check(['sport','van','rescue'].every(v=>items.some(a=>a.skin===v)),'all new Capitol vehicles')
+    check(items.filter(a=>a.from!==undefined).every(a=>Math.abs(a.from)===1&&a.l===0),'cars cross into center only')
+   }
+   check(plans.every(({r,path},i)=>i%6!==3||Math.abs(path)===1&&r.every(v=>v===null)),'outside lane reserved at switches')
+   check(plans.slice(1).every(({d},i)=>plans[i].d<1500||d-plans[i].d>=32.3),'reaction floor '+name)
+   check(plans.every(({d,path,r},i)=>d<2500||i%6===3||['jump','slide'].includes(r[path+1])),'advanced obstacle rows '+name)
    check(plans[0].r[1]==='jump'&&plans[1].r[1]==='slide'&&plans[2].path===-1,'tutorial '+name)
    check(plans.every(({r,path})=>[null,'jump','slide'].includes(r[path+1])),'120 rows with an open or clearable lane '+name)
    check(plans.every(({r},i)=>((i+1)%6===0)===(['slide','jump'].includes(r[0])&&r.every(v=>v===r[0]))),'every sixth row only '+name)
@@ -100,7 +106,7 @@ const fs=require('node:fs'),assert=require('node:assert/strict'),{chromium}=requ
   check(chase.sprint&&charge===1,'one clear still sprinting')
   advance(90);input('jump');advance(42);add('jump',0,meters+.1);advance(1)
   check(!chase.danger&&charge===2,'two clears escape')
-  clearRoad();add('sky',0,0,1.25);advance(1)
+  clearRoad();advance(270);add('sky',0,meters,1.25);advance(1)
   check(flight===7,'Skyboard pickup')
   advance(400);impact('train')
   check(height>5&&!hit&&!chase.danger&&coins>8,'fly above trains and gather aerial coins')
@@ -127,6 +133,47 @@ const fs=require('node:fs'),assert=require('node:assert/strict'),{chromium}=requ
    if(m===22)check(line.warning.includes('CENTER'),'warning before lane change')
   }
   check(!strikes&&!line.warning,'three new trains clear the outside route')
+  check(level(1499)===0&&level(1500)===1&&level(2499)===1&&level(2500)===2&&level(3500)===3,'difficulty milestones')
+  for(const n of [1,2,3,4,7,12]){
+   const gaps=Array.from({length:100},()=>spacing(500+n*1000))
+   check(Math.min(...gaps)/(38*1.085)>span&&Math.max(...gaps)<=32.3+7.3*.69**(n-1),'safe spacing tier '+n)
+  }
+  clearRoad();advance(270);meters=chase.next-54;toast('BONUS');advance(1);render()
+  check(chase.warning&&alertTime>0&&$('toast').textContent==='OBAMA IS COMING!'&&messages.includes('BONUS'),'warning priority and red edge cue')
+  add('sky',0,meters,1.25);check(!items.length,'no pickup in warning')
+  meters=chase.next;advance(1);add('sky',0,meters,1.25)
+  check(!items.length&&chase.sprint,'no pickup in sprint')
+  clearRoad();advance(270);meters=chase.next-56
+  add('sky',0,meters+40,1.25);advance(8)
+  check(chase.warning&&!items.some(a=>a.type==='sky'),'reschedule a contested upcoming pickup')
+  clearRoad();advance(270);meters=chase.next-94;magnet=6;input('board')
+  add('sky',0,meters,1.25);advance(1)
+  const savedBoard=board,savedMagnet=magnet
+  advance(839);render()
+  check(flight>0&&!chase.sprint&&!chase.visible&&!chase.warning,'no chase in flight')
+  advance(1)
+  check(!flight&&afterFlight===3&&near(board,savedBoard)&&near(magnet,savedMagnet),'flight freezes board and magnet')
+  advance(1);check(board<savedBoard&&magnet<savedMagnet,'powers resume after landing')
+  advance(358);check(chase.warning&&!chase.sprint,'delayed sprint final countdown')
+  advance(1);check(chase.sprint>4.9,'deferred sprint exactly three seconds after landing')
+  clearRoad();advance(270);reload=4;add('sky',0,meters,1.25);advance(1)
+  const cooldownAtTakeoff=reload
+  advance(840);check(near(reload,cooldownAtTakeoff),'recharge frozen in flight')
+  advance(1);check(reload<cooldownAtTakeoff,'recharge resumes after flight')
+  clearRoad();advance(270);impact('taxi');add('sky',0,meters,1.25);advance(1)
+  check(!flight&&chase.danger,'ordinary chase also blocks flight')
+  if(!testRail){
+   clearRoad();lane=-1;x=-lanes
+   const car=add('suv',0,66,0,'rescue');car.from=1
+   advance(15);check(traffic.includes('CENTER')&&car.warned&&car.m.position.x===lanes,'car horn and arrow before steering')
+   advance(205);check(car.m.position.x>0&&car.m.position.x<lanes,'car crosses smoothly')
+   advance(150);check(!hit&&!chase.danger&&!traffic,'car leaves the outside path free')
+  }
+  clearRoad();advance(270);runBest=0;pause()
+  check($('newBest').hidden&&$('resultTasks').children.length===3,'pause missions without record banner')
+  resume();panel(false)
+  check(!$('newBest').hidden&&$('total').textContent===String(runStats.earned)&&$('completed').textContent===runStats.completed+'/3 completed','record and earnings summary')
+  clearRoad();panel(false);check($('newBest').hidden,'no false record')
   clearRoad();advance(2517);render()
   return checks
  }
@@ -135,8 +182,12 @@ const fs=require('node:fs'),assert=require('node:assert/strict'),{chromium}=requ
  const html=fs.readFileSync('../Trump-Simulator.html','utf8').replace(/<script>[\s\S]*?<\/script>/,()=>'<script>'+code.replace(/<\/script/gi,'<\\/script')+'</script>')
  await page.setContent(html)
  await page.evaluate(()=>document.fonts.ready)
- const results=await page.evaluate(()=>window.audit())
- console.log(results)
+ const results=[]
+ for(const rail of [false,true]){
+  const checks=await page.evaluate(r=>window.audit(r),rail)
+  console.log(rail?'Skyline Express':'Capitol Run',checks.length,'passed')
+  results.push(...checks)
+ }
  await page.screenshot({path:"/tmp/pdf-park.jpg"})
  assert.deepEqual(errors,[])
  console.log(results.length+' rule checks passed.')

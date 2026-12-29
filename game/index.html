@@ -47,11 +47,12 @@
 <span><kbd class="left"></kbd><kbd class="right"></kbd>Move</span><span><kbd></kbd>Jump</span><span><kbd class="down"></kbd>Slide</span>
 </div>
 <div class="guide touch">Swipe to run · Double-tap to skate</div>
+<div class="brief"><h3>Missions</h3><div id="homeTasks"></div></div>
 </div></section>
 <button id="shop" aria-label="Missions and shop"><svg viewBox="0 0 28 28"><path fill="#fff" d="M4 12H24V25H4Z"/><path fill="#1e4781" d="M8 16H13V25H8ZM16 16H21V21H16Z"/><path fill="#ff4055" d="M5 3H23L27 11Q24 17 20 12Q17 16 14 12Q10 16 8 12Q4 17 1 11Z"/><path stroke="white" stroke-width="3" d="M11 3L8 12M17 3L20 12"/></svg>SHOP <span>★ <b id="balance">0</b></span></button>
 <dialog id="store" aria-label="Missions and shop">
 <header><h2>RUN SHOP</h2><strong>★ <b id="funds"></b></strong><button id="leave" aria-label="Close shop">×</button></header>
-<h3>Missions <small>New set after all three</small></h3><div id="tasks"></div>
+<h3>Missions <small>New goals next run</small></h3><div id="tasks"></div>
 <h3>Skateboards</h3><div id="boards" class="rack"></div>
 <h3>Suit colors</h3><div id="suits" class="rack"></div>
 <p id="receipt" role="status"></p></dialog>
@@ -71,7 +72,8 @@
 </section>
 <section id="overlay">
 <div id="card"><div id="stars">★ <em>★</em> ★</div>
-<h2 id="heading"></h2><div class="scores"><div>Distance<strong id="result"></strong></div><div>Coins<strong id="total"></strong></div><div>Best<strong id="best"></strong></div></div>
+<h2 id="heading"></h2><div class="scores"><div>Distance<strong id="result"></strong></div><div>Coins earned<strong id="total"></strong></div><div>Best<strong id="best"></strong></div></div>
+<div id="newBest" hidden>NEW BEST!</div><div class="brief"><h3>Missions <span id="completed"></span></h3><div id="resultTasks"></div></div>
 <p id="tip"></p>
 <button id="again" class="primary"></button><button id="back">Main menu</button></div>
 </section>

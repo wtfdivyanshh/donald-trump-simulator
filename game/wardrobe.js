@@ -1,38 +1,98 @@
 export const boards=[
- ['Liberty','#ed2141','#36ecff',0,'★'],['Solar','#f98218','#ffdf37',60,'☀'],['Comet','#8b54fb','#ff83d9',100,'✦'],['Glacier','#13b9ec','#cfffff',140,'❄'],['Venom','#119675','#adff3f',180,'ϟ']
+ ['Liberty','#ed2141','#36ecff',0,'★'],['Solar','#f98218','#ffdf37',500,'☀'],['Comet','#8b54fb','#ff83d9',1200,'✦'],['Glacier','#13b9ec','#cfffff',2500,'❄'],['Venom','#119675','#adff3f',5000,'ϟ']
 ]
-export const suits=[['Navy','#223655','#131c2f',0],['Merlot','#8c223c','#48132a',80],['Ivory','#f9e5c7','#c5a783',125],['Pacific','#116f79','#0f374f',170]]
-const missions=[['Collect 50 coins',50,25],['Clear 4 obstacles',4,40],['Run 500 meters',500,50]]
+export const suits=[['Navy','#223655','#131c2f',0],['Merlot','#8c223c','#48132a',800],['Ivory','#f9e5c7','#c5a783',2000],['Pacific','#116f79','#0f374f',4000]]
+// Stable IDs preserve partial progress and ownership across updates.
+// The final flag resets a single-run challenge at the next start.
+export const missions=[
+ [
+  ['Collect 50 coins','coin',50,50],
+  ['Ride a skateboard','board',1,40],
+  ['Jump 3 barriers','jump',3,50],
+  ['Pick up a magnet','magnet',1,40],
+  ['Run 500 m','distance',500,50],
+  ['Slide under 3 gates','slide',3,50],
+  ['Charge a shield','shield',1,50],
+  ['Trigger Star Rush','rush',1,50]
+ ],[
+  ['Clear 4 obstacles','clear',4,75],
+  ['Escape Obama 3 times','escape',3,100],
+  ['Collect 200 coins in one run','coin',200,100,true],
+  ['Use the Skyboard twice','sky',2,100],
+  ['Ride 3 skateboards','board',3,75],
+  ['Run 1,000 m in one run','distance',1000,100,true],
+  ['Collect 60 airborne coins','aircoin',60,100],
+  ['Pick up 5 magnets','magnet',5,75]
+ ],[
+  ['Run 3,000 m in one run','distance',3000,200,true],
+  ['Clear 15 obstacles in one run','clear',15,150,true],
+  ['Run 2,000 m without a crash','clean',2000,200,true],
+  ['Escape 4 times in one run','escape',4,175,true],
+  ['Collect 700 coins in one run','coin',700,150,true],
+  ['Trigger 5 rushes in one run','rush',5,175,true],
+  ['Jump 12 barriers in one run','jump',12,150,true],
+  ['Slide 10 times in one run','slide',10,150,true],
+  ['Run 500 m','distance',500,50] // legacy slot only
+ ]
+]
 const key='ts-run-locker-v1'
 function load(){
- const fresh={bank:0,board:0,suit:0,owned:['board0','suit0'],progress:[0,0,0]}
+ const fresh={bank:0,board:0,suit:0,owned:['board0','suit0'],progress:[0,0,0],slots:[0,0,0]}
  try{
   const data=JSON.parse(localStorage.getItem(key))
-  if(data&&Array.isArray(data.progress)&&data.progress.length===3&&Array.isArray(data.owned)&&Number.isSafeInteger(data.bank)&&boards[data.board]&&suits[data.suit])return data
+  if(data&&Array.isArray(data.owned)&&Number.isSafeInteger(data.bank)&&boards[data.board]&&suits[data.suit]){
+   const slots=data.slots||[0,0,8]
+   fresh.bank=data.bank;fresh.board=data.board;fresh.suit=data.suit;fresh.owned=data.owned
+   for(let i=0;i<3;i++){
+    if(missions[i][slots[i]])fresh.slots[i]=slots[i]
+    fresh.progress[i]=Math.max(0,Math.min(missions[i][fresh.slots[i]][2],Number(data.progress?.[i])||0))
+   }
+  }
  }catch{}
  return fresh
 }
 export const locker=load()
 export const outfit=()=>locker.board+':'+locker.suit
 const $=id=>document.getElementById(id)
+const active=i=>missions[i][locker.slots[i]]
+export const runStats={earned:0,completed:0}
 function save(){
  try{localStorage.setItem(key,JSON.stringify(locker))}catch{}
  $('balance').textContent=locker.bank
 }
-export function earn(i,count,toast){
+export function earn(event,count,toast){
  if(!count)return
- if(i===0)locker.bank+=count
- const [title,goal,bonus]=missions[i],before=locker.progress[i]
- if(i!==0&&before===goal)return
- locker.progress[i]=Math.min(goal,before+count)
- if(before<goal&&locker.progress[i]===goal){
-  locker.bank+=bonus
-  toast(['COINS','OBSTACLES','DISTANCE'][i]+'  +'+bonus)
+ let gain=event==='coin'?count:0,changed=false
+ for(let i=0;i<3;i++){
+  const [,kind,goal,reward]=active(i),n=locker.progress[i]
+  if(n>=goal)continue
+  if(kind==='clean'&&event==='crash'){locker.progress[i]=0;changed=true;continue}
+  if(kind!==event&&!(kind==='clean'&&event==='distance'))continue
+  locker.progress[i]=Math.min(goal,n+count);changed=true
+  if(locker.progress[i]===goal){
+   gain+=reward;runStats.completed++
+   toast('MISSION COMPLETE +'+reward)
+  }
+ }
+ if(gain){locker.bank+=gain;runStats.earned+=gain}
+ if(changed||gain)save()
+}
+export function nextSet(){
+ runStats.earned=runStats.completed=0
+ for(let i=0;i<3;i++){
+  const [,,goal,,single]=active(i)
+  if(locker.progress[i]>=goal){
+   locker.slots[i]=locker.slots[i]>=7?0:locker.slots[i]+1
+   locker.progress[i]=0
+  }else if(single)locker.progress[i]=0
  }
  save()
 }
-export function nextSet(){
- if(locker.progress.every((p,i)=>p===missions[i][1])){locker.progress.fill(0);save()}
+export function missionPanel(id){
+ $(id).innerHTML=locker.progress.map((n,i)=>{
+  const [title,,goal,bonus]=active(i)
+  return `<div class="task tier${i}"><i>${['Easy','Medium','Hard'][i]}</i><span>${title}</span><small>${n}/${goal}</small><b>${n===goal?'✓':'+'+bonus}</b><progress value="${n}" max="${goal}"></progress></div>`
+ }).join('')
 }
 function icon([name,color,trim,price,emblem],type){
  if(type==='board')return `<svg viewBox="0 0 104 58" aria-hidden="true">
@@ -52,16 +112,13 @@ export function initShop(onOpen,onClose,sound){
  const dialog=$('store')
  function paint(){
   $('funds').textContent=locker.bank
-  $('tasks').innerHTML=missions.map(([title,goal,bonus],i)=>{
-   const n=locker.progress[i]
-   return `<div class="task"><span>${title}</span><progress value="${n}" max="${goal}"></progress><small>${n}/${goal}</small><b>${n===goal?'✓':'+'+bonus}</b></div>`
-  }).join('')
+  missionPanel('tasks')
   for(const [type,list] of [['board',boards],['suit',suits]]){
    const row=$(type+'s');row.replaceChildren()
    list.forEach((item,i)=>{
     const btn=document.createElement('button'),owned=locker.owned.includes(type+i),active=i===locker[type]
     btn.id=type+i;btn.setAttribute('aria-pressed',active)
-    btn.innerHTML=icon(item,type)+'<span>'+item[0]+'</span><b>'+(active?'Equipped':owned?'Equip':'★ '+item[3])+'</b>'
+    btn.innerHTML=icon(item,type)+'<span>'+item[0]+'</span><b>'+(active?'Equipped':owned?'Equip':'★ '+item[3].toLocaleString('en-US'))+'</b>'
     btn.setAttribute('aria-label',item[0]+' '+type+' '+(active?'equipped':owned?'equip':'buy for '+item[3]+' coins'))
     btn.onclick=()=>{
      if(!owned){

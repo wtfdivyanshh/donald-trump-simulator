@@ -1,4 +1,5 @@
-import {initShop,earn,nextSet,outfit} from './wardrobe.js'
+import {initShop,earn,nextSet,outfit,missionPanel,runStats} from './wardrobe.js'
+import {illuminate} from './lighting.js'
 import {atmosphere} from './weather.js'
 import {layer,playTheme,stopTheme,duckTheme,themeTime} from './music.js'
 import {caught,stopReaction} from './reaction.js'
@@ -61,6 +62,7 @@ document.onfullscreenchange=()=>{
  $('full').setAttribute('aria-label',fs?'Exit full screen':'Full screen')
 }
 let chase,stumble=0,camera,scene,renderer,player,scroll,templates,particles,items=[],mode='home',best=get('best')
+let runBest=0,afterFlight=0,alertTime=0,traffic=''
 let lane,x,meters,time,phase,coins,stacks,inv,air,duck,speed,mark,pattern,toastClock,hit=0,hitType,last=0,oldZone
 let line,height=0,vertical=0,ground=0,lift=0,camLift=0,board=0,reload=0,ride=0,tap=0,jolt=0
 const duration=12,cooldown=9,span=.76,slideSpan=.65,gravity=8*1.95/(span**2)
@@ -86,7 +88,7 @@ function loadRoute(){
  const id=rail?'rail':'street'
  if(!tracks[id]){
   const root=group(scene),scroll=rail?express(root):course(root,renderer.software)
-  const obstacles=rail?{suv:freight('#953a27'),taxi:freight('#254465')}:{taxi:car('#ffc002'),suv:car('#1a2842')}
+  const obstacles=rail?{suv:freight('#953a27'),taxi:freight('#254465')}:{taxi:car('#ffc002'),suv:car('#1a2842'),sport:car('#ed3039','sport'),van:car('#44bed1','van'),rescue:car('#f7f2e4','rescue')}
   tracks[id]={root,scroll,obstacles}
  }
  const active=tracks[id]
@@ -147,12 +149,22 @@ function burst(x,y,z,size=7){
   m.visible=true;m.scale.set(.084,.117,.044);m.position.set(x,y,z);m.userData={life:.24+Math.random()*.26,dx:Math.random()*6-3,dy:Math.random()*6,dz:Math.random()*4}
  }
 }
-function add(type,l,d,h=0){
- const model=pattern>=3&&pattern%3!==0?(type==='jump'?'fence':type==='slide'?'gate':type):type
+function add(type,l,d,h=0,skin=type){
+ if(type==='sky'&&(chase.warning||chase.sprint))return
+ const model=pattern>=3&&pattern%3!==0?(type==='jump'?'fence':type==='slide'?'gate':skin):skin
  const m=templates[model==='aircoin'?'coin':model].clone();m.position.set(l*lanes,h,meters-d);scene.add(m)
- items.push({type,l,d,h,m,done:false})
+ const item={type,l,d,h,m,skin,done:false};items.push(item);return item
+}
+// One tier per kilometre. Even at top board speed the shortest interval
+// allows a complete jump. Rush has its own collision immunity.
+const level=d=>Math.max(0,1+Math.floor((d-1500)/1000))
+function spacing(d){
+ const n=level(d)
+ if(!n)return random([26,29,31,33])+Math.min(8,d/180)
+ return 32.3+(3.3+Math.random()*4)*Math.pow(.69,n-1)
 }
 function row(){
+ const tier=level(mark)
  const veh=()=>random(['taxi','suv'])
  let r,path
  // First encounters introduce one action at a time. Later rows always have a route.
@@ -163,17 +175,27 @@ function row(){
   path=random([-1,0,1]);const goal=random([null,null,'jump','slide','jump'])
   r=[veh(),veh(),veh()];r[path+1]=goal
   if(Math.random()<.78)r[(path+random([2,3]))%3]=random([null,'slide','jump'])
+  if(tier&&pattern%6!==3&&pattern%6!==5){
+   // A single, coin-marked path through a staggered pair or a mixed row.
+   path=[-1,0,1,0][(pattern+Math.floor(pattern/6))%4]
+   r=[veh(),veh(),veh()]
+   r[path+1]=pattern%2?'jump':'slide'
+   if(tier===1&&pattern%2===0)r[path+1]=null
+   if(tier>=3&&pattern%3===1)r[(path+2)%3]=pattern%2?'slide':'jump'
+  }
   if((pattern+1)%6===0){r=Array(3).fill(random(['slide','jump']));path=0}
  }
  // Reserve the outside coin path. The express crosses only the other two lanes.
- const switching=rail&&pattern>=3&&pattern%6===3
+ const switching=pattern>=3&&pattern%6===3
  if(switching){
   path=pattern%12===3?-1:1
   r=[null,null,null]
-  line.train(0,mark,1,.44,false,3+Math.floor(pattern/6)%3,-path)
+  if(rail)line.train(0,mark,1,.44,false,3+Math.floor(pattern/6)%3,-path)
+  else add('suv',0,mark,0,['rescue','van','sport'][Math.floor(pattern/6)%3]).from=-path
  }
  const d=mark
- if(d>=skyMark-22){
+ const canPlace=!chase.sprint&&!chase.warning&&!flight
+ if(canPlace&&d>=skyMark-22){
   add('sky',path,d-13,1.25);skyMark=d+1250+Math.floor(Math.random()*380)
  }
  if(rail&&pattern===0)line.train(1,d+1,1,.46)
@@ -181,7 +203,10 @@ function row(){
   const type=r[l+1]
   if(rail&&['taxi','suv'].includes(type)&&(pattern===1||pattern>2&&Math.random()<.74)){
    line.train(l,pattern===1?d-5:d,1,pattern===1?0:.52,false,type==='taxi'?1:0)
-  }else add(type,l,d)
+  }else{
+   const variant=!rail&&pattern>=3&&(type==='suv'||type==='taxi')?['sport','van','rescue',type][(pattern+l+1)%4]:type
+   add(type,l,d,0,variant)
+  }
  }
  const jump=r[path+1]==='jump',slide=r[path+1]==='slide'
  const origin=pattern===0?6:d-14
@@ -201,15 +226,16 @@ function row(){
  pattern++
  if(rail&&pattern%3===0){
   mark=line.section(d+25)+32
-  if(skyMark>=d+5&&skyMark<mark-22){
+  if(canPlace&&skyMark>=d+5&&skyMark<mark-22){
    const roof=line.latest
    add('sky',roof.l,d+44,3.94);skyMark=d+1400+Math.floor(Math.random()*380)
   }
   return
  }
- mark+=pattern<4?32:random([26,29,31,33])+Math.min(8,d/180)
+ mark+=pattern<4?32:spacing(d)
 }
 function set(v){
+ if(v==='home')missionPanel('homeTasks')
  mode=v;document.body.dataset.view=v;document.activeElement?.blur()
  if(v==='run'){
   if(!mute&&!silentMusic)playTheme(ac)
@@ -220,7 +246,7 @@ let shownDist=-1,shownCoins=-1,shownCharge=-1,shownStacks=-1
 function hud(){
  $('flight').hidden=!flight
  if(flight)$('flight').textContent='SKYBOARD  '+Math.ceil(flight)+'s'
- const notice=rail&&!flight?line.warning:''
+ const notice=flight?'':rail?line.warning:traffic
  $('switch').hidden=!notice
  if(notice)$('switch').textContent=notice
  const label=board?Math.ceil(board)+'s':reload?Math.ceil(reload)+'s':'BOARD'
@@ -251,12 +277,18 @@ function hud(){
  $('fill').style.width=(stacks*100/shieldCost)+'%'
 }
 function toast(t){
- if(toastClock>0){if(!messages.includes(t))messages.push(t);return}
+ const warning=t==='OBAMA IS COMING!'
+ if(toastClock>0){
+  if(!warning){if(t.startsWith('MISSION COMPLETE')||!messages.includes(t))messages.push(t);return}
+  if(toastClock>.48)messages.unshift($('toast').textContent)
+ }
+ $('toast').classList.toggle('alert',warning)
+ $('toast').classList.toggle('reward',t.startsWith('MISSION COMPLETE'))
  $('toast').getAnimations().forEach(anim=>anim.cancel())
  $('toast').textContent=t;toastClock=1.13
  $('toast').animate([{transform:'translateX(-50%) scale(.74) rotate(-5deg)',opacity:.3},{transform:'translateX(-50%) scale(1.06) rotate(-4deg)',opacity:1,offset:.18},{transform:'translateX(-50%) scale(1) rotate(-4deg)',opacity:1,offset:.74},{transform:'translate(-50%,-25%) rotate(-4deg)',opacity:0}],{duration:1130})}
 function start(){
- nextSet()
+ nextSet();runBest=best;afterFlight=alertTime=0;traffic=''
  stopReaction()
  effect(234,680,.24)
  if(!renderer){
@@ -280,7 +312,10 @@ function panel(paused){
  $('toast').getAnimations().forEach(a=>a.pause())
  $('heading').textContent=paused?'PAUSED':'OBAMA CAUGHT YOU!'
  best=Math.max(best,Math.floor(meters));save('best',best)
- $('result').textContent=Math.floor(meters)+' m';$('best').textContent=best+' m';$('total').textContent=coins
+ $('newBest').hidden=paused||Math.floor(meters)<=runBest
+ $('completed').textContent=runStats.completed+'/3 completed'
+ missionPanel('resultTasks')
+ $('result').textContent=Math.floor(meters)+' m';$('best').textContent=best+' m';$('total').textContent=runStats.earned
  $('tip').textContent=paused?'Double-tap or press B to ride a board and absorb a hit. An unprotected hit while Obama is close ends the run.':hitType==='jump'?'Jump over the red barriers.':hitType==='slide'?'Slide under the blue signs.':rail?'Dodge train fronts. Use the teal ramps to reach the roofs.':'Switch lanes to dodge vehicles.'
  $('again').textContent=paused?'RESUME':'PLAY AGAIN'
 }
@@ -295,7 +330,7 @@ function input(action){
  if(mode!=='run'||hit||landing!==null||flight&&action!=='left'&&action!=='right')return
  if(action==='left'||action==='right'){foley(510,1950,.148,.056);lane=clamp(lane+(action==='left'?-1:1),-1,1)}
  if(action==='board'&&!board&&!reload){
-  board=duration;cue('board');burst(x,height+.26,0,14)
+  board=duration;earn('board',1,toast);cue('board');burst(x,height+.26,0,14)
  }
  if(action==='jump'&&air>0&&air<.13)queue=.14
  if(action==='jump'&&!air){duck=0;air=span;vertical=gravity*span/2;cue('jump')}
@@ -333,7 +368,7 @@ window.addEventListener('pointerup',e=>{
 window.addEventListener('pointercancel',()=>gesture=null)
 function impact(type){
  if(flight||rush||grace||inv||hit)return
- jolt=1;duckTheme()
+ earn('crash',1,toast);jolt=1;duckTheme()
  if(board){
   board=0;reload=cooldown;inv=1.35;burst(x,height+.25,0,28)
   toast('BOARD SAVED YOU');cue('break',type);return
@@ -348,7 +383,7 @@ function impact(type){
  }
 }
 function launch(){
- flight=7;flightY=height;flightOrigin=meters;airCoin=meters+21;landing=null
+ earn('sky',1,toast);flight=7;flightY=height;flightOrigin=meters;airCoin=meters+21;landing=null
  duck=air=queue=vertical=0
  toast('SKYBOARD');cue('board');burst(x,height+.45,0,18)
 }
@@ -374,7 +409,7 @@ function fly(dt){
   if(side)add('aircoin',side,airCoin,6.5)
   airCoin+=3.25
  }
- if(!flight){landing=null;ground=0;inv=1.5+dt;land=1;cue('land');toast('SAFE LANDING')}
+ if(!flight){afterFlight=3;landing=null;ground=0;inv=1.5+dt;land=1;cue('land');toast('SAFE LANDING')}
 }
 function moveVertical(dt){
  if(flight){fly(dt);return}
@@ -399,11 +434,14 @@ function moveVertical(dt){
 function tick(value,dt){return value-dt<1e-9?0:value-dt}
 function update(dt){
  if(hit){hit+=dt;if(hit>.94)panel(false);return}
- time+=dt;flash=tick(flash,dt);magnet=tick(magnet,dt)
+ time+=dt;flash=tick(flash,dt);alertTime=tick(alertTime,dt)
+ if(!flight){
+ afterFlight=tick(afterFlight,dt);magnet=tick(magnet,dt)
  if(board){
   board=tick(board,dt)
   if(!board){reload=cooldown;cue('escape')}
  }else reload=tick(reload,dt)
+ }
  ride+=((board?1:0)-ride)*(1-Math.exp(-dt*9))
  jolt*=Math.exp(-dt*8)
  stumble=Math.max(0,stumble-dt)
@@ -415,8 +453,10 @@ function update(dt){
  boost+=((rush>0?1:0)-boost)*(1-Math.exp(-dt*9))
  speed=pace(meters)*(1+boost*.34+ride*.085)*(1-stumble*.62)
  const before=Math.floor(meters)
- meters+=speed*dt;earn(2,Math.floor(meters)-before,toast);phase+=dt*(10.1+speed*.202)
- chase.schedule(meters,()=>effect(740,380,.28,.08,'triangle'))
+ meters+=speed*dt;earn('distance',Math.floor(meters)-before,toast);phase+=dt*(10.1+speed*.202)
+ chase.schedule(meters,msg=>{
+  alertTime=.46;toast(msg);effect(660,990,.28,.095,'triangle');effect(390,220,.46,.1)
+ },flight,afterFlight)
  const delta=lane*lanes-x
  x+=clamp(delta,-dt*25,dt*25)
  camX+=(x-camX)*(1-Math.exp(-dt*14))
@@ -447,13 +487,30 @@ function update(dt){
  while(mark<meters+127)row()
  const y=height
  chase.advance(dt,meters,x,flight?ground:y,Math.min(1,duck*10,(slideSpan-duck)*16),lean,speed,boost,flight?ground:lift)
- if(chase.escaped())cue('escape')
+ if(chase.escaped()){cue('escape');earn('escape',1,toast)}
+ traffic=''
  for(const a of items){
-  const {type,l,d,h,m}=a,z=meters-d,dx=Math.abs(l*lanes-x)
+  const {type,l,d,h,m}=a
+  let z=meters-d
+  if(a.from!==undefined){
+   const gap=d-meters,u=T.MathUtils.smoothstep(gap,6,38)
+   m.position.x=a.from*u*lanes;m.rotation.y=.12*a.from*Math.sin(Math.PI*u)
+   z*=1.19
+   if(gap>0&&gap<65&&!flight){
+    traffic='CAR '+(a.from<0?'→':'←')+' CENTER'
+    if(!a.warned){cue('horn');a.warned=true}
+   }
+  }
+  const dx=Math.abs(l*lanes-x)
   m.position.z=z
   m.visible=z> -79&&z<5.6
   if(z>10){scene.remove(m);a.done=true;continue}
   if(type==='sky'){
+   // Rebook a pickup if its path becomes contested after generation.
+   if(chase.sprint||chase.warning||chase.nearby&&z> -16){
+    a.done=true;scene.remove(m);skyMark=Math.min(skyMark,meters+120);continue
+   }
+   if(chase.nearby){m.visible=false;continue}
    m.rotation.y=.3*Math.sin(time*4);m.position.y=h+.13*Math.sin(time*5)
    if(Math.abs(z)<1.35&&dx<1.22&&Math.abs(y+.95-h)<2.25){
     a.done=true;scene.remove(m);launch()
@@ -463,7 +520,7 @@ function update(dt){
    m.rotation.y=.6*Math.sin(time*4)
    m.rotation.z=.14*Math.cos(time*4)
    if(Math.abs(z)<1&&dx<1.1&&Math.abs(y+.94-h)<1.86){
-    a.done=true;scene.remove(m);magnet=8
+    a.done=true;scene.remove(m);magnet=8;earn('magnet',1,toast)
     burst(x,y+1.4,0,16);cue('magnet');toast('COIN MAGNET')
    }
   }else if(type==='coin'||type==='aircoin'){
@@ -473,9 +530,9 @@ function update(dt){
    m.position.x=l*lanes+(x-l*lanes)*pull
    m.rotation.y=time*3.2+d*.11;m.position.y=h+Math.sin(time*5+d)*.079+pull*(1+y-h)
    if(Math.abs(z)<.86&&(a.magnetic||(dx<.91&&Math.abs(h-((duck?.52:1.05)+y))<1.22))){
-    a.done=true;scene.remove(m);coins++;earn(0,1,toast);chase.reward(.055);burst(m.position.x,m.position.y,z)
+    a.done=true;scene.remove(m);coins++;earn('coin',1,toast);if(type==='aircoin')earn('aircoin',1,toast);chase.reward(.055);burst(m.position.x,m.position.y,z)
     cue('coin',(coins-1)%5)
-    if(!chase.nearby&&stacks<shieldCost&&++stacks===shieldCost){flash=.3;toast('SHIELD READY');effect(380,1400,.53,.083,'triangle')}
+    if(!chase.nearby&&stacks<shieldCost&&++stacks===shieldCost){earn('shield',1,toast);flash=.3;toast('SHIELD READY');effect(380,1400,.53,.083,'triangle')}
    }
   }else if(flight){continue
   }else if((rush||grace)&&dx<1.28&&Math.abs(z)<(type==='jump'||type==='slide'?.64:2.55)){
@@ -483,9 +540,9 @@ function update(dt){
   }else if(!a.clear&&!inv&&dx<1.28&&Math.abs(z)<(type==='jump'||type==='slide'?.428:2.16)){
    if((type==='jump'&&y>.89)||(type==='slide'&&duck>0)){
     if(z>=0&&lastClear!==d){
-     lastClear=d;chase.clear();earn(1,1,toast)
+     lastClear=d;chase.clear();earn('clear',1,toast);earn(type,1,toast)
      if(++charge===3){
-      rush=3.2;chase.reward(6);burst(x,1+y,0,23);foley(340,3800,.88,.3);effect(114,792,.48,.096,'triangle')
+      earn('rush',1,toast);rush=3.2;chase.reward(6);burst(x,1+y,0,23);foley(340,3800,.88,.3);effect(114,792,.48,.096,'triangle')
      }else{foley(930,2550,.15,.073);effect(330,690,.113,.042,'triangle')}
     }
     if(z>=0)a.clear=true
@@ -499,8 +556,9 @@ function update(dt){
 }
 function render(dt=0){
  scroll(meters)
- scene.userData.weather=setWeather(meters)
- if(rail)line.lights(scene.userData.lights)
+ scene.userData.weather=setWeather(meters,rail)
+ illuminate(scene,scene.userData.weather,rail)
+ if(rail)line.lights(scene.userData.lights,scene.userData.roofs)
  const narrow=clamp((.99-camera.aspect)*1.9,0,1),slide=Math.min(1,duck*10,(slideSpan-duck)*16)
  const y=height
  const intro=1-T.MathUtils.smoothstep(time,.46,1.11)
@@ -541,7 +599,7 @@ function render(dt=0){
   m.rotation.z+=9*dt;m.rotation.y+=6*dt;m.scale.set(.084,.117,.044).multiplyScalar(Math.min(1,a.life*6))
  }
  hud();renderer.render(scene,camera)
- fx.draw(camera,items,meters,time,x,y,boost,hit,land,inv,scene.userData,board||flight,magnet,themeTime(time),flash)
+ fx.draw(camera,items,meters,time,x,y,boost,hit,land,inv,scene.userData,board||flight,magnet,themeTime(time),flash,alertTime)
 }
 function loop(now){
  requestAnimationFrame(loop)
@@ -568,6 +626,7 @@ function loop(now){
 requestAnimationFrame(loop)
 
 const refit=showcase(()=>mode==='home')
+missionPanel('homeTasks')
 let equipped=outfit()
 initShop(()=>{effect(340,610,.15);syncMusic()},()=>{
  if(outfit()!==equipped){

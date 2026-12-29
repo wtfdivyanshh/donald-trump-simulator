@@ -9,11 +9,14 @@ export function pursuit(scene){
  const trail=[]
  const chip=document.getElementById('pursuit'),gap=document.getElementById('gap'),bar=document.querySelector('#lead div')
  let sprint=0,clears=0,next=0,warned=false
- function schedule(meters,notify){
-  if(!warned&&meters>=next-55){warned=true;notify('SPRINT INCOMING')}
-  if(meters<next)return
+ let hold=0
+ function schedule(meters,notify,flight=0,recovery=0){
+  hold=recovery
+  if(flight||recovery>1.5)return
+  if(!warned&&meters>=next-55){warned=true;notify('OBAMA IS COMING!')}
+  if(meters<next||recovery>0)return
   sprint=5;clears=0;warned=false;returning=true;opening=0
-  next+=500+Math.floor(Math.random()*201)
+  next=Math.max(next,Math.floor(meters))+500+Math.floor(Math.random()*201)
  }
  function clear(){
   reward(.79)
@@ -21,7 +24,7 @@ export function pursuit(scene){
  }
  let returning=false,side,lead,close,phase,offset,previous,opening,presence
  function reset(){
-  sprint=clears=0;next=520;warned=false
+  sprint=clears=0;next=690;warned=false;hold=0
   returning=false;trail.length=0;lead=2.65;close=0;phase=1.9;side=1;offset=1.04;previous=''
   opening=1.14;presence=1;actor.root.visible=true
   chip.style.display='none';chip.classList.remove('close')
@@ -54,9 +57,9 @@ export function pursuit(scene){
   actor.root.visible=presence>0||!!hit
   if(warned&&!hit){
    // The countdown uses the pursuit meter, so pickups cannot delay it.
-   gap.textContent='SPRINT IN '+Math.ceil(next-meters)+' m';previous=''
-   chip.classList.remove('close');chip.style.display='flex';chip.style.opacity='1'
-   bar.style.transform='scaleX('+clamp((next-meters)/55,0,1)+')'
+   gap.textContent='SPRINT IN '+(hold&&meters>=next?Math.ceil(hold)+'s':Math.max(1,Math.ceil(next-meters))+' m');previous=''
+   chip.classList.toggle('close',!!close);chip.style.display='flex';chip.style.opacity='1'
+   bar.style.transform='scaleX('+clamp(Math.max((next-meters)/55,hold/1.5),0,1)+')'
    if(!actor.root.visible)return
   }else if(!actor.root.visible){
    chip.style.display='none';chip.classList.remove('close')
@@ -94,6 +97,6 @@ export function pursuit(scene){
   returning=false
   return true
  }
- return {advance,reset,draw,reward,stumble,escaped,schedule,clear,get sprint(){return sprint},get next(){return next},get nearby(){return !!(close||sprint||presence)},get focus(){return smoothstep(presence,0,1)},
+ return {advance,reset,draw,reward,stumble,escaped,schedule,clear,get warning(){return warned},get sprint(){return sprint},get next(){return next},get nearby(){return !!(close||sprint||presence)},get focus(){return smoothstep(presence,0,1)},
   get visible(){return actor.root.visible},get danger(){return Math.max(close,sprint)}}
 }

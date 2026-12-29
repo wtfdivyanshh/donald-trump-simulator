@@ -1,3 +1,4 @@
+import {windows as lightGrid,district} from './lighting.js'
 import {asphalt} from './asphalt.js'
 import * as T from 'three'
 import {group,box,egg,tube,weld,shadow,star} from './models.js'
@@ -79,7 +80,7 @@ function bench(p,s){
  }
 }
 function side(mode,i){
- const p=group()
+ const p=group(),lit=lightGrid()
  for(let s of [-1,1]){
   box(p,'#d1c5ba',s*5.83,.049,0,3.63,.11,16)
   box(p,'#fffbec',s*4.11,.079,0,.215,.158,16)
@@ -117,6 +118,12 @@ function side(mode,i){
   }
   lamp(p,s*4.54,-3.98)
   if(mode===0){
+   const height=[10.6,8.5,14,11][(i+(s===1?1:0))%4]
+   for(let j=0;j<7;j++)for(let k=0;2+k*2.74<height-.55;k++){
+    if((j*7+k*3+i+s+10)%5<3)lit.pane(s*(10.55+i%2),2+k*2.74,j*2.18-6.54,.88,1.51,s,k%3===1?0xffbb7a:0xffebc0)
+   }
+  }
+  if(mode===0){
    const sign=group(p,s*4.78,0,.68)
    box(sign,'#172948',0,.56,0,.69,1.13,.68)
    box(sign,'#284984',0,.91,0,.76,.43,.76)
@@ -141,17 +148,19 @@ function side(mode,i){
   const brightness=occ*(x<0?.86:1),warm=1+.12*Math.min(1,y/6)
   c.setXYZ(i,c.getX(i)*brightness*warm,c.getY(i)*brightness,c.getZ(i)*(.46+.54*brightness))
  }
- return p
+ lit.mount(p);district(p);return p
 }
 export function course(scene,lite){
  scene.fog=new T.FogExp2(0xffdfcd,.0155)
  const tex=asphalt()
  const road=new T.Mesh(new T.PlaneGeometry(8.192,128),new T.MeshLambertMaterial({map:tex}))
  road.rotation.x=-Math.PI/2;road.position.set(0,0,-55);road.receiveShadow=true;scene.add(road)
+ const lights=scene.userData.lights=[]
  scene.userData.road=tex
  const sets=[Array.from({length:4},(_,i)=>side(0,i)),Array.from({length:3},(_,i)=>side(1,i)),[side(2,0),side(2,1)]]
  const chunks=Array.from({length:lite?6:8},()=>group(scene))
  return meters=>{
+  lights.length=0
   const segment=Math.floor((meters-0.01)/16)
   scene.userData.meters=meters;tex.offset.y=meters/16%1-9/16
   chunks.forEach((chunk,i)=>{
@@ -162,6 +171,7 @@ export function course(scene,lite){
     chunk.userData.index=idx
    }
    chunk.position.z=meters-idx*16
+   for(const s of [-1,1])lights.push([s*4.54,4.28,chunk.position.z-3.98,2.1,'city'])
    chunk.children[0].children[0].castShadow=chunk.position.z>-36
   })
  }
