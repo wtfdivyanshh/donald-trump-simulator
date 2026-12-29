@@ -211,6 +211,25 @@ export function softwareRenderer(){
    }
   }
  }
+ // Project the translucent shell after the opaque depth pass. A soft
+ // Fresnel rim keeps the runner readable inside the shield.
+ const center=new T.Vector3(),edge=new T.Vector3()
+ function shield(m,camera){
+  center.setFromMatrixPosition(m.matrixWorld)
+  edge.copy(center);edge.x+=m.scale.x
+  center.project(camera);edge.project(camera)
+  const x=(center.x+1)*w*.5,y=(1-center.y)*h*.5
+  const rx=Math.abs(edge.x-center.x)*w*.5,ry=rx*m.scale.y/m.scale.x
+  if(rx<1||ry<1)return
+  ctx.save();ctx.translate(x,y);ctx.scale(rx,ry)
+  const rim=ctx.createRadialGradient(0,0,.2,0,0,1)
+  rim.addColorStop(0,'#6efaff0a');rim.addColorStop(.73,'#36ceff19')
+  rim.addColorStop(.96,'#5aeaff51');rim.addColorStop(1,'#cbffffb3')
+  ctx.fillStyle=rim;ctx.beginPath();ctx.arc(0,0,1,0,Math.PI*2);ctx.fill()
+  ctx.strokeStyle='#deffffaf';ctx.lineWidth=.024
+  ctx.beginPath();ctx.arc(0,0,.91,3.73,4.13);ctx.stroke()
+  ctx.restore()
+ }
  return {domElement,software:true,info,setPixelRatio(r){ratio=r},
  setSize(x,y){
   domElement.width=w=Math.round(x*ratio);domElement.height=h=Math.round(y*ratio)
@@ -221,11 +240,14 @@ export function softwareRenderer(){
   vp.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse)
   depth.fill(0);pixels.fill(0);info.render.triangles=0
   const shadows=[]
-  scene.traverseVisible(m=>{if(m.isMesh&&m.material.transparent&&m.material.map)shadows.push(m)})
+  let shell
+  scene.traverseVisible(m=>{if(m.userData.shield)shell=m
+   if(m.isMesh&&m.material.transparent&&m.material.map)shadows.push(m)})
   if(scene.userData.road)road(camera,scene,shadows)
   if(scene.userData.walls)sides(camera,scene.userData.walls)
   scene.traverseVisible(m=>{if(m.isMesh)draw(m)})
   for(const m of shadows)roofContact(camera,m)
   ctx.putImageData(frame,0,0)
+  if(shell)shield(shell,camera)
  }}
 }

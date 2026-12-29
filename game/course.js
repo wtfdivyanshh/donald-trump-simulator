@@ -63,6 +63,21 @@ function building(p,x,z,s,idx){
   }
  }
 }
+// Slatted benches face the path between the park's planting beds.
+function bench(p,s){
+ const b=group(p,s*6.4,.11,-2)
+ for(let i=0;i<4;i++){
+  box(b,i%2?'#b66934':'#d58b48',(i-1.5)*.164,.49,0,.15,.072,2.46)
+  if(i<3)box(b,'#b96934',s*(.32+i*.023),.72+i*.151,0,.064,.132,2.46).rotation.z=-s*.15
+ }
+ for(const z of [-.94,.94]){
+  box(b,metal,0,.42,z,.78,.097,.084)
+  for(const x of [-.249,.249])box(b,metal,x,.21,z,.075,.45,.084)
+  box(b,metal,s*.357,.73,z,.068,.82,.075).rotation.z=-s*.15
+  box(b,metal,0,.72,z,.68,.073,.075)
+  box(b,metal,-s*.26,.587,z,.057,.287,.066)
+ }
+}
 function side(mode,i){
  const p=group()
  for(let s of [-1,1]){
@@ -73,6 +88,7 @@ function side(mode,i){
    box(p,'#78b933',s*14,-.14,0,17,.31,16)
    if(!mode)building(p,s*(10.8+i%2),0,s,(i+(s===1?1:0))%4)
    else{
+    bench(p,s)
     box(p,'#ddd1bc',s*12,.18,0,1.64,.43,16)
     for(let t=0;t<4;t++)tree(p,s*(13.7+t*1.41),t*4-7,1.31+t*.05,t%2===1)
    }
@@ -100,7 +116,7 @@ function side(mode,i){
    }
   }
   lamp(p,s*4.54,-3.98)
-  if(mode!==1){
+  if(mode===0){
    const sign=group(p,s*4.78,0,.68)
    box(sign,'#172948',0,.56,0,.69,1.13,.68)
    box(sign,'#284984',0,.91,0,.76,.43,.76)

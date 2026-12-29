@@ -1,4 +1,4 @@
-import {playTheme,stopTheme,duckTheme} from './music.js'
+import {playTheme,stopTheme,duckTheme,themeTime} from './music.js'
 import {caught,stopReaction} from './reaction.js'
 import {showcase} from './showcase.js'
 import {railway} from './rail.js'
@@ -47,9 +47,9 @@ let chase,stumble=0,camera,scene,renderer,player,scroll,templates,particles,item
 let lane,x,meters,time,phase,coins,stacks,inv,air,duck,speed,mark,pattern,toastClock,hit=0,hitType,last=0,oldZone
 let line,height=0,vertical=0,ground=0,lift=0,camLift=0,board=0,reload=0,ride=0,tap=0,jolt=0
 const duration=12,cooldown=9,span=.76,slideSpan=.65,gravity=8*1.95/(span**2)
-let magnet=0,fx,charge=0,rush=0,boost=0,steps=0,grace=0
+let pendingShield=false,lastClear=-1,magnet=0,fx,charge=0,rush=0,boost=0,steps=0,grace=0
 const lanes=2.64,clamp=T.MathUtils.clamp,random=arr=>arr[Math.floor(Math.random()*arr.length)]
-let pixelLimit=1920000,stalls=0,slow=0,camX=0,lean=0,land=0,queue=0
+let pixelLimit=1920000,lagTime=0,stalls=0,slow=0,camX=0,lean=0,land=0,queue=0
 const pace=m=>Math.min(38,24+m*.017)
 const originalSky=$('sky').src,tracks={}
 let riverShowing=false,rail=!get('street')
@@ -143,7 +143,7 @@ function row(){
   path=random([-1,0,1]);const goal=random([null,null,'jump','slide','jump'])
   r=[veh(),veh(),veh()];r[path+1]=goal
   if(Math.random()<.78)r[(path+random([2,3]))%3]=random([null,'slide','jump'])
-  if(pattern%6===0){r=Array(3).fill(random(['slide','jump']));path=0}
+  if((pattern+1)%6===0){r=Array(3).fill(random(['slide','jump']));path=0}
  }
  const d=mark
  if(rail&&pattern===0)line.train(1,d+1,1,.46)
@@ -207,7 +207,10 @@ function hud(){
  shownStacks=stacks
  $('fill').style.width=(stacks*100/15)+'%'
 }
-function toast(t){$('toast').textContent=t;toastClock=1.13
+function toast(t){
+ if(t==='SHIELD READY'&&toastClock>0){pendingShield=true;return}
+ $('toast').getAnimations().forEach(anim=>anim.cancel())
+ $('toast').textContent=t;toastClock=1.13
  $('toast').animate([{transform:'translateX(-50%) scale(.74) rotate(-5deg)',opacity:.3},{transform:'translateX(-50%) scale(1.06) rotate(-4deg)',opacity:1,offset:.18},{transform:'translateX(-50%) scale(1) rotate(-4deg)',opacity:1,offset:.74},{transform:'translate(-50%,-25%) rotate(-4deg)',opacity:0}],{duration:1130})}
 function start(){
  stopReaction()
@@ -216,19 +219,20 @@ function start(){
   try{init()}catch(error){console.error(error);alert('The course could not load. Reload the tab and try again.');return}
  }
  loadRoute()
- chase.reset();stumble=0;line.reset()
+ chase.reset();stumble=0;line.reset();pendingShield=false;lastClear=-1;lagTime=0
  height=vertical=ground=lift=camLift=board=reload=ride=tap=jolt=0
  for(const a of items)scene.remove(a.m)
  for(const a of particles)a.visible=false
  items=[];lane=x=meters=time=phase=coins=stacks=inv=air=duck=pattern=hit=toastClock=oldZone=0
  magnet=charge=rush=boost=steps=grace=camX=land=lean=queue=0;mark=35;speed=pace(0);player.root.visible=true;player.root.rotation.set(0,0,0)
- $('toast').textContent=''
+ $('toast').getAnimations().forEach(a=>a.cancel());$('toast').textContent=''
  while(mark<148)row()
  hud();set('run');render();last=performance.now()
 }
 function panel(paused){
  gesture=null
  set(paused?'paused':'end')
+ $('toast').getAnimations().forEach(a=>a.pause())
  $('heading').textContent=paused?'PAUSED':'OBAMA CAUGHT YOU!'
  best=Math.max(best,Math.floor(meters));save('best',best)
  $('result').textContent=Math.floor(meters)+' m';$('best').textContent=best+' m';$('total').textContent=coins
@@ -236,7 +240,7 @@ function panel(paused){
  $('again').textContent=paused?'RESUME':'PLAY AGAIN'
 }
 function pause(){if(mode==='run'&&!hit)panel(true)}
-function resume(){if(mode==='paused'){if(!mute&&ac?.state==='suspended')ac.resume().catch(()=>{});set('run');last=performance.now()}}
+function resume(){if(mode==='paused'){$('toast').getAnimations().forEach(a=>a.play());if(!mute&&ac?.state==='suspended')ac.resume().catch(()=>{});set('run');last=performance.now()}}
 $('start').onclick=start;$('pause').onclick=pause
 $('again').onclick=()=>mode==='paused'?resume():start()
 $('back').onclick=()=>{stopReaction();set('home');$('toast').textContent=''}
@@ -289,7 +293,7 @@ function impact(type){
   toast('BOARD SAVED YOU');cue('break',type);return
  }
  if(stacks===15){
-  charge=0;stacks=0;inv=1.4;stumble=.43;chase.stumble(true);toast('SHIELD USED');burst(x,height+1,0,24);cue('shield',type)
+  pendingShield=false;charge=0;stacks=0;inv=1.4;stumble=.43;chase.stumble(true);toast('SHIELD USED');burst(x,height+1,0,24);cue('shield',type)
  }else if(!chase.stumble()){
   inv=.79;stumble=.72;charge=0;burst(x,height+1,0,15)
   toast('OBAMA IS CLOSE!');cue('impact',type)
@@ -315,19 +319,21 @@ function moveVertical(dt){
  }
  camLift+=(lift-camLift)*(1-Math.exp(-dt*10))
 }
+// End a timer exactly on the last substep, even after floating point roundoff.
+function tick(value,dt){return value-dt<1e-9?0:value-dt}
 function update(dt){
  if(hit){hit+=dt;if(hit>.94)panel(false);return}
- time+=dt;magnet=Math.max(0,magnet-dt)
+ time+=dt;magnet=tick(magnet,dt)
  if(board){
-  board=Math.max(0,board-dt)
+  board=tick(board,dt)
   if(!board){reload=cooldown;cue('escape')}
- }else reload=Math.max(0,reload-dt)
+ }else reload=tick(reload,dt)
  ride+=((board?1:0)-ride)*(1-Math.exp(-dt*9))
  jolt*=Math.exp(-dt*8)
  stumble=Math.max(0,stumble-dt)
- grace=Math.max(0,grace-dt)
+ grace=tick(grace,dt)
  if(rush>0){
-  rush=Math.max(0,rush-dt)
+  rush=tick(rush,dt)
   if(!rush){charge=0;grace=.54}
  }
  boost+=((rush>0?1:0)-boost)*(1-Math.exp(-dt*9))
@@ -348,16 +354,18 @@ function update(dt){
    else {foley(1080,112,.087,.1);effect(98+foot%2*17,48,.079,.046)}}
  }
  queue=Math.max(0,queue-dt)
- duck=Math.max(0,duck-dt);inv=Math.max(0,inv-dt)
+ duck=tick(duck,dt);inv=tick(inv,dt)
  if(queue&&!air){queue=0;input('jump')}
- if(toastClock>0&&(toastClock-=dt)<=0)$('toast').textContent=''
+ if(toastClock>0&&(toastClock-=dt)<=0){
+  $('toast').textContent=''
+  if(pendingShield&&stacks===15){pendingShield=false;toast('SHIELD READY')}
+ }
  const zone=Math.floor((meters+(rail?16:0))/(rail?256:288))
  if(zone!==oldZone){toast(rail?['HUDSON LINE','GRAND CENTRAL','EAST RIVER','MIDTOWN'][zone%4]:['CAPITOL AVENUE','LIBERTY BRIDGE','BLOSSOM PARK'][zone%3]);oldZone=zone}
  while(mark<meters+127)row()
  const y=height
- const inFrame=chase.focus>0
  chase.advance(dt,meters,x,y,Math.min(1,duck*10,(slideSpan-duck)*16),lean,speed,boost,lift)
- if(inFrame&&!chase.focus&&meters>60)cue('escape')
+ if(chase.escaped())cue('escape')
  for(const a of items){
   const {type,l,d,h,m}=a,z=meters-d,dx=Math.abs(l*lanes-x)
   m.position.z=z
@@ -375,22 +383,23 @@ function update(dt){
    if((rush||magnet)&&z>=-12&&z<=0)a.magnetic=true
    const pull=a.magnetic?T.MathUtils.smoothstep(z,-12,-.55):0
    m.position.x=l*lanes+(x-l*lanes)*pull
-   m.rotation.y=Math.sin(time*4+d*.08)*.95;m.position.y=h+Math.sin(time*5+d)*.079+pull*(1+y-h)
+   m.rotation.y=time*3.2+d*.11;m.position.y=h+Math.sin(time*5+d)*.079+pull*(1+y-h)
    if(Math.abs(z)<.86&&(a.magnetic||(dx<.91&&Math.abs(h-((duck?.52:1.05)+y))<1.22))){
     a.done=true;scene.remove(m);coins++;chase.reward(.055);burst(m.position.x,m.position.y,z)
-    cue('coin',coins%5)
-    if(stacks<15&&++stacks===15){if(!rush&&magnet<7.2)toast('SHIELD READY');effect(380,1400,.53,.083,'triangle')}
+    cue('coin',(coins-1)%5)
+    if(stacks<15&&++stacks===15){toast('SHIELD READY');effect(380,1400,.53,.083,'triangle')}
    }
   }else if((rush||grace)&&dx<1.28&&Math.abs(z)<(type==='jump'||type==='slide'?.64:2.55)){
    a.done=true;scene.remove(m);burst(x,1.4,z,17);foley(1760,122,.24,.16)
   }else if(!a.clear&&!inv&&dx<1.28&&Math.abs(z)<(type==='jump'||type==='slide'?.428:2.16)){
    if((type==='jump'&&y>.89)||(type==='slide'&&duck>0)){
-    if(!a.clear&&z>=0){
-     a.clear=true;chase.reward(.79)
+    if(z>=0&&lastClear!==d){
+     lastClear=d;chase.reward(.79)
      if(++charge===3){
       rush=3.2;chase.reward(6);burst(x,1+y,0,23);foley(340,3800,.88,.3);effect(114,792,.48,.096,'triangle')
      }else{foley(930,2550,.15,.073);effect(330,690,.113,.042,'triangle')}
     }
+    if(z>=0)a.clear=true
     continue
    }
    a.done=true;scene.remove(m);impact(type)
@@ -424,7 +433,7 @@ function render(dt=0){
  const pitch=.265+.064*narrow+.011*jump+.029*camLift-.086*intro-.028*slide-(.026+.036*narrow)*solo
  const skyH=rail?Math.max(.54,camera.aspect*.3):Math.min(.59,Math.max(.515,camera.aspect*.272))
  $('sky').style.cssText='width:'+Math.max(camera.aspect*1.07,rail?1.76:1.89)*100+'vh;height:'+skyH*100+'vh;top:'+((.5-fp*Math.tan(pitch)+.045-(rail?.785:.895)*skyH)*100)+'%;margin-left:'+(-camX*.68)+'vh'
- const overWater=rail&&meters%1024>386&&meters%1024<784
+ const overWater=rail&&meters%1024>496&&meters%1024<752
  if(overWater!==riverShowing){
   riverShowing=overWater;$('river').style.display=overWater?'block':'none'
   $('world').classList.toggle('water',overWater)
@@ -442,7 +451,7 @@ function render(dt=0){
   m.rotation.z+=9*dt;m.rotation.y+=6*dt;m.scale.set(.084,.117,.044).multiplyScalar(Math.min(1,a.life*6))
  }
  hud();renderer.render(scene,camera)
- fx.draw(camera,items,meters,time,x,y,boost,hit,land,inv,scene.userData,board,magnet)
+ fx.draw(camera,items,meters,time,x,y,boost,hit,land,inv,scene.userData,board,magnet,themeTime(time))
 }
 function loop(now){
  requestAnimationFrame(loop)
@@ -450,7 +459,8 @@ function loop(now){
  let dt=clamp((now-last)/1000,0,.24);last=now
  // If the browser masks its GPU name, sustained slow frames still
  // trigger a one-way switch away from software-emulated WebGL.
- if(!renderer.software&&dt>.075&&++stalls>=7){
+ if(!renderer.software)lagTime=Math.max(0,lagTime+(dt>.045?dt:-2*dt))
+ if(!renderer.software&&((dt>.075&&++stalls>=7)||lagTime>1.15)){
   const old=renderer
   renderer=softwareRenderer();pixelLimit=480000
   old.domElement.replaceWith(renderer.domElement);old.dispose();resize()

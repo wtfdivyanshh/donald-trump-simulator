@@ -25,6 +25,9 @@ export function playTheme(ac){
  src.start(start,offset)
  voice={ac,src,fade,duck,start}
 }
+export function themeTime(fallback){
+ return voice?offset+voice.ac.currentTime-voice.start:fallback
+}
 export function duckTheme(){
  if(!voice)return
  const {ac,duck}=voice,t=ac.currentTime

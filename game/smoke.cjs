@@ -68,7 +68,11 @@ window.demo={
  await p.keyboard.press('ArrowLeft');await step(50);await p.keyboard.press('ArrowRight')
  await step(62);await verifyChase(false,false)
  let slow=await step(71);assert(slow[8]<20);await verifyChase(true,true)
- await step(170,true);await verifyChase(false,false)
+ // An open lane earns no hurdle bonus. Check danger and the meter first,
+ // then allow the full 0.94 s exit even on those randomized layouts.
+ await step(170,true)
+ assert.deepEqual((await p.evaluate(()=>demo.pursuit())).slice(1),[false,false])
+ await step(198,true);await verifyChase(false,false)
  s=await step(1600,true);assert.equal(s[0],'run');await p.keyboard.press('p');await p.click('#back');await p.click('#rail');await p.click('#start');await step(18);await snap('return');assert.equal(errors.length,0)
  await p.mouse.dblclick(195,637);assert.equal((await p.evaluate(()=>demo.status())).board,12)
  await p.keyboard.press('ArrowRight');await step(39);let save=await p.evaluate(()=>demo.status());assert(save.reload>0&&!save.board)

@@ -13,7 +13,7 @@ export function effects(){
  const rays=Array.from({length:46},(_,i)=>({angle:i*2.39996,p:(i*.763)%1,length:.07+.14*Math.random()}))
  const leaves=Array.from({length:42},()=>({x:(Math.random()-.5)*13,y:Math.random()*6.5,z:Math.random()*31,a:Math.random()*10}))
  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
- function draw(camera,items,meters,time,x,y,boost,hit,land,inv,world,board,magnet){
+ function draw(camera,items,meters,time,x,y,boost,hit,land,inv,world,board,magnet,beatClock){
   const w=canvas.width,h=canvas.height,cx=w*.5,cy=h*(.5+camera.projectionMatrix.elements[5]*.5*Math.tan(camera.rotation.x))
   g.clearRect(0,0,w,h)
   function project(xx,yy,zz){
@@ -25,7 +25,7 @@ export function effects(){
   const radius=project(x,y+1.53,0)
   const heroX=pos.x,heroY=pos.y
   // Two beats per second, with the first transient 125 ms into the clip.
-  const pulse=reduced?0:Math.pow(.5+.5*Math.cos((time-.125)*4*Math.PI),4)
+  const pulse=reduced?0:Math.pow(.5+.5*Math.cos((beatClock-.125)*4*Math.PI),4)
   if(board){
    g.globalCompositeOperation='lighter'
    for(const s of [-1,1]){

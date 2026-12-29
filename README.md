@@ -10,7 +10,7 @@ A fictional 3D endless runner built with Three.js. Play as Donald Trump and try 
 
 [![Short animated preview of a jump between train roofs. Select to open the full minute.](media/roof-run.gif)](site/gameplay.mp4?raw=true)
 
-**2,284 meters · 748 coins · 60 seconds.** The [full MP4 with sound](site/gameplay.mp4) follows one uninterrupted Skyline Express run. A script sends keyboard inputs to the game on a fixed clock so every frame can be recorded. All collisions, shield saves and scores use the normal game rules.
+**2,327 meters · 783 coins · 60 seconds.** The [full MP4 with sound](site/gameplay.mp4) follows one uninterrupted Skyline Express run. A script sends keyboard inputs to the game on a fixed clock so every frame can be recorded. All collisions, shield saves and scores use the normal game rules.
 
 ## Play
 
@@ -70,6 +70,6 @@ With Chromium and FFmpeg installed, run `npm test` and `npm run capture` from th
 
 For a free Cloudflare Pages address, choose **Workers & Pages → Create application → Pages → Direct Upload** in the Cloudflare dashboard. Choose a unique project name and upload the contents of `site/` with `index.html` at the top level. Cloudflare shows the assigned `pages.dev` URL after deployment. Update the video links and screenshots in your fork before sharing it.
 
-[Technical notes, recording instructions and credits](game/README.md) · [Railway design notes](game/Rail-Notes.md)
+[Game specification review](SPEC-CHECK.md) · [Technical notes, recording instructions and credits](game/README.md) · [Railway design notes](game/Rail-Notes.md)
 
 This game is fictional satire. The game includes Three.js and font license notices. The running loop comes from a user-supplied recording. The technical notes credit the third-party catch sample. Use artwork and recordings you have permission to publish.

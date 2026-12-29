@@ -34,6 +34,8 @@ Use Node.js 22 or newer. In the game folder, run `npm ci` and `npm run build`. T
 
 Use `npm test` to check the mechanics with a controlled clock, including phone and desktop layouts and a 2,450-meter elevated run and a 1,600-meter street run. On Linux, `GPU=1 npm test` forces the WebGL path for testing even in Chromium's software emulation. Set CHROME to a Chromium executable if it is installed somewhere other than /usr/bin/chromium. Snapshots go to /tmp.
 
+Run `node spec-test.cjs` for 38 checks of route patterns, jumps, saves, timers and chase rules. Run `node controls-test.cjs` to test swipes, keyboard controls, both orientations, reduced motion and saved preferences.
+
 Run `node touch-test.cjs` to check the packaged HTML with network access disabled and touch input enabled.
 
 Run `node music-test.cjs` to check the playback offset after a pause, both audio switches and restart behavior.

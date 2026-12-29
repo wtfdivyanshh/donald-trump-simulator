@@ -9,9 +9,9 @@ export function pursuit(scene){
  const actor=runner(scene,true)
  const trail=[]
  const chip=document.getElementById('pursuit'),gap=document.getElementById('gap'),bar=document.querySelector('#lead div')
- let side,lead,close,phase,offset,previous,opening,presence
+ let returning=false,side,lead,close,phase,offset,previous,opening,presence
  function reset(){
-  trail.length=0;lead=2.65;close=0;phase=1.9;side=1;offset=1.04;previous=''
+  returning=false;trail.length=0;lead=2.65;close=0;phase=1.9;side=1;offset=1.04;previous=''
   opening=1.14;presence=1;actor.root.visible=true
   chip.style.display='none';chip.classList.remove('close')
  }
@@ -34,7 +34,7 @@ export function pursuit(scene){
  }
  function stumble(shield=false){
   if(close>0&&!shield)return true
-  opening=0
+  opening=0;returning=true
   close=shield?2.8:4.8
   return false
  }
@@ -69,6 +69,12 @@ export function pursuit(scene){
   chip.style.display=close||hit?'flex':'none'
   chip.style.opacity=String(smoothstep(presence,.08,.48))
  }
- return {advance,reset,draw,reward,stumble,get focus(){return smoothstep(presence,0,1)},
+ // Play the escape cue once after a real pursuit, including a very early hit.
+ function escaped(){
+  if(!returning||presence||close)return false
+  returning=false
+  return true
+ }
+ return {advance,reset,draw,reward,stumble,escaped,get focus(){return smoothstep(presence,0,1)},
   get visible(){return actor.root.visible},get danger(){return close}}
 }

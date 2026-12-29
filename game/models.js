@@ -158,8 +158,8 @@ export function runner(scene,rival=false,menu=false){
   limbs.push({s,arm,lower,hip,knee,shoe})
  }
  const bubble=egg(root,new T.MeshBasicMaterial({color:0x67eaff,opacity:.16,transparent:true,depthWrite:false}),0,1.13,0,1.15,1.38,1.15)
- bubble.castShadow=false
- const ring=mesh(root,new T.TorusGeometry(.74,.011,6,48),new T.MeshBasicMaterial({color:0x74faff}),0,.8,0);ring.rotation.x=pi/2;ring.castShadow=false
+ bubble.castShadow=false;bubble.userData.shield=true
+ const ring=mesh(root,new T.TorusGeometry(.79,.019,6,48),new T.MeshBasicMaterial({color:0x74faff}),0,.8,0);ring.rotation.x=pi/2;ring.castShadow=false
  const shade=shadow(root,1.72,1.27)
  const cast=Array.from({length:4},(_,i)=>shadow(root,.79+i*.104,.89,-.148*(i+1),.087*(i+1)))
  for(const m of cast)m.userData.cast=true
@@ -240,7 +240,9 @@ export function runner(scene,rival=false,menu=false){
     }
    }
   }
-  bubble.visible=ring.visible=armor;ring.position.y=.47+jump+.24*step-slide*.21;bubble.position.y=1.13+jump-slide*.5
+  bubble.visible=ring.visible=armor;ring.position.y=pivot.position.y+.042
+  bubble.position.y=1.2+jump-slide*.54+(riding?.23:0)
+  bubble.scale.y=1.37-.51*slide
   for(let i=0;i<cast.length;i++){
    cast[i].position.x=(-.148*(i+1)-jump*.66)*(1-slide*.66)
    cast[i].visible=jump<.4&&i<5-slide*3
