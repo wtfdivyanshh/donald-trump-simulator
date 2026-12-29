@@ -1,6 +1,6 @@
-# Donald Trump Simulator · Game specification review
+# Test coverage
 
-The update keeps the original Three.js project, both routes and the existing character art. The numbers below follow the 19 sections of the supplied game brief.
+The 14 test suites cover both routes, the WebGL and software renderers, controls, sound and saved progress. [Browse the collision results](https://wtfdivyanshh.github.io/donald-trump-simulator/crash-tests.html) by route, frame rate and obstacle.
 
 | Section | What was reviewed or changed |
 | --- | --- |

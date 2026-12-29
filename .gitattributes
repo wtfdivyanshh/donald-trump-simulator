@@ -1,0 +1,4 @@
+# Keep generated builds and test data out of source language totals and diffs.
+site/** linguist-generated=true
+docs/crash-tests.csv linguist-generated=true
+game/raster.wasm linguist-generated=true

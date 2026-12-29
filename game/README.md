@@ -1,10 +1,10 @@
-# Donald Trump Simulator
+# Donald Trump Simulator · Technical guide
 
 An original three-lane endless runner in Three.js. Play as Donald Trump while Barack Obama chases him. The animated caricatures are adapted from the supplied portraits. This is a fictional arcade chase. Select Skyline Express or Capitol Run before pressing Play.
 
 ## Play
 
-Open Trump-Simulator.html in a current browser. The artwork, fonts, sound effects and code are embedded. Best distance and audio preferences are saved when the browser allows local storage.
+Open `site/index.html` from the repository root in a current browser. The artwork, fonts, sound effects and code are embedded. Best distance and audio preferences are saved when the browser allows local storage.
 
 - Steer with Left and Right or A and D.
 - Jump striped barriers with Up, W or Space. Slide under blue signs with Down or S. Switch lanes to avoid train fronts, freight crates and vehicles.
@@ -70,11 +70,11 @@ The skylines, brick facade and the portrait textures were generated for this pro
 
 Install Chromium and FFmpeg. Run `npm run capture` for 1920 × 1080, `npm run capture:vertical` for 720 × 1280, or `npm run capture:crashes` for the staged 24-second collision demo. The one-minute recordings use normal-speed excerpts from both routes. Each frame comes from the game at the requested aspect ratio. The recorder samples the 60 Hz clock at 30 fps and renders game audio against the same clock. Output goes into `site/`. Run `npm run preview-video` to refresh the old landscape link.
 
-Use `CHECK=1 node capture.cjs` to verify the input sequence without encoding. Add `CRASHES=1` to check all four special encounters. Run `REPORT=../crash-tests.csv node crash-test.cjs` to export contact results from the production update loop. The harness injects all 25 variants into both environments to exercise both route configurations. Use `node visibility-test.cjs` for actual pixel checks in software and WebGL.
+Use `CHECK=1 node capture.cjs` to verify the input sequence without encoding. Add `CRASHES=1` to check all four special encounters. Run `REPORT=../docs/crash-tests.csv node crash-test.cjs` to export contact results from the production update loop. The harness injects all 25 variants into both environments to exercise both route configurations. Use `node visibility-test.cjs` for actual pixel checks in software and WebGL.
 
 ## Phone performance and controls
 
-Run `node polish-test.cjs` for first-run hints, vibration support and preference storage, animated coin totals, score sharing and both copy fallbacks. The tests intercept platform calls locally. Run `node phone-bench.cjs` separately on an idle machine to measure live frame delivery with 2× CPU throttling. The benchmark keeps Star Rush active during that stress case. See [the audit](../SPEC-CHECK.md) for the configuration and measurements.
+Run `node polish-test.cjs` for first-run hints, vibration support and preference storage, animated coin totals, score sharing and both copy fallbacks. The tests intercept platform calls locally. Run `node phone-bench.cjs` separately on an idle machine to measure live frame delivery with 2× CPU throttling. The benchmark keeps Star Rush active during that stress case. See [the audit](../docs/testing.md) for the configuration and measurements.
 
 The standard build embeds the checked-in software rasterizer. WebGL is preferred on hardware, and the JavaScript implementation remains available if WebAssembly is blocked. After editing `raster.c`, rebuild it using Zig 0.13 and then run the standard build.
 
@@ -87,7 +87,7 @@ npm run build
 
 The title screen renders a separate instance of the runner. The fists alternate, the shoulders turn against the hips, and a two-segment leg solver keeps the feet on the platform. The menu uses a stationary pose when the operating system requests reduced motion. Returning to the main menu resumes the dance.
 
-The catch uses a short speech sample from [Trump saying No on Myinstants](https://www.myinstants.com/en/instant/trump-saying-no-4834/) ([audio source](https://www.myinstants.com/media/sounds/no-trump.mp3)). The uploader's voice attribution is unverified. Four timed repetitions of the word, with a longer final beat, are embedded as mono 24 kHz PCM from four-no.wav. The clip is an edit made for this fictional game. No voice cloning was used. Confirm reuse rights before distributing the third-party sample commercially.
+The catch uses a short speech sample from [Trump saying No on Myinstants](https://www.myinstants.com/en/instant/trump-saying-no-4834/). The uploader's voice attribution is unverified. Four timed repetitions of the word, with a longer final beat, are embedded as mono 24 kHz PCM from four-no.wav. The clip is an edit made for this fictional game. No voice cloning was used. Confirm reuse rights before distributing the third-party sample commercially.
 
 The scoreboard plays the original 2.4-second sting in `ending.wav` and counts up earned coins with soft ticks. Menu music comes back at reduced volume. The game plays the reaction once on capture and stops it on mute, restart or return to the menu. A stumble, a spent shield or a skateboard save alone does not trigger it. Run `node moments.cjs` after building to capture the 13-second menu-to-catch demonstration. It uses the standalone build and checks that the catch voice plays exactly once.
 
