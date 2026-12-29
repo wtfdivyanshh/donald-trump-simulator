@@ -8,7 +8,7 @@ const fs=require('node:fs'),assert=require('node:assert/strict'),{chromium}=requ
   const errors=[],url='http://localhost/index.html'
   page.on('pageerror',e=>errors.push(e.message))
   page.on('request',r=>{if(/^https?:/.test(r.url())&&r.url()!==url)errors.push(r.url())})
-  const source=fs.readFileSync('main.js','utf8').replaceAll('requestAnimationFrame(loop)','')+`
+  const source=fs.readFileSync('src/main.js','utf8').replaceAll('requestAnimationFrame(loop)','')+`
   import {missions,locker} from './wardrobe.js'
   window.notices=[]
   window.award=(event,n)=>earn(event,n,msg=>notices.push(msg))
@@ -20,7 +20,7 @@ const fs=require('node:fs'),assert=require('node:assert/strict'),{chromium}=requ
    chase.clear();chase.clear();syncMusic()
   }
   `
-  const code=require('esbuild').buildSync({stdin:{contents:source,resolveDir:process.cwd()},bundle:true,write:false}).outputFiles[0].text
+  const code=require('esbuild').buildSync({stdin:{contents:source,resolveDir:'src'},bundle:true,write:false}).outputFiles[0].text
   const html=fs.readFileSync('../Trump-Simulator.html','utf8').replace(/<script>[\s\S]*?<\/script>/,()=>'<script>'+code.replace(/<\/script/gi,'<\\/script')+'</script>')
   await page.route(url,r=>r.fulfill({body:html,contentType:'text/html; charset=utf-8'}))
   await page.addInitScript(()=>{

@@ -5,7 +5,7 @@ const {chromium}=require('playwright'),fs=require('fs'),assert=require('node:ass
  let p=await browser.newPage({viewport:{width:1024,height:640}})
  p.setDefaultTimeout(60000)
  const errors=[];p.on('pageerror',e=>{console.error(e);errors.push(e)})
- const js=require('esbuild').buildSync({stdin:{contents:fs.readFileSync('main.js','utf8')
+ const js=require('esbuild').buildSync({stdin:{contents:fs.readFileSync('src/main.js','utf8')
  .replace('const d=mark','const d=mark;plans.push({d,path,action:r[path+1],r})')
  .replace('while(mark<148)','plans=[];while(mark<148)').replace('if(!gl||','if(!gl||'+(process.env.GPU?'false&&':'')).replace('requestAnimationFrame(loop)\n','\n')+`
 let plans=[]
@@ -31,7 +31,7 @@ window.demo={
  if(flight&&(chase.nearby||chase.warning))throw Error('Skyboard overlaps pursuit')
  if((chase.warning||chase.sprint)&&items.some(a=>a.type==='sky'))throw Error('Contested pickup')
  }return this.step(0)}
-}`,resolveDir:process.cwd()},bundle:true,write:false}).outputFiles[0].text
+}`,resolveDir:'src'},bundle:true,write:false}).outputFiles[0].text
  const html=fs.readFileSync('../Trump-Simulator.html','utf8').replace(/<script>[\s\S]*?<\/script>/,()=>'<script>'+js.replace(/<\/script/gi,'<\\/script')+'</script>')
  await p.setContent(html);await p.evaluate(()=>document.fonts.ready)
  async function snap(name){await p.screenshot({path:'/tmp/'+(process.env.GPU?'gpu':'')+name+'.jpg',quality:90})}

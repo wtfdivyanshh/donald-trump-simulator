@@ -42,7 +42,7 @@ The input tests use Chromium at 390 × 844 and 844 × 390. The offline checks se
 
 Chromium ran offline at 390 × 844 CSS pixels, device scale factor 1, with touch enabled, software rendering and 2× CPU slowdown. Each stretch used the regular game loop, with scripted steering and live animation frame timestamps. Each measurement covers five seconds after three seconds of warm-up. The Star Rush stress case holds the effect active for the entire sample. The other cases use the ordinary game rules.
 
-The low is the fewest frames in any of the five one-second windows. The longest frame interval separately captures shorter hitches. Run `node phone-bench.cjs` in the game folder after building, without another test or encoder competing for CPU.
+The low is the fewest frames in any of the five one-second windows. The longest frame interval separately captures shorter hitches. Run `node tools/phone-bench.cjs` in the game folder after building, without another test or encoder competing for CPU.
 
 | Route | Scene | Average fps | Lowest fps | Longest interval |
 | --- | --- | ---: | ---: | ---: |

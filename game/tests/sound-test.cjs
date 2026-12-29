@@ -5,7 +5,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict')
  const browser=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/chromium',args:['--no-sandbox','--disable-dev-shm-usage']})
  try{
   const page=await browser.newPage()
-  const code=require('esbuild').buildSync({entryPoints:['sound.js'],bundle:true,globalName:'sfx',write:false}).outputFiles[0].text
+  const code=require('esbuild').buildSync({entryPoints:['src/sound.js'],bundle:true,globalName:'sfx',write:false}).outputFiles[0].text
   await page.addScriptTag({content:code})
   const results=await page.evaluate(async()=>{
    const events=['jump','land','slide','impact','shield','catch','escape','horn','pass','metal','board','roll','break','magnet','coin','train-impact','train-shield','train-catch','train-break']

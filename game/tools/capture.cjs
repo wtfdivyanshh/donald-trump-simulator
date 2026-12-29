@@ -13,7 +13,7 @@ const fs=require('fs'),{chromium}=require('playwright'),{spawn}=require('node:ch
  // Preserve every 60 Hz update and render the even ticks at 30 fps.
  // Reserve the full native resolution when capturing on a software GPU.
  const sample=!!process.env.SAMPLES
- let code=fs.readFileSync('main.js','utf8')
+ let code=fs.readFileSync('src/main.js','utf8')
  .replace('const d=mark','const d=mark;plans.push({d,path,action:r[path+1],r})')
  .replace('while(mark<148)','plans=[];while(mark<148)')
  .replace('hud();drawScene()',process.env.CHECK?'return;':sample?'if(!window.snaps.includes(ticks))return;hud();drawScene()':'if(ticks%2)return;hud();drawScene()')
@@ -114,7 +114,7 @@ const fs=require('fs'),{chromium}=require('playwright'),{spawn}=require('node:ch
  }
  `
  if(crashes){
-  const src=fs.readFileSync('crash-take.js','utf8')
+  const src=fs.readFileSync('tools/crash-take.js','utf8')
   code=code.slice(0,code.indexOf(' let plans=[],ticks='))+'let plans=[];'+src+code.slice(code.indexOf(' window.outcome='))
  }
  const clock=`
@@ -141,7 +141,7 @@ const fs=require('fs'),{chromium}=require('playwright'),{spawn}=require('node:ch
   }
  }
  `
- const js=require("esbuild").buildSync({stdin:{contents:code,resolveDir:process.cwd()},bundle:true,write:false}).outputFiles[0].text
+ const js=require("esbuild").buildSync({stdin:{contents:code,resolveDir:'src'},bundle:true,write:false}).outputFiles[0].text
  await page.setContent(fs.readFileSync('../Trump-Simulator.html','utf8').replace(/<script>[\s\S]*?<\/script>/,()=>'<script>'+clock+';'+js.replace(/<\/script/gi,'<\\/script')+'</script>'))
  await page.evaluate(()=>Promise.all([document.fonts.ready,document.getElementById('portrait').decode()]))
  const cdp=await page.context().newCDPSession(page)

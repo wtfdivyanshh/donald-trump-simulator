@@ -26,43 +26,59 @@ Base speed begins at 24 m/s and rises to 38 m/s. A jump on flat ground lasts 0.7
 
 ## Music
 
-The original menu track in `menu.wav` starts after a menu gesture, such as opening Shop. The close chase brings in an eight-second layer from `danger.wav` synchronized to the running track. Both were generated for the game with Sound and prepared as looping 24 kHz mono audio.
+The original menu track in `assets/audio/menu.wav` starts after a menu gesture, such as opening Shop. The close chase brings in an eight-second layer from `assets/audio/danger.wav` synchronized to the running track. Both were generated for the game with Sound and prepared as looping 24 kHz mono audio.
 
-The eight-second loop in `theme.wav` uses audio from the supplied video. The source includes a few effects mixed into the beat. A 100 ms crossfade joins the ends on a 16-beat boundary. The loop starts with the run, ducks on impacts, pauses at the current playback position and fades out at capture. The game embeds the PCM data for offline playback.
+The eight-second loop in `assets/audio/theme.wav` uses audio from the supplied video. The source includes a few effects mixed into the beat. A 100 ms crossfade joins the ends on a 16-beat boundary. The loop starts with the run, ducks on impacts, pauses at the current playback position and fades out at capture. The game embeds the PCM data for offline playback.
 
-To change the music, use a loop you have permission to share. Convert it to mono PCM with `ffmpeg -i your-loop.wav -ar 24000 -ac 1 -c:a pcm_s16le theme.wav`, then rebuild. The 120 BPM pulse in `effects.js` drives the coin glints, warning lights and skateboard trails. If your loop length changes, update the duration and expected offset in `music-test.cjs`.
+To change the music, use a loop you have permission to share. Convert it to mono PCM with `ffmpeg -i your-loop.wav -ar 24000 -ac 1 -c:a pcm_s16le assets/audio/theme.wav`, then rebuild. The 120 BPM pulse in `src/effects.js` drives the coin glints, warning lights and skateboard trails. If your loop length changes, update the duration and expected offset in `tests/music-test.cjs`.
 
 ## Build and test
 
-Use Node.js 22 or newer. In the game folder, run `npm ci` and `npm run build`. The standalone HTML appears in the parent folder. The file index.html in the game folder is a build template.
+Use Node.js 22 or newer. In the game folder, run `npm ci` and `npm run build`. The standalone HTML appears in the parent folder. The file `src/index.html` is a build template.
 
 Use `npm test` to check the mechanics with a controlled clock, including phone and desktop layouts and 5,600-meter runs on both routes. The suite includes both software and WebGL paths, a complete shop transaction test and a dry run of the 60-second recording. Set CHROME to a Chromium executable if it is installed somewhere other than /usr/bin/chromium. Snapshots go to /tmp.
 
-Run `node spec-test.cjs` for 253 checks of route patterns, jumps, saves, timers and chase rules. Run `node controls-test.cjs` to test swipes, keyboard controls, both orientations, reduced motion and saved preferences.
+Run `node tests/spec-test.cjs` for 253 checks of route patterns, jumps, saves, timers and chase rules. Run `node tests/controls-test.cjs` to test swipes, keyboard controls, both orientations, reduced motion and saved preferences.
 
-Run `node touch-test.cjs` to check the packaged HTML with network access disabled and touch input enabled.
+Run `node tests/touch-test.cjs` to check the packaged HTML with network access disabled and touch input enabled.
 
-Run `node music-test.cjs` to check the playback offset after a pause, both audio switches and restart behavior.
+Run `node tests/music-test.cjs` to check the playback offset after a pause, both audio switches and restart behavior.
 
-Use `node sound-test.cjs` to render each action cue separately and check its attack, peak level and duration. Web Audio synthesizes the effects locally, including horn warnings, train passes, coins, metal footsteps, skateboard sounds, jumping, sliding and impacts. A direct train collision uses a short, damped metal thud. The passing sound only plays when a train clears the runner.
+Use `node tests/sound-test.cjs` to render each action cue separately and check its attack, peak level and duration. Web Audio synthesizes the effects locally, including horn warnings, train passes, coins, metal footsteps, skateboard sounds, jumping, sliding and impacts. A direct train collision uses a short, damped metal thud. The passing sound only plays when a train clears the runner.
 
-For a real-time benchmark run `node bench.cjs ../Trump-Simulator.html` from the game folder. The benchmark uses a 960 by 540 headless Chromium viewport and samples animation frame callbacks over about 5.4 seconds. Results depend on hardware and load.
+For a real-time benchmark run `node tools/bench.cjs ../Trump-Simulator.html` from the game folder. The benchmark uses a 960 by 540 headless Chromium viewport and samples animation frame callbacks over about 5.4 seconds. Results depend on hardware and load.
 
 ## Project files
 
-- main.js controls the game clock, input, obstacle placement, boosts, rendering and camera.
-- chase.js follows the player’s route by distance, matches the timing of jumps and slides, and handles the pursuit gap and recovery.
-- music.js controls the embedded menu, running and chase loops.
-- wardrobe.js manages missions, saves and cosmetics. weather.js draws and blends the four sky stages. lighting.js batches city and train windows and lights the background separately from the track.
-- showcase.js draws the menu stage and animates the dancer. reaction.js plays the catch line.
-- models.js and head.js build both articulated runners, vehicles, barriers and collectibles.
-- express.js builds the elevated tracks, lower railway, bridge, station and facades.
-- rail.js builds commuter trains and ramps, generates roof crossings, tracks approaching trains, and resolves contact with each rail surface.
-- course.js and asphalt.js create the rolling landscape and roadway.
-- software.js draws the Three.js scene with a CPU depth buffer when hardware acceleration is unavailable. On accelerated devices Three.js uses WebGL 2 with dynamic shadows.
-- effects.js and sound.js provide glints, lighting effects, leaves, speed streaks and procedural audio.
-- index.html and style.css define menus, HUD and touch layout.
-- build.cjs packages the HTML and includes font and Three.js license notices.
+| Folder | Contents |
+| --- | --- |
+| `src/` | Game code, page template and styles |
+| `src/raster/` | WebAssembly software rasterizer and its C source |
+| `assets/` | Audio and images embedded at build time |
+| `tests/` | Test suites, started by `run-all.cjs` |
+| `tools/` | Build, video capture and benchmarks |
+
+Run every command from the `game` folder.
+
+| Source file | Responsibility |
+| --- | --- |
+| `main.js` | Game clock, input, obstacle placement, boosts, rendering and camera |
+| `chase.js` | Follows the player’s route by distance, matches the timing of jumps and slides, and handles the pursuit gap and recovery |
+| `music.js` | Embedded menu, running and chase loops |
+| `wardrobe.js` | Missions, saves and cosmetics |
+| `weather.js` | Draws and blends the four sky stages |
+| `lighting.js` | Batches city and train windows and lights the background separately from the track |
+| `showcase.js` | Menu stage and dancer animation |
+| `reaction.js` | Plays the catch line |
+| `models.js`, `head.js` | Both articulated runners, vehicles, barriers and collectibles |
+| `express.js` | Elevated tracks, lower railway, bridge, station and facades |
+| `rail.js` | Commuter trains, ramps, roof crossings, approaching trains and contact with each rail surface |
+| `course.js`, `asphalt.js` | Rolling landscape and roadway |
+| `software.js` | Draws the Three.js scene with a CPU depth buffer when hardware acceleration is unavailable. Accelerated devices use WebGL 2 with dynamic shadows |
+| `effects.js`, `sound.js` | Glints, lighting effects, leaves, speed streaks and procedural audio |
+| `index.html`, `style.css` | Menus, HUD and touch layout |
+
+`tools/build.cjs` packages everything into one HTML file and includes the font and Three.js license notices.
 
 The skylines, brick facade and the portrait textures were generated for this project. Only the edited audio from the running-theme clip is included. The project uses Three.js under the MIT license and Anton and Barlow under the SIL Open Font License.
 
@@ -70,16 +86,16 @@ The skylines, brick facade and the portrait textures were generated for this pro
 
 Install Chromium and FFmpeg. Run `npm run capture` for 1920 × 1080, `npm run capture:vertical` for 720 × 1280, or `npm run capture:crashes` for the staged 24-second collision demo. The one-minute recordings use normal-speed excerpts from both routes. Each frame comes from the game at the requested aspect ratio. The recorder samples the 60 Hz clock at 30 fps and renders game audio against the same clock. Output goes into `site/`. Run `npm run preview-video` to refresh the old landscape link.
 
-Use `CHECK=1 node capture.cjs` to verify the input sequence without encoding. Add `CRASHES=1` to check all four special encounters. Run `REPORT=../docs/crash-tests.csv node crash-test.cjs` to export contact results from the production update loop. The harness injects all 25 variants into both environments to exercise both route configurations. Use `node visibility-test.cjs` for actual pixel checks in software and WebGL.
+Use `CHECK=1 node tools/capture.cjs` to verify the input sequence without encoding. Add `CRASHES=1` to check all four special encounters. Run `REPORT=../docs/crash-tests.csv node tests/crash-test.cjs` to export contact results from the production update loop. The harness injects all 25 variants into both environments to exercise both route configurations. Use `node tests/visibility-test.cjs` for actual pixel checks in software and WebGL.
 
 ## Phone performance and controls
 
-Run `node polish-test.cjs` for first-run hints, vibration support and preference storage, animated coin totals, score sharing and both copy fallbacks. The tests intercept platform calls locally. Run `node phone-bench.cjs` separately on an idle machine to measure live frame delivery with 2× CPU throttling. The benchmark keeps Star Rush active during that stress case. See [the audit](../docs/testing.md) for the configuration and measurements.
+Run `node tests/polish-test.cjs` for first-run hints, vibration support and preference storage, animated coin totals, score sharing and both copy fallbacks. The tests intercept platform calls locally. Run `node tools/phone-bench.cjs` separately on an idle machine to measure live frame delivery with 2× CPU throttling. The benchmark keeps Star Rush active during that stress case. See [the audit](../docs/testing.md) for the configuration and measurements.
 
-The standard build embeds the checked-in software rasterizer. WebGL is preferred on hardware, and the JavaScript implementation remains available if WebAssembly is blocked. After editing `raster.c`, rebuild it using Zig 0.13 and then run the standard build.
+The standard build embeds the checked-in software rasterizer. WebGL is preferred on hardware, and the JavaScript implementation remains available if WebAssembly is blocked. After editing `src/raster/raster.c`, rebuild it using Zig 0.13 and then run the standard build.
 
 ```sh
-zig cc -target wasm32-freestanding -O3 -ffast-math -nostdlib -Wl,--no-entry -Wl,--export=render -Wl,--export=wall -Wl,--export=ground -Wl,--export=setup -Wl,--export=__heap_base -Wl,--strip-all -o raster.wasm raster.c
+zig cc -target wasm32-freestanding -O3 -ffast-math -nostdlib -Wl,--no-entry -Wl,--export=render -Wl,--export=wall -Wl,--export=ground -Wl,--export=setup -Wl,--export=__heap_base -Wl,--strip-all -o src/raster/raster.wasm src/raster/raster.c
 npm run build
 ```
 
@@ -87,8 +103,8 @@ npm run build
 
 The title screen renders a separate instance of the runner. The fists alternate, the shoulders turn against the hips, and a two-segment leg solver keeps the feet on the platform. The menu uses a stationary pose when the operating system requests reduced motion. Returning to the main menu resumes the dance.
 
-The catch uses a short speech sample from [Trump saying No on Myinstants](https://www.myinstants.com/en/instant/trump-saying-no-4834/). The uploader's voice attribution is unverified. Four timed repetitions of the word, with a longer final beat, are embedded as mono 24 kHz PCM from four-no.wav. The clip is an edit made for this fictional game. No voice cloning was used. Confirm reuse rights before distributing the third-party sample commercially.
+The catch uses a short speech sample from [Trump saying No on Myinstants](https://www.myinstants.com/en/instant/trump-saying-no-4834/). The uploader's voice attribution is unverified. Four timed repetitions of the word, with a longer final beat, are embedded as mono 24 kHz PCM from `assets/audio/four-no.wav`. The clip is an edit made for this fictional game. No voice cloning was used. Confirm reuse rights before distributing the third-party sample commercially.
 
-The scoreboard plays the original 2.4-second sting in `ending.wav` and counts up earned coins with soft ticks. Menu music comes back at reduced volume. The game plays the reaction once on capture and stops it on mute, restart or return to the menu. A stumble, a spent shield or a skateboard save alone does not trigger it. Run `node moments.cjs` after building to capture the 13-second menu-to-catch demonstration. It uses the standalone build and checks that the catch voice plays exactly once.
+The scoreboard plays the original 2.4-second sting in `assets/audio/ending.wav` and counts up earned coins with soft ticks. Menu music comes back at reduced volume. The game plays the reaction once on capture and stops it on mute, restart or return to the menu. A stumble, a spent shield or a skateboard save alone does not trigger it. Run `node tools/moments.cjs` after building to capture the 13-second menu-to-catch demonstration. It uses the standalone build and checks that the catch voice plays exactly once.
 
-Run `node menu-test.cjs` to verify the dance loop, mute, single catch trigger, return to the menu and replay.
+Run `node tests/menu-test.cjs` to verify the dance loop, mute, single catch trigger, return to the menu and replay.

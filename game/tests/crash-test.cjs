@@ -7,7 +7,7 @@ const fs=require('node:fs'),{chromium}=require('playwright'),assert=require('nod
  const page=await b.newPage({offline:true,viewport:{width:640,height:360}})
  const errors=[]
  page.on('pageerror',e=>errors.push(e.message))
- const src=fs.readFileSync('main.js','utf8').replaceAll('requestAnimationFrame(loop)','')
+ const src=fs.readFileSync('src/main.js','utf8').replaceAll('requestAnimationFrame(loop)','')
   .replace('while(mark<148)row()','mark=Infinity')
   .replace('function render(dt=0){','function render(dt=0){return;')+`
  window.auditContacts=()=>{
@@ -117,7 +117,7 @@ const fs=require('node:fs'),{chromium}=require('playwright'),assert=require('nod
   }
   return report
  }`
- const js=require('esbuild').buildSync({stdin:{contents:src,resolveDir:process.cwd()},bundle:true,write:false}).outputFiles[0].text
+ const js=require('esbuild').buildSync({stdin:{contents:src,resolveDir:'src'},bundle:true,write:false}).outputFiles[0].text
  const html=fs.readFileSync('../Trump-Simulator.html','utf8').replace(/<script>[\s\S]*?<\/script>/,()=>'<script>'+js.replace(/<\/script/gi,'<\\/script')+'</script>')
  await page.setContent(html)
  const rows=await page.evaluate(()=>auditContacts())

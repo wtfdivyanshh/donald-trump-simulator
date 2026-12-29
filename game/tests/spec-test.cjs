@@ -6,7 +6,7 @@ const fs=require('node:fs'),assert=require('node:assert/strict'),{chromium}=requ
  const page=await browser.newPage({viewport:{width:800,height:480},offline:true})
  const errors=[]
  page.on('pageerror',e=>errors.push(e.message))
- const source=fs.readFileSync('main.js','utf8')
+ const source=fs.readFileSync('src/main.js','utf8')
   .replace('const d=mark','const d=mark;plans.push({r,path,d})')
   .replace('requestAnimationFrame(loop)\n','')+ `
  let plans=[]
@@ -214,7 +214,7 @@ const fs=require('node:fs'),assert=require('node:assert/strict'),{chromium}=requ
   return checks
  }
  `
- const code=require('esbuild').buildSync({stdin:{contents:source,resolveDir:process.cwd()},bundle:true,write:false}).outputFiles[0].text
+ const code=require('esbuild').buildSync({stdin:{contents:source,resolveDir:'src'},bundle:true,write:false}).outputFiles[0].text
  const html=fs.readFileSync('../Trump-Simulator.html','utf8').replace(/<script>[\s\S]*?<\/script>/,()=>'<script>'+code.replace(/<\/script/gi,'<\\/script')+'</script>')
  await page.setContent(html)
  await page.evaluate(()=>document.fonts.ready)

@@ -18,6 +18,8 @@ A side bump, missed barrier or sign starts a six-second chase. Another unprotect
 
 Watch for a warning every 500–700 m. Obama sprints for five seconds. Two clean clears end the sprint early. Any unprotected hit during a sprint ends the run.
 
+![A 2,000 m run on Skyline Express](../media/final-run.gif)
+
 ## Power-ups and difficulty
 
 A board absorbs one hit. **40 coins** charge a one-hit shield. The countdown lasts 20 seconds. When it runs out or absorbs a hit, the meter resets to 0/40. During a chase, coins still go into your wallet while the shield meter stays frozen. Clear three obstacles with timed jumps and slides to trigger Star Rush. It smashes barriers and signs only. Stay on a safe path around solid obstacles or use the ramps to reach the roofs.

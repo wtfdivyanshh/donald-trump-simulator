@@ -6,7 +6,7 @@ const fs=require('node:fs'),{chromium}=require('playwright'),assert=require('nod
  try{
  const page=await browser.newPage({viewport:{width:390,height:844},deviceScaleFactor:Number(process.env.DPR||1),isMobile:true,hasTouch:true,offline:true})
  const url='http://localhost/runner'
- const code=fs.readFileSync('main.js','utf8').replace('const d=mark','const d=mark;plans.push({d,path,act:r[path+1]})').replaceAll('requestAnimationFrame(loop)','')+`
+ const code=fs.readFileSync('src/main.js','utf8').replace('const d=mark','const d=mark;plans.push({d,path,act:r[path+1]})').replaceAll('requestAnimationFrame(loop)','')+`
  let plans=[],seed=178
  Math.random=()=>((seed=(Math.imul(1664525,seed)+1013904223)>>>0)/4294967296)
  function drive(){
@@ -53,7 +53,7 @@ const fs=require('node:fs'),{chromium}=require('playwright'),assert=require('nod
   return {avg:+fps.toFixed(1),low:Math.min(...bins),bins,worstMs:+worst.toFixed(1),cpuMs:+(costs.reduce((a,b)=>a+b)/costs.length).toFixed(2),distance:Math.floor(meters),pixels:renderer.domElement.width*renderer.domElement.height}
  }
  `
- const js=require('esbuild').buildSync({stdin:{contents:code,resolveDir:process.cwd()},bundle:true,write:false,minify:true}).outputFiles[0].text
+ const js=require('esbuild').buildSync({stdin:{contents:code,resolveDir:'src'},bundle:true,write:false,minify:true}).outputFiles[0].text
  const html=fs.readFileSync('../Trump-Simulator.html','utf8').replace(/<script>[\s\S]*?<\/script>/,()=>'<script>'+js.replace(/<\/script/gi,'<\\/script')+'</script>')
  await page.route(url,r=>r.fulfill({body:html,contentType:'text/html; charset=utf-8'}))
  await page.goto(url)

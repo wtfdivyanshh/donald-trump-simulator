@@ -8,7 +8,7 @@ const fs=require('node:fs'),assert=require('node:assert/strict'),{chromium}=requ
   const page=await browser.newPage({viewport:{width:640,height:360},offline:true})
   const errors=[]
   page.on('pageerror',err=>errors.push(err.message))
-  const src=fs.readFileSync('main.js','utf8').replaceAll('requestAnimationFrame(loop)','')
+  const src=fs.readFileSync('src/main.js','utf8').replaceAll('requestAnimationFrame(loop)','')
    .replace('if(!gl||','if(!gl||'+(gpu?'false&&':'true||'))+`
    window.visualCheck=(route)=>{
     const ensure=(ok,desc)=>{if(!ok)throw Error(desc)}
@@ -84,7 +84,7 @@ const fs=require('node:fs'),assert=require('node:assert/strict'),{chromium}=requ
     render()
     return {renderer:renderer.software?'software':'WebGL',minPixels:Math.min(...pixels),samples:pixels.length}
    }`
-  const code=require('esbuild').buildSync({stdin:{contents:src,resolveDir:process.cwd()},bundle:true,write:false}).outputFiles[0].text
+  const code=require('esbuild').buildSync({stdin:{contents:src,resolveDir:'src'},bundle:true,write:false}).outputFiles[0].text
   const html=fs.readFileSync('../Trump-Simulator.html','utf8').replace(/<script>[\s\S]*?<\/script>/,()=>'<script>'+code.replace(/<\/script/gi,'<\\/script')+'</script>')
   await page.setContent(html)
   await page.evaluate(()=>document.fonts.ready)
