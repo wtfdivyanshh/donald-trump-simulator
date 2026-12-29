@@ -1,6 +1,6 @@
 # Donald Trump Simulator
 
-[**Watch the full 60-second run**](site/gameplay.mp4?raw=true) · [**Play offline**](#play) · [**Build your own**](#make-your-own-runner)
+[**Play in your browser**](https://wtfdivyanshh.github.io/donald-trump-simulator/) · [**Watch both runs**](https://wtfdivyanshh.github.io/donald-trump-simulator/gameplay.mp4) · [**Play offline**](#play) · [**Build your own**](#make-your-own-runner)
 
 ![Donald Trump Simulator title screen with the dancing runner and the US Capitol](media/title.jpg)
 
@@ -8,9 +8,11 @@ A fictional 3D endless runner built with Three.js. Play as Donald Trump and try 
 
 ## Gameplay
 
-[![Short animated preview of a jump between train roofs. Select to open the full minute.](media/roof-run.gif)](site/gameplay.mp4?raw=true)
+[![Obama closes the gap on Capitol Run. Select to watch both runs with sound.](media/capitol-chase.gif)](https://wtfdivyanshh.github.io/donald-trump-simulator/gameplay.mp4)
 
-**2,327 meters · 783 coins · 60 seconds.** The [full MP4 with sound](site/gameplay.mp4) follows one uninterrupted Skyline Express run. A script sends keyboard inputs to the game on a fixed clock so every frame can be recorded. All collisions, shield saves and scores use the normal game rules.
+**Two runs, two catches, one uncut minute.** In the [gameplay video](site/gameplay.mp4), Obama catches Trump after a missed slide on Capitol Run. The player returns to the menu, switches to Skyline Express and tries the train roofs. Watch the gap meter turn red before the final catch.
+
+The game itself is endless. The recording script sends keyboard and menu inputs on a fixed clock. The game handles movement, protection, scoring and both catches.
 
 ## Play
 
@@ -66,7 +68,7 @@ Your runner will start at 16 meters per second and reach 26 after 1,000 meters. 
 
 ### Record and share
 
-With Chromium and FFmpeg installed, run `npm test` and `npm run capture` from the game directory. Set `CHROME` to your Chromium executable if it lives outside `/usr/bin/chromium`. The capture creates `Gameplay-master.mp4` at the project root. Copy it to `site/gameplay.mp4` to update the preview. The encoder targets about 21 MB for the minute.
+With Chromium and FFmpeg installed, run `npm test` and `npm run capture` from the game directory. Set `CHROME` to your Chromium executable if it lives outside `/usr/bin/chromium`. The capture creates `Gameplay-master.mp4` at the project root. Run `npm run preview-video` in the same game directory to make a smaller copy in `site/gameplay.mp4` for sharing.
 
 For a free Cloudflare Pages address, choose **Workers & Pages → Create application → Pages → Direct Upload** in the Cloudflare dashboard. Choose a unique project name and upload the contents of `site/` with `index.html` at the top level. Cloudflare shows the assigned `pages.dev` URL after deployment. Update the video links and screenshots in your fork before sharing it.
 

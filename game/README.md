@@ -63,9 +63,9 @@ The skylines, brick facade and the portrait textures were generated for this pro
 
 ## One-minute recording
 
-After building, run `node capture.cjs` in the game folder with Chromium and FFmpeg installed. The script writes Gameplay-master.mp4 in the parent folder, replacing any earlier recording with that name. It starts a single game of Skyline Express and drives keyboard inputs using the generated lane plan and roof sections. The game runs on a fixed simulation clock with a seeded random sequence. The software renderer gets a 720 × 1280 capture budget. The game logic, collisions, HUD and scoring are unchanged.
+After building, run `node capture.cjs` in the game folder with Chromium and FFmpeg installed. The script writes Gameplay-master.mp4 in the parent folder, replacing any earlier recording with that name. The player starts on Capitol Run. After Obama catches Trump, the script waits for the reaction and result screen, returns to the title screen and selects Skyline Express for the second run. Near the end of each run, it stops dodging and lets the normal collision rules decide the outcome. The game runs on a fixed simulation clock with a seeded random sequence. The software renderer gets a 720 × 1280 capture budget. The game logic, collisions, HUD and scoring are unchanged.
 
-The script records every other 60 Hz game tick at 30 fps. All 1,800 frames are consecutive. It schedules the theme and in-game effects against the same clock in a Web Audio offline context, then muxes the audio with the original video stream. The recording uses the live game mix with no added overlays, cuts, retiming or menu shots. Set CHECK=1 for a quicker simulation and audio check without video encoding.
+The script records every other 60 Hz game tick at 30 fps. All 1,800 frames are consecutive. It schedules the theme and in-game effects against the same clock in a Web Audio offline context, then muxes the audio with the original video stream. The recording uses the game mix and shows the live menu between attempts. Set `CHECK=1` to verify both catches and their voice cue timings without encoding. Run `npm run preview-video` to compress the finished master for the website.
 
 ## Menu dance and catch reaction
 
