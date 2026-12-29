@@ -1,4 +1,5 @@
 import * as T from 'three'
+import {lowDetail} from './detail.js'
 // Sculpt horizontal cross sections from crown to chin. Each half gets its
 // own orthographic projection and a shared silhouette along the ear line.
 export function portrait(parent,rival=false,menu=false){
@@ -41,6 +42,17 @@ export function portrait(parent,rival=false,menu=false){
   geo.setAttribute('uv',new T.Float32BufferAttribute(uv,2))
   geo.setAttribute('color',new T.Float32BufferAttribute(colors,3))
   geo.setIndex(indices);geo.computeVertexNormals()
+  if(!front&&!menu){
+   // The back of the head covers only a few dozen pixels on small canvases.
+   const coarse=[],stride=2*(n+1)
+   for(let j=0;j<m;j+=2)for(let i=0;i<n;i+=2){
+    const a=j*(n+1)+i,b=a+stride
+    coarse.push(a,b,a+2,b,b+2,a+2)
+   }
+   const back=new T.BufferGeometry()
+   back.attributes=geo.attributes;back.setIndex(coarse)
+   lowDetail.set(geo,back)
+  }
   const o=new T.Mesh(geo,new T.MeshBasicMaterial({map}))
   o.userData.portrait=true;o.userData.front=front;o.castShadow=true;parent.add(o)
  }

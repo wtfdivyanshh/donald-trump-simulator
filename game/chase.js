@@ -7,6 +7,21 @@ const {clamp,smoothstep,lerp}=MathUtils
 export function pursuit(scene){
  const actor=runner(scene,true)
  const trail=[]
+ const surfaces=[]
+ let faded=false,slowPhase=0
+ actor.root.traverse(m=>{
+  if(!m.isMesh||m.material.transparent)return
+  m.material=m.material.clone()
+  m.userData.pursuer=true
+  surfaces.push(m.material)
+ })
+ function fade(on){
+  if(faded===on)return
+  faded=on
+  for(const mat of surfaces){
+   mat.transparent=on;mat.opacity=on?.4:1;mat.needsUpdate=true
+  }
+ }
  const chip=document.getElementById('pursuit'),gap=document.getElementById('gap'),bar=document.querySelector('#lead div')
  let sprint=0,clears=0,next=0,warned=false
  let hold=0
@@ -25,7 +40,7 @@ export function pursuit(scene){
  let returning=false,side,lead,close,phase,offset,previous,opening,presence
  function reset(){
   sprint=clears=0;next=690;warned=false;hold=0
-  returning=false;trail.length=0;lead=2.65;close=0;phase=1.9;side=1;offset=1.04;previous=''
+  fade(false);slowPhase=0;returning=false;trail.length=0;lead=2.65;close=0;phase=1.9;side=1;offset=1.04;previous=''
   opening=1.14;presence=1;actor.root.visible=true
   chip.style.display='none';chip.classList.remove('close')
  }
@@ -37,9 +52,9 @@ export function pursuit(scene){
   sprint=sprint-dt<1e-9?0:sprint-dt
   if(close||sprint)presence=Math.min(1,presence+dt/.42)
   else if(!opening)presence=Math.max(0,presence-dt*(1+boost*.9)/.94)
-  if(x>2.02)side=-1
-  if(x< -2.02)side=1
-  offset=lerp(offset,side*((close||sprint)?.83:1.02),1-Math.exp(-dt*11))
+  // Pick the inside shoulder on entry. Never cross the runner to change sides.
+  if(presence<.025)side=x>0?-1:1
+  offset=side*(sprint?1.22:1.16)
   if(!presence)return
   phase+=dt*(10.64+.183*speed+(sprint?2:close?.95:0))
   lead=lerp(lead,sprint?1.48:close?1.19:2.61,1-Math.exp(-dt*((close||sprint)?6.4:2.5)))
@@ -53,7 +68,7 @@ export function pursuit(scene){
   close=shield?2.8:4.8
   return false
  }
- function draw(time,meters,x,narrow,hit,cameraZ){
+ function draw(time,meters,x,narrow,hit,cameraZ,cameraX,player){
   actor.root.visible=presence>0||!!hit
   if(warned&&!hit){
    // The countdown uses the pursuit meter, so pickups cannot delay it.
@@ -65,7 +80,7 @@ export function pursuit(scene){
    chip.style.display='none';chip.classList.remove('close')
    return
   }
-  const caught=smoothstep(hit,0,.56),turn=smoothstep(time,.48,1.11)
+  const caught=smoothstep(hit,.22,1.05),turn=smoothstep(time,.48,1.11)
   // Run out through the bottom of the frame, reversing the same path
   // on a stumble. The exit follows the lens across different screen sizes.
   const weight=smoothstep(presence,0,1)
@@ -77,11 +92,20 @@ export function pursuit(scene){
   const t=clamp((ahead-a.m)/(b.m-a.m||1),0,1)
   const sample=key=>lerp(a[key],b[key],t)
   const startX=.86+.06*narrow
-  const dx=clamp(sample('x')+offset,-3.5,3.5)
-  actor.root.position.set(lerp(lerp(x+startX,dx,turn),x+.55,caught),sample('lift'),lerp(z,.57,caught))
+  const axis=x+(cameraX-x)*z/cameraZ
+  const raw=sample('x')+offset
+  const dx=axis+side*clamp((raw-axis)*side,1.26,1.5)
+  const blocker=z>0&&turn>.7&&((raw-axis)*side<1.09||Math.abs(sample('x')-x)>.38||z>cameraZ*.54)
+  fade(blocker&&caught<.52)
+  actor.root.position.set(lerp(lerp(x+startX,dx,turn),x+side*1.16,caught),
+   lerp(sample('lift'),player.root.position.y-.12,caught),lerp(z,-.15,caught))
   actor.root.rotation.y=Math.PI*(1-smoothstep(time,.59,1.06))+turn*(.12*offset+sample('tilt')*.07)
   const reach=close?(.67+.24*Math.sin(time*7))*(1-sample('slide')):0
-  actor.pose(phase+hit*5,sample('y')*(1-caught)*weight,sample('slide')*(1-caught),sample('tilt'),false,0,Math.max(reach,caught))
+  actor.pose(phase+slowPhase,sample('y')*(1-caught)*weight,sample('slide')*(1-caught),sample('tilt'),false,0,Math.max(reach,caught))
+  if(hit){
+   actor.settle(side,caught,hit)
+   actor.tag(player.body,side,smoothstep(hit,.61,1.17))
+  }
   if(warned&&!hit)return
   const value=Math.max(0,z*(1-caught))
   const label=sprint&&!hit?'SPRINT '+Math.ceil(sprint)+'s · '+clears+'/2':value.toFixed(1)+' m'
@@ -97,6 +121,6 @@ export function pursuit(scene){
   returning=false
   return true
  }
- return {advance,reset,draw,reward,stumble,escaped,schedule,clear,get warning(){return warned},get sprint(){return sprint},get next(){return next},get nearby(){return !!(close||sprint||presence)},get focus(){return smoothstep(presence,0,1)},
+ return {advance,reset,draw,slow(dt){slowPhase+=dt*15},get side(){return side},get faded(){return faded},get actor(){return actor},reward,stumble,escaped,schedule,clear,get warning(){return warned},get sprint(){return sprint},get next(){return next},get nearby(){return !!(close||sprint||presence)},get focus(){return smoothstep(presence,0,1)},
   get visible(){return actor.root.visible},get danger(){return Math.max(close,sprint)}}
 }

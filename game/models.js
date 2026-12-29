@@ -1,4 +1,5 @@
 import {boards,suits,locker} from './wardrobe.js'
+import {lowDetail} from './detail.js'
 import {portrait} from './head.js'
 import * as T from 'three'
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js'
@@ -27,16 +28,61 @@ export function star(p,c,x,y,z,r){
  const o=mesh(p,g,c,x,y,z);o.scale.setScalar(r);return o
 }
 const flat=new T.MeshPhongMaterial({vertexColors:true,shininess:9,specular:0x0b0b0b})
+// Reuse a low-poly version of rigid props on fill-rate limited phones.
+// The full mesh stays available for WebGL and large software canvases.
+function simple(g){
+ if(g instanceof RoundedBoxGeometry){
+  if(!g.boundingBox)g.computeBoundingBox()
+  const {x:width,y:height,z:depth}=g.boundingBox.getSize(new T.Vector3())
+  return geometry('lowbox'+[width,height,depth],()=>new T.BoxGeometry(width,height,depth))
+ }
+ if(g.type==='DodecahedronGeometry')return geometry('lowLeaf',()=>new T.IcosahedronGeometry(1))
+ if(g.type==='SphereGeometry')return geometry('lowSphere',()=>new T.SphereGeometry(1,6,4))
+ if(g.type==='CylinderGeometry'&&g.parameters.radialSegments>6){
+  const {radiusTop:a,radiusBottom:b}=g.parameters
+  return geometry('lowTube'+[a,b],()=>new T.CylinderGeometry(a,b,1,6))
+ }
+ if(g.type==='ExtrudeGeometry')return geometry('lowStar',()=>new T.ShapeGeometry(g.parameters.shapes))
+ return g
+}
 export function weld(p){
  // Bake rigid multi-part props into a single draw call, keeping local coordinates.
- p.updateWorldMatrix(true,true);const inv=p.matrixWorld.clone().invert(),parts=[]
+ p.updateWorldMatrix(true,true);const inv=p.matrixWorld.clone().invert(),parts=[],lite=[]
  p.traverse(o=>{if(!o.isMesh)return
- const g=o.geometry.index?o.geometry.toNonIndexed():o.geometry.clone()
+ function bake(source){
+ const g=source.index?source.toNonIndexed():source.clone()
  g.applyMatrix4(new T.Matrix4().multiplyMatrices(inv,o.matrixWorld))
  const rgb=new Float32Array(3*g.attributes.position.count),color=o.material.color
  for(let i=0;i<rgb.length;i+=3)color.toArray(rgb,i)
- g.setAttribute('color',new T.BufferAttribute(rgb,3));g.deleteAttribute('uv');parts.push(g)})
- const g=mergeGeometries(parts);p.clear();mesh(p,g,flat,0,0,0);return p
+ g.setAttribute('color',new T.BufferAttribute(rgb,3));g.deleteAttribute('uv');return g
+ }
+ const primary=bake(o.geometry),small=simple(o.geometry)
+ // In the phone mesh, retain the broad faces of thin panels. Their narrow
+ // edges are subpixel at gameplay distances. Keep the full mesh untouched.
+ if(o.geometry===geom.get('box')){
+  const {x,y,z}=o.scale,thin=Math.min(x,y,z)
+  if(thin<.12){
+   const axis=thin===x?0:thin===y?1:2
+   primary.userData.panel=axis
+  }
+ }
+ parts.push(primary)
+ if(o.geometry.type!=='TorusGeometry')lite.push(small===o.geometry?primary:bake(small))
+ })
+ const g=mergeGeometries(parts)
+ if(lite.length&&g.attributes.position.count>900){
+  const simplified=lite.some((a,i)=>a!==parts[i])?mergeGeometries(lite):g
+  const panels=[]
+  let start=0
+  for(const part of lite){
+   const axis=part.userData.panel
+   if(axis!==undefined)panels.push(start,axis)
+   start+=part.attributes.position.count
+  }
+  if(panels.length)lowDetail.set(g,{attributes:simplified.attributes,panels})
+  else if(simplified!==g)lowDetail.set(g,simplified)
+ }
+ p.clear();mesh(p,g,flat,0,0,0);return p
 }
 let shade
 export function shadow(p,w,d,x=0,z=0){
@@ -201,7 +247,38 @@ export function runner(scene,rival=false,menu=false){
    shoe.rotation.set(bend-thigh-(ankle-.167)*3.6,-s*.13,-Math.atan2(dx,dy),'XZY')
   }
  }
- return {root,dance,pose(phase,jump,slide,lean,armor,hit,reach=0,riding=false,flight=0,flying=false){
+ // Settle out of the run and turn the pair toward the camera for the tag.
+ function settle(side,t,clock){
+  const mix=(a,b)=>a+(b-a)*t
+  pivot.position.y=mix(pivot.position.y,1.04+(rival?0:.035*Math.sin(clock*14)))
+  pivot.position.z*=1-t;pivot.rotation.z*=1-t;pivot.rotation.y*=1-t
+  body.rotation.set(mix(body.rotation.x,-.04),body.rotation.y*(1-t),mix(body.rotation.z,side*(rival?-.06:.07)))
+  root.rotation.y=mix(root.rotation.y,side*(Math.PI+(rival?.39:-.24)))
+  head.rotation.y=mix(head.rotation.y,side*(rival?.29:-.34)*Math.sin(4*clock))
+  head.rotation.x=mix(head.rotation.x,.07+.14*Math.cos(clock*9))
+  for(const {s,arm,lower,hip,knee} of limbs){
+   arm.rotation.set(mix(arm.rotation.x,.21),0,mix(arm.rotation.z,s*(rival?.16:.75+.14*Math.sin(clock*13))))
+   lower.rotation.set(mix(lower.rotation.x,rival?.43:1.18),0,0)
+   hip.rotation.x=mix(hip.rotation.x,.24+s*.18)
+   knee.rotation.x=mix(knee.rotation.x,-.44)
+  }
+ }
+ // Solve the elbow in body coordinates. The palm stops at the jacket seam.
+ function tag(target,side,t){
+  const {arm,lower}=limbs.find(l=>l.s===side)
+  const shoulder=body.worldToLocal(target.localToWorld(new T.Vector3(-side*.365,.655,-.065)))
+  const dir=shoulder.sub(arm.position),distance=Math.max(.05,Math.min(.777,dir.length()))
+  dir.normalize()
+  const along=(distance*distance+.373**2-.409**2)/(2*distance)
+  const elbow=new T.Vector3(0,-1,.35)
+  elbow.addScaledVector(dir,-elbow.dot(dir)).normalize().multiplyScalar(Math.sqrt(Math.max(0,.373**2-along**2))).addScaledVector(dir,along)
+  const down=new T.Vector3(0,-1,0),wrist=dir.multiplyScalar(distance).sub(elbow).normalize()
+  const upper=new T.Quaternion().setFromUnitVectors(down,elbow.normalize())
+  arm.quaternion.slerp(upper,t)
+  wrist.applyQuaternion(upper.invert())
+  lower.quaternion.slerp(new T.Quaternion().setFromUnitVectors(down,wrist),t)
+ }
+ return {root,body,dance,settle,tag,pose(phase,jump,slide,lean,armor,hit,reach=0,riding=false,flight=0,flying=false){
   const step=Math.sin(phase),bob=.08*step*step
   pivot.position.set(0,1.02+bob+jump-slide*(.652+bob),-slide*.24)
   body.rotation.x=-.223-.104*jump+slide*1.32;body.rotation.y=step*.216*(1-slide)

@@ -53,7 +53,7 @@ const fs=require('node:fs'),assert=require('node:assert/strict'),{chromium}=requ
   await page.evaluate(()=>award('coin',1))
   assert.deepEqual(await page.evaluate(()=>notices),['MISSION COMPLETE +50'])
   await balance(100)
-  await page.evaluate(()=>nextGoals())
+  await page.evaluate(()=>{wallet.bags=[[1],[1],[1]];nextGoals()})
   assert.deepEqual(await page.evaluate(()=>[wallet.slots,wallet.progress]),[[1,0,0],[0,3,0]])
   await page.evaluate(()=>{award('board',1);award('clear',1);award('distance',3000)})
   await balance(415)
@@ -79,7 +79,7 @@ const fs=require('node:fs'),assert=require('node:assert/strict'),{chromium}=requ
   await page.evaluate(data=>localStorage.setItem('ts-run-locker-v1',JSON.stringify(data)),legacy)
   await page.reload();await balance(327)
   assert.deepEqual(await page.evaluate(()=>wallet),{...legacy,slots:[0,0,8]})
-  await page.evaluate(()=>{nextGoals();award('clear',1);award('distance',60)})
+  await page.evaluate(()=>{wallet.bags=[[2,1],[2,1],[2,1,0]];nextGoals();award('clear',1);award('distance',60)})
   await balance(452)
   assert.deepEqual(await page.evaluate(()=>notices),['MISSION COMPLETE +75','MISSION COMPLETE +50'])
   await page.reload();await balance(452)
@@ -91,6 +91,19 @@ const fs=require('node:fs'),assert=require('node:assert/strict'),{chromium}=requ
   await page.evaluate(()=>{award('distance',1999);award('crash',1)})
   assert.equal(await page.evaluate(()=>wallet.progress[2]),2000)
   assert.equal(await page.evaluate(()=>notices.at(-1)),'MISSION COMPLETE +200')
+  const cycle=await page.evaluate(()=>{
+   delete wallet.bags
+   const ids=[wallet.slots.slice()]
+   for(let n=1;n<8;n++){
+    wallet.progress=wallet.slots.map((id,i)=>goalCatalog[i][id][2])
+    nextGoals();ids.push(wallet.slots.slice())
+   }
+   wallet.progress=wallet.slots.map((id,i)=>goalCatalog[i][id][2]);nextGoals()
+   return [ids,wallet.bags]
+  })
+  for(let i=0;i<3;i++)assert.equal(new Set(cycle[0].map(s=>s[i])).size,8)
+  await page.reload()
+  assert.deepEqual(await page.evaluate(()=>wallet.bags),cycle[1])
   assert.deepEqual(errors,[])
   console.log('Mission rewards, shop, all purchases, saved loadout, repeat sets and chase music passed.')
  }finally{await browser.close()}

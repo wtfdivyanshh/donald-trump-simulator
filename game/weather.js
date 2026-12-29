@@ -38,11 +38,11 @@ export function atmosphere(){
   const key=rail+[night,rain,dawn].map(n=>Math.round(n*80)).join('/')
   if(key!==prev){
    prev=key
-   const filter='brightness('+(1-night*.48+dawn*.13)+') saturate('+(1-.34*rain-.25*dawn-.37*night)+')'
+   const filter='brightness('+(1-night*.48+dawn*.08)+') saturate('+(1-.34*rain-.6*dawn-.37*night)+')'
    sky.parentElement.style.setProperty('--sky-filter',filter);document.getElementById('river').style.filter=filter
    field.style.opacity=night*(1-rain*.93)
    sky.parentElement.style.backgroundColor='color-mix(in srgb,'+(rail?'#162a50':'#37245c')+' '+(night*100)+'%,'+(rail?'#806957':'#8c9ab1')+')'
-   document.getElementById('tint').style.background='linear-gradient(#061248'+hex(night*.79)+',#405d90'+hex(night*.42)+' 35%,transparent 64%),linear-gradient(#8cddff'+hex(dawn*.85)+',#fff2bf'+hex(dawn*.45)+' 30%,transparent 55%)'
+   document.getElementById('tint').style.background='linear-gradient(#061248'+hex(night*.79)+',#405d90'+hex(night*.42)+' 35%,transparent 64%),linear-gradient(#379ffc'+hex(dawn*.96)+',#84d4ff'+hex(dawn*.91)+' 14%,#ffbbd5'+hex(dawn*.78)+' 30%,transparent 48%)'
   }
   return state
  }
@@ -57,7 +57,7 @@ export function finishWeather(g,w,h,time,state,reduced){
   grad.addColorStop(0,state.rail?'#06143856':'#30105c6e');grad.addColorStop(.36,'#0b19461c');grad.addColorStop(.69,'#14255808');grad.addColorStop(1,'#0d1e4d44')
   g.globalAlpha=night;g.fillStyle=grad;g.fillRect(0,0,w,h)
  }
- if(dawn){g.globalAlpha=dawn*.09;g.fillStyle='#ffebbf';g.fillRect(0,0,w,h)}
+ if(dawn){g.globalAlpha=dawn*.028;g.fillStyle='#8bd5ff';g.fillRect(0,0,w,h)}
  if(rain){
   g.globalAlpha=.085*rain;g.fillStyle=state.rail?'#5fd3ff':'#959dfd';g.fillRect(0,0,w,h)
   g.strokeStyle=state.rail?'#ceeeff':'#eee6ff'

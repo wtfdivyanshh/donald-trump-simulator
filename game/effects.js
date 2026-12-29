@@ -40,7 +40,7 @@ export function effects(){
    }
    g.globalAlpha=1;g.globalCompositeOperation='source-over'
   }
-  finishWeather(g,w,h,time,world.weather,reduced)
+  finishWeather(g,w,h,time,hit?{...world.weather,rain:world.weather.rain*.42}:world.weather,reduced)
   const {night,rain}=world.weather
   if(rain){
    // Ground streaks follow the vanishing point and stop at train roofs.
@@ -73,7 +73,7 @@ export function effects(){
   }
   g.globalCompositeOperation='lighter'
   for(const [xx,yy,zz,size,kind] of world.lights||[]){
-   if(zz>2||zz< -55)continue
+   if(zz>2||zz< -55||hit&&zz< -8)continue
    const r=project(xx,yy,zz)
    if(pos.x< -r*size||pos.x>w+r*size)continue
    if(kind==='city'){
@@ -84,7 +84,7 @@ export function effects(){
    g.globalAlpha=yy>0?.52+.28*world.weather.night:.78;flare(yy>0?warm:lamp,pos.x,pos.y,size*r)
   }
   if(world.rail&&!world.night){
-   g.globalAlpha=.24*(1-world.weather.night);flare(warm,cx+w*.179,cy-h*.092,h*.53)
+   g.globalAlpha=.24*(1-world.weather.night)*(1-world.weather.dawn);flare(warm,cx+w*.179,cy-h*.092,h*.53)
   }
 
   for(const a of items){
@@ -171,7 +171,7 @@ export function effects(){
    for(const [x,y,u,v] of [[0,0,w*.11,0],[w,0,w*.89,0],[0,0,0,h*.085],[0,h,0,h*.915]]){
     const grad=g.createLinearGradient(x,y,u,v)
     grad.addColorStop(0,color);grad.addColorStop(.31,color+'61');grad.addColorStop(1,color+'00')
-    g.fillStyle=grad;g.fillRect(0,0,w,h)
+    g.fillStyle=grad;g.fillRect(Math.min(x,u),Math.min(y,v),Math.abs(x-u)||w,Math.abs(y-v)||h)
    }
    g.restore()
   }
@@ -185,5 +185,5 @@ export function effects(){
   }
   g.globalAlpha=1
  }
- return {canvas,draw,resize(w,h){const r=Math.min(1,Math.sqrt(840000/(w*h)));canvas.width=Math.round(r*w);canvas.height=Math.round(r*h)}}
+ return {canvas,draw,resize(w,h,budget){const r=Math.min(1,Math.sqrt(budget/(w*h)));canvas.width=Math.round(r*w);canvas.height=Math.round(r*h)}}
 }

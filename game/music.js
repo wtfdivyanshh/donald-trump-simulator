@@ -50,9 +50,26 @@ export function stopTheme(paused=false){
 }
 
 const layers={},buffers={}
-export function layer(ac,name,enabled){
+let ending
+export function finishMusic(ac,enabled){
+ if(!enabled||!ac||ending)return
+ const src=ac.createBufferSource(),gain=ac.createGain()
+ src.buffer=buffers.finale??=pcmBuffer(ac,'finale')
+ gain.gain.value=.61
+ src.connect(gain).connect(ac.destination)
+ src.start(ac.currentTime)
+ ending=src
+}
+export function stopEnding(){
+ if(ending){ending.stop();ending=null}
+}
+export function layer(ac,name,enabled,quiet=false){
  const old=layers[name]
- if(!!old===!!enabled||!ac)return
+ if(!ac)return
+ if(old&&enabled&&old.quiet!==quiet){
+  old.quiet=quiet;old.gain.gain.setTargetAtTime(quiet?.17:.54,ac.currentTime,.12)
+ }
+ if(!!old===!!enabled)return
  const t=ac.currentTime
  if(old){
   old.gain.gain.cancelScheduledValues(t)
@@ -65,7 +82,7 @@ export function layer(ac,name,enabled){
  src.loop=true
  src.connect(gain).connect(ac.destination)
  gain.gain.setValueAtTime(0,t)
- gain.gain.linearRampToValueAtTime(name==='band'?.54:.57,t+.16)
+ gain.gain.linearRampToValueAtTime(name==='band'?(quiet?.17:.54):.57,t+(quiet?.48:.16))
  src.start(t,name==='band'?0:themeTime(0)%src.buffer.duration)
- layers[name]={src,gain}
+ layers[name]={src,gain,quiet}
 }

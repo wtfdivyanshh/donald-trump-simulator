@@ -158,6 +158,7 @@ export function course(scene,lite){
  const lights=scene.userData.lights=[]
  scene.userData.road=tex
  const sets=[Array.from({length:4},(_,i)=>side(0,i)),Array.from({length:3},(_,i)=>side(1,i)),[side(2,0),side(2,1)]]
+ scene.userData.props=sets.flat()
  const chunks=Array.from({length:lite?6:8},()=>group(scene))
  return meters=>{
   lights.length=0

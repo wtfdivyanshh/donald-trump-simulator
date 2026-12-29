@@ -75,14 +75,17 @@
 <h2 id="heading"></h2><div class="scores"><div>Distance<strong id="result"></strong></div><div>Coins earned<strong id="total"></strong></div><div>Best<strong id="best"></strong></div></div>
 <div id="newBest" hidden>NEW BEST!</div><div class="brief"><h3>Missions <span id="completed"></span></h3><div id="resultTasks"></div></div>
 <p id="tip"></p>
-<button id="again" class="primary"></button><button id="back">Main menu</button></div>
+<button id="again" class="primary"></button>
+<div id="endActions"><button id="share"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11l7-5m-7 7 7 5"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/></svg>Share score</button><button id="back">Main menu</button></div>
+<div id="shareStatus" role="status"></div><input id="scoreCopy" aria-label="Copy this score" readonly hidden></div>
 </section>
 <nav>
 <button id="sound" aria-label="Mute sound" class="round"><svg viewBox="0 0 24 24"><use href="#volume"/></svg></button>
 <button id="music" aria-label="Running music" aria-pressed="true" class="round"><svg viewBox="0 0 24 24"><path d="M9 17V6L20 3V14M9 9L20 6"/><g stroke="none" fill="currentColor"><ellipse cx="6" cy="17.5" rx="4" ry="3"/><ellipse cx="17" cy="14.5" rx="4" ry="3"/></g><path id="slash" d="M3 3L21 21"/></svg></button>
-<button id="full" aria-label="Full screen" class="round"><svg viewBox="0 0 24 24"><use href="#expand"/></svg></button>
+<button id="vibration" aria-label="Vibration" aria-pressed="true" class="round" hidden><svg viewBox="0 0 24 24"><rect x="7" y="4" width="10" height="16" rx="2"/><path d="M3 8v8m18-8v8M0 10v4m24-4v4"/><path class="off" d="M3 3l18 18" stroke="#ff6874"/></svg></button>
+<button id="full"  aria-label="Full screen" class="round"><svg viewBox="0 0 24 24"><use href="#expand"/></svg></button>
 <button id="pause" aria-label="Pause" class="round"><svg viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M5 4h5v16H5zm9 0h5v16h-5z"/></svg></button>
 </nav>
-<span hidden id="band">MENU_PCM</span><span hidden id="drums">CHASE_PCM</span><span hidden id="theme">THEME_PCM</span>
+<span hidden id="raster">RASTER_BINARY</span><span hidden id="finale">END_PCM</span><span hidden id="band">MENU_PCM</span><span hidden id="drums">CHASE_PCM</span><span hidden id="theme">THEME_PCM</span>
 <span hidden id="reaction">VOICE_PCM</span>
 <script>/*GAME*/</script><!--LICENSES--></body></html>

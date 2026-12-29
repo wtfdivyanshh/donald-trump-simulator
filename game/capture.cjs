@@ -1,5 +1,4 @@
-// Two real-time 30-second excerpts. Play the lead-in with sound disabled,
-// then resume for each clip. No distance, scoring or collision overrides.
+// One continuous run from first Play through the results and music.
 const fs=require('fs'),{chromium}=require('playwright'),{spawn}=require('node:child_process'),{once}=require('node:events'),assert=require('node:assert/strict')
 ;(async()=>{
  const browser=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/chromium',args:['--no-sandbox','--disable-dev-shm-usage','--disable-background-timer-throttling']})
@@ -18,22 +17,10 @@ const fs=require('fs'),{chromium}=require('playwright'),{spawn}=require('node:ch
  .replaceAll('requestAnimationFrame(loop)\n','')+`
  let plans=[],ticks=0,runStart=0
  const events={}
- function begin(route,lead){
-  if(mode==='run'){$('pause').click();$('back').click()}
-  $('sound').click();$(route).click();$('start').click()
-  runStart=ticks
-  for(let i=0;i<lead*60;i++){
-   drive();update(1/120);update(1/120)
-   if(hit)throw Error('Caught in '+route+' lead-in at '+meters+'m')
-  }
-  $('pause').click();$('sound').click();$('again').click()
-  last=ticks*1000/60
-  console.log(route,'clip begins',meters)
- }
  window.go=()=>{
   let seed=${Number(process.env.SEED||20260815)}
   Math.random=()=>((seed=(Math.imul(1664525,seed)+1013904223)>>>0)/4294967296)
-  begin('street',8)
+  $('rail').click();$('start').click();last=0
   return ac instanceof OfflineAudioContext
  }
  function press(key){window.dispatchEvent(new KeyboardEvent('keydown',{key}))}
@@ -42,8 +29,8 @@ const fs=require('fs'),{chromium}=require('playwright'),{spawn}=require('node:ch
   const section=line.upcoming
   const next=plans.find(a=>a.d>=meters-2.4)
   const steer=goal=>{if(lane!==goal)press(goal<lane?'ArrowLeft':'ArrowRight')}
-  if(rail&&elapsed>=${Number(process.env.MISS||18)}){steer(0);return}
-  if(!board&&!reload&&meters>112&&(!rail||section&&section.d-meters<17&&meters<2350))press('b')
+  if(rail&&elapsed>=${Number(process.env.MISS||48)}){steer(${Number(process.env.FINISH||1)});return}
+  if(!board&&!reload&&meters>112&&(!rail||section&&section.d-meters<17&&meters<1250))press('b')
   if(flight){steer(0);return}
   const pickup=items.find(a=>a.type==='sky'&&a.d>meters&&a.d-meters<13)
   if(pickup){steer(pickup.l);return}
@@ -67,7 +54,7 @@ const fs=require('fs'),{chromium}=require('playwright'),{spawn}=require('node:ch
  window.frame=()=>{
   for(let j=0;j<2;j++){
    window.soundTime=ticks/60
-   if(ticks===1800)begin('rail',${Number(process.env.LEAD||74)})
+
    if(mode==='run'&&!hit)drive()
    loop(++ticks*1000/60)
    window.ticksShown=ticks
@@ -75,18 +62,20 @@ const fs=require('fs'),{chromium}=require('playwright'),{spawn}=require('node:ch
    if(!rail&&hit)throw Error('Capitol caught at '+meters)
    if(flight&&(chase.nearby||chase.warning))throw Error('Pursuit during flight')
    function mark(key){if(!events[key]){events[key]=ticks/60;console.log(key,ticks/60,meters)}}
-   if(!rail&&chase.sprint)mark('sprint')
-   if(!rail&&chase.warning)mark('warning')
-   if(!rail&&flight)mark('skyboard')
-   if(!rail&&scene.userData.weather.night>.9)mark('night')
-   if(rail&&scene.userData.weather.dawn>.9)mark('morning')
+   if(chase.sprint)mark('sprint')
+   if(chase.warning)mark('warning')
+   if(flight)mark('skyboard')
+   if(scene.userData.weather.night>.9)mark('night')
+   if(scene.userData.weather.rain>.78)mark('rain')
+   if(hintIndex)mark('hint'+hintIndex)
+   if(mode==='end'&&resultsTime>=2.4)mark('music')
    if(rail&&$('toast').textContent.includes('MISSION COMPLETE'))mark('mission')
    if(rail&&hit)mark('caught')
    if(rail&&mode==='end')mark('results')
   }
   for(const anim of document.getAnimations()){
    anim.pause()
-   anim.currentTime=anim.effect.target===$('toast')?(1.13-toastClock)*1000:ticks*1000/60
+   anim.currentTime=anim.effect.target===$('toast')?anim.effect.getTiming().duration-toastClock*1000:ticks*1000/60
   }
   return [ticks,meters,coins,flight,mode,chase.sprint]
  }
@@ -100,7 +89,7 @@ const fs=require('fs'),{chromium}=require('playwright'),{spawn}=require('node:ch
  `
  const clock=`
  window.soundTime=0
- window.ticksShown=0;window.snaps=[2,250,530,800,1070,1100,1200,1270,1330,1420,1500,1630,1780,1802,2028,2040,2130,2160,2360,2520,2660,2750,2900,3040,3240,3440,3598]
+ window.ticksShown=0;window.snaps=[20,64,118,220,304,480,910,1230,1760,1810,1900,2100,2480,2720,2840,2990,3040,3080,3120,3160,3200,3240,3260,3280,3304,3320,3340,3360,3390,3500,3598]
  window.menuFrames=[]
  window.voices=[]
  window.requestAnimationFrame=f=>window.menuFrames.push(f)
@@ -129,7 +118,7 @@ const fs=require('fs'),{chromium}=require('playwright'),{spawn}=require('node:ch
  assert(await page.evaluate(()=>window.go()))
  function verifySession(outcome){
   console.log(outcome)
-  for(const key of ['warning','sprint','night','morning','mission','caught','results'])assert(outcome.events[key],key+' missing')
+  for(const key of ['hint1','hint2','hint3','hint4','warning','sprint','rain','caught','results','music'])assert(outcome.events[key],key+' missing')
  }
  if(sample){
   for(const t of await page.evaluate(()=>window.snaps)){
@@ -174,6 +163,6 @@ const fs=require('fs'),{chromium}=require('playwright'),{spawn}=require('node:ch
  }
  const mix=spawn('ffmpeg',['-loglevel','error','-y','-i',base+'/run.mp4','-f','f32le','-ar','48000','-ac','1','-i',base+'/run.f32','-c:v','copy','-c:a','aac','-b:a','128k','-metadata','title=Donald Trump Simulator','-movflags','+faststart','../Gameplay-master.mp4'],{stdio:'inherit'})
  assert.equal((await once(mix,'close'))[0],0)
- console.log('Finished two 900-frame gameplay clips and 60 seconds of game audio.')
+ console.log('Finished 1,800 consecutive gameplay frames and 60 seconds of game audio.')
  }finally{await browser.close()}
 })()

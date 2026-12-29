@@ -42,6 +42,9 @@ function load(){
   const data=JSON.parse(localStorage.getItem(key))
   if(data&&Array.isArray(data.owned)&&Number.isSafeInteger(data.bank)&&boards[data.board]&&suits[data.suit]){
    const slots=data.slots||[0,0,8]
+   if(Array.isArray(data.bags)&&data.bags.length===3&&data.bags.every(b=>
+    Array.isArray(b)&&new Set(b).size===b.length&&b.every(n=>Number.isInteger(n)&&n>=0&&n<8)))
+    fresh.bags=data.bags
    fresh.bank=data.bank;fresh.board=data.board;fresh.suit=data.suit;fresh.owned=data.owned
    for(let i=0;i<3;i++){
     if(missions[i][slots[i]])fresh.slots[i]=slots[i]
@@ -77,12 +80,26 @@ export function earn(event,count,toast){
  if(gain){locker.bank+=gain;runStats.earned+=gain}
  if(changed||gain)save()
 }
+// A shuffled bag per tier uses each mission once before another round.
+function drawGoal(i){
+ const current=locker.slots[i]
+ const bags=locker.bags??=[[],[],[]]
+ let bag=bags[i]
+ if(!Array.isArray(bag)||!bag.length){
+  bag=bags[i]=missions[i].slice(0,8).map((_,j)=>j).filter(j=>j!==current)
+  for(let j=bag.length-1;j>0;j--){
+   const k=Math.floor(Math.random()*(j+1))
+   ;[bag[j],bag[k]]=[bag[k],bag[j]]
+  }
+ }
+ return bag.pop()
+}
 export function nextSet(){
  runStats.earned=runStats.completed=0
  for(let i=0;i<3;i++){
   const [,,goal,,single]=active(i)
   if(locker.progress[i]>=goal){
-   locker.slots[i]=locker.slots[i]>=7?0:locker.slots[i]+1
+   locker.slots[i]=drawGoal(i)
    locker.progress[i]=0
   }else if(single)locker.progress[i]=0
  }

@@ -7,7 +7,7 @@ const {chromium}=require('playwright'),fs=require('fs'),assert=require('node:ass
   const errors=[]
   page.on('pageerror',e=>errors.push(e.message))
   const test=`<script>
-   let ms=0,started=0,stopped=0,loops=0
+   window.stings=0;let ms=0,started=0,stopped=0,loops=0
    const queue=[]
    window.requestAnimationFrame=f=>queue.push(f)
    Object.defineProperty(performance,'now',{value:()=>ms})
@@ -15,7 +15,8 @@ const {chromium}=require('playwright'),fs=require('fs'),assert=require('node:ass
     const proto=AudioBufferSourceNode.prototype
     proto[action]=new Proxy(proto[action],{apply(f,obj,args){
      if(obj.loop)loops+=action==='start'?1:-1
-     if(!obj.loop&&obj.buffer?.sampleRate===24000&&obj.buffer.duration>1.4){
+     if(action==='start'&&!obj.loop&&obj.buffer?.sampleRate===24000&&obj.buffer.duration>2)stings++
+     if(!obj.loop&&obj.buffer?.sampleRate===24000&&obj.buffer.duration>1.4&&obj.buffer.duration<2){
       if(action==='start')started++
       else stopped++
      }
@@ -53,6 +54,8 @@ const {chromium}=require('playwright'),fs=require('fs'),assert=require('node:ass
   await page.click('#sound')
   assert(await dance())
   assert.deepEqual(await run(),['end',1,0,0])
+  assert.equal(await page.evaluate(()=>stings),1)
+  assert.deepEqual(await page.evaluate(()=>{for(let i=0;i<24;i++)step();return step()}),['end',1,0,1])
   await page.click('#again')
   assert.deepEqual(await page.evaluate(()=>step()),['run',1,1,1])
   assert.deepEqual(errors,[])

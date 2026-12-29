@@ -16,9 +16,9 @@ Open Trump-Simulator.html in a current browser. The artwork, fonts, sound effect
 - A clean stretch gives you the lead again. Coins and successful jumps or slides shorten the recovery time. Star Rush clears ordinary danger. Periodic sprints have their own clock.
 - Grab the red magnet at 50 m and along later coin trails. It pulls in coins from all lanes for eight seconds. The timer above the board button shows how much time remains.
 - Use the music note on the title or pause screen to control the track separately. The speaker mutes all sound.
-- Collect 40 coins while clear of Obama for a one-hit shield. All pickups count toward the wallet. The smaller, faint bubble flashes when it charges and when it breaks.
+- Collect 40 coins while clear of Obama for a one-hit shield that expires after 20 seconds. All pickups count toward the wallet. The smaller, faint bubble flashes when it charges and when it breaks.
 - Grab the glowing Skyboard near 600 m for seven seconds of flight. Steer through coins, then let the automatic approach choose a lane. Flight freezes the skateboard, recharge and magnet timers. Touchdown starts 1.5 seconds of protection.
-- Both routes are endless. Complete the three optional missions in Shop to earn bonus coins for boards and suits. There are 24 missions. Each completed slot rotates independently on the next run. The three goals also appear on the title, pause and results screens.
+- Both routes are endless. Complete the three optional missions in Shop to earn bonus coins for boards and suits. There are 24 missions. Each completed slot draws from a saved shuffle of the other missions in its tier on the next run. The three goals also appear on the title, pause and results screens.
 - Watch for the car or train direction warning on either route. The opposite outside lane stays clear while a train moves into the center. Jump the red fence and slide under the blue gate.
 - Fill the three chevrons by clearing barriers or signs with jumps and slides. Star Rush lasts 3.2 seconds, adds up to 34% speed, pulls in coins and smashes obstacles. A shield hit resets the chevrons.
 
@@ -38,7 +38,7 @@ Use Node.js 22 or newer. In the game folder, run `npm ci` and `npm run build`. T
 
 Use `npm test` to check the mechanics with a controlled clock, including phone and desktop layouts and 5,600-meter runs on both routes. The suite includes both software and WebGL paths, a complete shop transaction test and a dry run of the 60-second recording. Set CHROME to a Chromium executable if it is installed somewhere other than /usr/bin/chromium. Snapshots go to /tmp.
 
-Run `node spec-test.cjs` for 209 checks of route patterns, jumps, saves, timers and chase rules. Run `node controls-test.cjs` to test swipes, keyboard controls, both orientations, reduced motion and saved preferences.
+Run `node spec-test.cjs` for 251 checks of route patterns, jumps, saves, timers and chase rules. Run `node controls-test.cjs` to test swipes, keyboard controls, both orientations, reduced motion and saved preferences.
 
 Run `node touch-test.cjs` to check the packaged HTML with network access disabled and touch input enabled.
 
@@ -68,9 +68,20 @@ The skylines, brick facade and the portrait textures were generated for this pro
 
 ## One-minute recording
 
-After building, run `node capture.cjs` in the game folder with Chromium and FFmpeg installed. The script writes Gameplay-master.mp4 in the parent folder, replacing any earlier recording with that name. The recorder uses one 30-second excerpt per route, with a cut at 30 seconds. The input script plays through the first eight seconds of Capitol Run and the first 74 seconds of Skyline Express before recording each excerpt. It uses the game's own pause, music and route controls. Distances, scores, pickups, collisions and mission rewards come from play. It stops dodging late in the second run to show a catch.
+After building, run `node capture.cjs` in the game folder with Chromium and FFmpeg installed. The script writes Gameplay-master.mp4 in the parent folder, replacing any earlier recording with that name. The recorder plays one continuous Skyline Express run from Play through the results. Scripted inputs steer and jump until late in the run. All scores, pickups and collisions come from play.
 
-Every second contains 30 frames from the game's 60 Hz clock, with 900 frames per route. The game audio renders against the same clock in a Web Audio offline context. Set `CHECK=1` to verify both halves without encoding. Run `npm run preview-video` to compress the master for the website.
+Every second contains 30 frames from the game's 60 Hz clock. The game audio renders against the same clock in a Web Audio offline context. Set `CHECK=1` to verify the sequence without encoding. Run `npm run preview-video` to compress the master for the website.
+
+## Phone performance and controls
+
+Run `node polish-test.cjs` for first-run hints, vibration support and preference storage, animated coin totals, score sharing and both copy fallbacks. The tests intercept platform calls locally. Run `node phone-bench.cjs` separately on an idle machine to measure live frame delivery with 2× CPU throttling. The benchmark keeps Star Rush active during that stress case. See [the audit](../SPEC-CHECK.md) for the configuration and measurements.
+
+The standard build embeds the checked-in software rasterizer. WebGL is preferred on hardware, and the JavaScript implementation remains available if WebAssembly is blocked. After editing `raster.c`, rebuild it using Zig 0.13 and then run the standard build.
+
+```sh
+zig cc -target wasm32-freestanding -O3 -ffast-math -nostdlib -Wl,--no-entry -Wl,--export=render -Wl,--export=wall -Wl,--export=ground -Wl,--export=setup -Wl,--export=__heap_base -Wl,--strip-all -o raster.wasm raster.c
+npm run build
+```
 
 ## Menu dance and catch reaction
 
@@ -78,6 +89,6 @@ The title screen renders a separate instance of the runner. The fists alternate,
 
 The catch uses a short speech sample from [Trump saying No on Myinstants](https://www.myinstants.com/en/instant/trump-saying-no-4834/) ([audio source](https://www.myinstants.com/media/sounds/no-trump.mp3)). The uploader's voice attribution is unverified. Four timed repetitions of the word, with a longer final beat, are embedded as mono 24 kHz PCM from four-no.wav. The clip is an edit made for this fictional game. No voice cloning was used. Confirm reuse rights before distributing the third-party sample commercially.
 
-The game plays the reaction once on capture and stops it on mute, restart or return to the menu. A stumble, a spent shield or a skateboard save alone does not trigger it. Run `node moments.cjs` after building to capture the 13-second menu-to-catch demonstration. It uses the standalone build and checks that the catch voice plays exactly once.
+The scoreboard plays the original 2.4-second sting in `ending.wav` and counts up earned coins with soft ticks. Menu music comes back at reduced volume. The game plays the reaction once on capture and stops it on mute, restart or return to the menu. A stumble, a spent shield or a skateboard save alone does not trigger it. Run `node moments.cjs` after building to capture the 13-second menu-to-catch demonstration. It uses the standalone build and checks that the catch voice plays exactly once.
 
 Run `node menu-test.cjs` to verify the dance loop, mute, single catch trigger, return to the menu and replay.

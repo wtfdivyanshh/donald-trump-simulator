@@ -85,7 +85,7 @@ const fs=require('node:fs'),assert=require('node:assert/strict'),{chromium}=requ
   chase.reward(.055);chase.reward(.79);check(near(chase.danger,3.955),'coin and obstacle reductions')
   advance(98);impact('slide')
   check(hit>0,'second unprotected hit')
-  advance(120);check(mode==='end'&&$('tip').textContent==='Slide under the blue signs.','catch card')
+  advance(240);check(mode==='end'&&$('tip').textContent==='Slide under the blue signs.','catch card')
   clearRoad();advance(270);impact('jump')
   add('coin',0,meters,1.1);advance(1)
   check(coins===1&&!stacks&&chase.danger,'no charge after stumble')
@@ -117,6 +117,39 @@ const fs=require('node:fs'),assert=require('node:assert/strict'),{chromium}=requ
   check(!flight&&!height&&lane!==0&&near(inv,1.5),'7 s flight and safe touchdown')
   advance(179);impact('jump');check(!chase.danger,'landing still protected')
   advance(1);impact('jump');check(chase.danger>0,'landing protection expires at 1.5 s')
+  clearRoad();toast('MISSION COMPLETE +50')
+  const badge=$('toast')
+  check(badge.classList.contains('reward')&&getComputedStyle(badge).display!=='none','mission badge appears')
+  advance(136)
+  const style=getComputedStyle(badge)
+  check(!badge.textContent&&!badge.className&&!badge.getAnimations().length&&style.display==='none'&&style.backgroundImage==='none'&&!badge.getClientRects().length,'empty mission badge has no background or box')
+  clearRoad();advance(270)
+  for(let i=0;i<40;i++)add('coin',0,meters,1.1)
+  advance(1);render()
+  check(shieldTime===20&&$('shieldCount').textContent==='READY · 20s','20 second shield charged')
+  advance(2399);render()
+  check(stacks===40&&$('shieldCount').textContent==='READY · 1s','shield final second')
+  advance(1);render()
+  check(!stacks&&!shieldTime&&$('shieldCount').textContent==='0/40','shield expires and returns to zero')
+  clearRoad();advance(270);impact('jump');advance(105);input('right')
+  let faded=false
+  const side=chase.side
+  for(let k=0;k<22;k+=2){
+   advance(2);render()
+   const p=chase.actor.root.position,c=camera.position
+   check(side*(p.x-x-(c.x-x)*p.z/c.z)>1.19,'clear camera lane '+k)
+   faded||=chase.faded
+  }
+  check(faded,'lane change fade')
+  add('magnet',0,meters+23);add('coin',1,meters+3)
+  const startPhase=phase
+  impact('slide')
+  check(hit&&!items.length,'catch clears nearby coins and powers')
+  advance(60);render()
+  check(near(phase-startPhase,14*.5*.21),'half second of slow motion')
+  advance(93);render()
+  check(chase.visible&&!chase.faded&&Math.abs(chase.actor.root.position.x-x)>1,'both actors visible during shoulder tag')
+  advance(90);check(mode==='end','catch reaches scoreboard')
   clearRoad();toast('ONE');toast('TWO');toast('THREE');rush=3.2;render()
   check($('toast').textContent==='ONE'&&messages.length===2&&$('toast').getAnimations().length===1,'single active toast')
   check($('rush').getBoundingClientRect().bottom<$('toast').getBoundingClientRect().top,'Star Rush clearance')
@@ -171,7 +204,7 @@ const fs=require('node:fs'),assert=require('node:assert/strict'),{chromium}=requ
   }
   clearRoad();advance(270);runBest=0;pause()
   check($('newBest').hidden&&$('resultTasks').children.length===3,'pause missions without record banner')
-  resume();panel(false)
+  resume();panel(false);scoreTick(1.5)
   check(!$('newBest').hidden&&$('total').textContent===String(runStats.earned)&&$('completed').textContent===runStats.completed+'/3 completed','record and earnings summary')
   clearRoad();panel(false);check($('newBest').hidden,'no false record')
   clearRoad();advance(2517);render()

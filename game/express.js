@@ -241,7 +241,7 @@ export function express(scene){
  const chunks=Array.from({length:5},()=>group(scene))
  const car=coach(),trains=sides.map(s=>Array.from({length:4},()=>{const p=car.clone();p.position.x=6.34*s;scene.add(p);return p}))
  const walls=[],lights=[]
- scene.userData={road:tex,walls,lights,roofs:[],rail:true}
+ scene.userData={road:tex,walls,lights,roofs:[],rail:true,props:[...zones.flat(),car]}
  scene.fog=new T.FogExp2(0xffdcae,.0148)
  return meters=>{
   const base=Math.floor((meters+16)/32)

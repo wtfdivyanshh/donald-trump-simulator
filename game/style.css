@@ -212,3 +212,19 @@ h2{font:400 12cqw/1.1 Display;margin:2cqw 0 6cqw;transform:rotate(-3deg);text-sh
 .task progress::-webkit-progress-value{background:#63edce}
 .task progress::-moz-progress-bar{background:#63edce}
 @media(max-height:500px) and (orientation:landscape){#toast.alert,#toast.reward{top:19%}}
+
+/* A toast can be cancelled between animation frames or while paused. */
+#toast:empty{display:none;background:none;box-shadow:none;border:0;padding:0}
+#toast.hint{color:white;background:#071e49ed;border:2px solid #83edff;border-radius:.7em;padding:.35em .68em;box-shadow:0 .12em #001435aa;font-size:clamp(18px,4.6vmin,35px);top:max(19%,112px)}
+#shieldCount{white-space:nowrap}
+#vibration[hidden],[data-view=run] #vibration,#vibration[aria-pressed=true] .off{display:none}
+#vibration[aria-pressed=true]{color:#8bf4ff}
+#endActions{display:flex;justify-content:center;align-items:center;gap:6cqw;margin:3cqw auto 4cqw}
+#endActions #back{margin:0}
+#share{display:flex;align-items:center;gap:.42em;border:1px solid #72d3ff;padding:.44em .76em;background:#123a73;border-radius:2em;font-size:4cqw}
+#share svg{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2.25}
+#shareStatus:not(:empty){font-size:3.5cqw;color:#ffe17c;margin-bottom:2cqw}
+#scoreCopy{width:92%;margin:auto auto 4cqw;user-select:text;-webkit-user-select:text}
+[data-view=paused] #share{display:none}
+@media(max-height:550px) and (orientation:landscape){#endActions{grid-column:2;margin:auto;gap:2cqw}#share{font-size:2.2cqw}}
+@media(max-width:400px){body:not([data-view=run]) .round{width:36px}nav{gap:3px}}

@@ -1,7 +1,7 @@
 // Keep the real-time touch test separate from the fixed-clock simulations.
 const {spawnSync}=require('node:child_process')
 const suites=[
- ['spec-test'],['controls-test'],['shop-test'],['menu-test'],['music-test'],['sound-test'],
+ ['spec-test'],['controls-test'],['shop-test'],['menu-test'],['polish-test'],['music-test'],['sound-test'],
  ['smoke',{GPU:''}],['smoke',{GPU:'1'}],['capture',{CHECK:'1',SAMPLES:''}],['touch-test']
 ]
 let failures=0

@@ -168,5 +168,13 @@ export function railway(scene,add,cue){
   }
   for(const t of trains)if(!t.start)for(const s of sides)list.push([t.root.position.x+s*.807+Math.sin(t.root.rotation.y)*9,.81,t.root.position.z,1.07])
  }
- return {train,section,advance,lights,reset,reserve,get warning(){return warning},get latest(){return sections.at(-1)},get upcoming(){return sections[0]}}
+ function clearView(m){
+  trains=trains.filter(t=>{
+   const z=(m-t.d)*(1+t.drive)
+   if(z>=-4&&z<t.length+4&&!t.start){scene.remove(t.root);return false}
+   return true
+  })
+  warning=''
+ }
+ return {props:[...models,slope],train,section,advance,lights,reset,reserve,clearView,get warning(){return warning},get latest(){return sections.at(-1)},get upcoming(){return sections[0]}}
 }

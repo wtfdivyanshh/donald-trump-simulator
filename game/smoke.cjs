@@ -19,7 +19,7 @@ window.demo={
  bot(m){let n=0;while(mode==='run'&&meters<m&&n++<60000){
  const section=line.upcoming
  const next=plans.find(a=>a.d>=meters-2.4)
- if(flight){input(lane<0?'right':lane>0?'left':null)}else if(section&&section.d-meters<17){
+ if(flight){input(lane<0?'right':lane>0?'left':null)}else if(section&&section.d-meters<12.5){
   lane=section.l
   const gap=section.center-meters
   if(section.gap&&gap>0&&gap<speed*.41&&!air)input('jump')

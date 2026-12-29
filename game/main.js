@@ -1,7 +1,7 @@
 import {initShop,earn,nextSet,outfit,missionPanel,runStats} from './wardrobe.js'
 import {illuminate} from './lighting.js'
 import {atmosphere} from './weather.js'
-import {layer,playTheme,stopTheme,duckTheme,themeTime} from './music.js'
+import {finishMusic,stopEnding,layer,playTheme,stopTheme,duckTheme,themeTime} from './music.js'
 import {caught,stopReaction} from './reaction.js'
 import {showcase} from './showcase.js'
 import {railway} from './rail.js'
@@ -17,11 +17,42 @@ import {course} from './course.js'
 const $=id=>document.getElementById(id)
 const get=(key)=>{try{return +localStorage.getItem('ts-run-'+key)||0}catch{return 0}}
 const save=(key,val)=>{try{localStorage.setItem('ts-run-'+key,val)}catch{}}
+const gameURL='https://wtfdivyanshh.github.io/donald-trump-simulator/'
+const vibrate=$('vibration')
+let haptics=!get('noBuzz')
+function buzz(ms){
+ if(!vibrate.hidden&&haptics&&!document.hidden){try{navigator.vibrate(ms)}catch{}}
+}
+function vibrationLabel(){
+ vibrate.setAttribute('aria-pressed',haptics)
+ vibrate.title=haptics?'Turn off vibration':'Turn on vibration'
+}
+vibrate.hidden=typeof navigator.vibrate!=='function'||!matchMedia('(pointer:coarse)').matches
+vibrationLabel()
+vibrate.onclick=()=>{
+ haptics=!haptics;save('noBuzz',+!haptics);vibrationLabel();buzz(22)
+}
+$('share').onclick=async()=>{
+ const text='I ran '+Math.floor(meters).toLocaleString('en-US')+' m on '+(rail?'Skyline Express':'Capitol Run')+' in Donald Trump Simulator. Can you beat my score?'
+ const value=text+' '+gameURL
+ if(navigator.share){
+  try{await navigator.share({title:'Donald Trump Simulator',text,url:gameURL});return}
+  catch(e){if(e.name==='AbortError')return}
+ }
+ try{await navigator.clipboard.writeText(value);$('shareStatus').textContent='Score and game link copied'}
+ catch{
+  const field=$('scoreCopy');field.hidden=false;field.value=value;field.focus();field.select()
+  $('shareStatus').textContent='Copy your score and game link'
+ }
+}
+let resultsTime=0,coinStep=-1,shieldTime=0,tutorial=false,hintIndex=0
+const hints=['←  SWIPE TO MOVE  →','↑  SWIPE UP TO JUMP','↓  SWIPE DOWN TO SLIDE','DOUBLE-TAP TO SKATE']
 let mute=get('mute'),silentMusic=get('silentMusic'),ac
 function syncMusic(){
  if(!ac)return
  const enabled=!mute&&!silentMusic&&!document.hidden
- layer(ac,'band',enabled&&mode==='home')
+ if(!enabled||mode!=='end')stopEnding()
+ layer(ac,'band',enabled&&(mode==='home'||mode==='end'&&resultsTime>=2.4),mode==='end')
  layer(ac,'drums',enabled&&mode==='run'&&!hit&&!!chase?.danger)
 }
 // Browser audio starts on an intentional menu gesture.
@@ -33,7 +64,7 @@ function unlock(){
 }
 window.addEventListener('pointerdown',e=>{if(!e.target.closest('#start,#sound,#music'))unlock()})
 window.addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ')unlock()})
-function cue(event,object){if(!mute)actionSound(ac,event,object)}
+function cue(event,object){if(['board','magnet'].includes(event))buzz(25);if(!mute)actionSound(ac,event,object)}
 function foley(...args){if(!mute)noise(ac,...args)}
 function toggleSound(){
  $('music').setAttribute('aria-pressed',!silentMusic)
@@ -89,6 +120,7 @@ function loadRoute(){
  if(!tracks[id]){
   const root=group(scene),scroll=rail?express(root):course(root,renderer.software)
   const obstacles=rail?{suv:freight('#953a27'),taxi:freight('#254465')}:{taxi:car('#ffc002'),suv:car('#1a2842'),sport:car('#ed3039','sport'),van:car('#44bed1','van'),rescue:car('#f7f2e4','rescue')}
+  renderer.warm?.([...root.userData.props,...(rail?line.props:[]),...Object.values(obstacles)])
   tracks[id]={root,scroll,obstacles}
  }
  const active=tracks[id]
@@ -116,7 +148,7 @@ function resize(){
  if(!renderer||!fx)return
  const w=innerWidth,h=innerHeight,ar=w/h
  renderer.setPixelRatio(Math.min(devicePixelRatio,1.65,Math.sqrt(pixelLimit/(w*h))))
- renderer.setSize(w,h);fx.resize(w,h)
+ renderer.setSize(w,h);fx.resize(w,h,renderer.software?pixelLimit:840000)
  camera.aspect=ar;camera.fov=ar<.83?69:58;camera.updateProjectionMatrix()
  if(player&&mode!=='home')render()
 }
@@ -245,10 +277,10 @@ function set(v){
 let shownDist=-1,shownCoins=-1,shownCharge=-1,shownStacks=-1
 function hud(){
  $('flight').hidden=!flight
- if(flight)$('flight').textContent='SKYBOARD  '+Math.ceil(flight)+'s'
- const notice=flight?'':rail?line.warning:traffic
+ if(flight&&$('flight').textContent!=='SKYBOARD  '+Math.ceil(flight)+'s')$('flight').textContent='SKYBOARD  '+Math.ceil(flight)+'s'
+ const notice=flight||hit?'':rail?line.warning:traffic
  $('switch').hidden=!notice
- if(notice)$('switch').textContent=notice
+ if(notice&&$('switch').textContent!==notice)$('switch').textContent=notice
  const label=board?Math.ceil(board)+'s':reload?Math.ceil(reload)+'s':'BOARD'
  if($('boardTime').textContent!==label)$('boardTime').textContent=label
  const state=board?'active':reload?'reloading':'ready'
@@ -260,9 +292,10 @@ function hud(){
  }
  syncMusic()
  $('power').classList.toggle('locked',chase.nearby&&stacks<shieldCost)
- $('shieldCount').textContent=stacks===shieldCost?'READY':stacks+'/40'
+ const status=stacks===shieldCost?'READY · '+Math.ceil(shieldTime)+'s':stacks+'/40'
+ if($('shieldCount').textContent!==status)$('shieldCount').textContent=status
  $('magnet').hidden=!magnet
- if(magnet)$('magTime').textContent=Math.ceil(magnet)+'s'
+ if(magnet&&$('magTime').textContent!==Math.ceil(magnet)+'s')$('magTime').textContent=Math.ceil(magnet)+'s'
  $('rush').hidden=!rush
  if(rush)$('rushTime').style.transform='scaleX('+rush/3.2+')'
  if(Math.floor(meters)!==shownDist){shownDist=Math.floor(meters)
@@ -276,18 +309,27 @@ function hud(){
  shownStacks=stacks
  $('fill').style.width=(stacks*100/shieldCost)+'%'
 }
+function clearToast(){
+ $('toast').getAnimations().forEach(a=>a.cancel())
+ $('toast').textContent='';$('toast').className='';toastClock=0
+}
 function toast(t){
  const warning=t==='OBAMA IS COMING!'
  if(toastClock>0){
   if(!warning){if(t.startsWith('MISSION COMPLETE')||!messages.includes(t))messages.push(t);return}
   if(toastClock>.48)messages.unshift($('toast').textContent)
  }
+ $('toast').classList.toggle('hint',hints.includes(t))
  $('toast').classList.toggle('alert',warning)
  $('toast').classList.toggle('reward',t.startsWith('MISSION COMPLETE'))
  $('toast').getAnimations().forEach(anim=>anim.cancel())
- $('toast').textContent=t;toastClock=1.13
- $('toast').animate([{transform:'translateX(-50%) scale(.74) rotate(-5deg)',opacity:.3},{transform:'translateX(-50%) scale(1.06) rotate(-4deg)',opacity:1,offset:.18},{transform:'translateX(-50%) scale(1) rotate(-4deg)',opacity:1,offset:.74},{transform:'translate(-50%,-25%) rotate(-4deg)',opacity:0}],{duration:1130})}
+ const duration=hints.includes(t)?.78:1.13
+ $('toast').textContent=t;toastClock=duration
+ $('toast').animate([{transform:'translateX(-50%) scale(.74) rotate(-5deg)',opacity:.3},{transform:'translateX(-50%) scale(1.06) rotate(-4deg)',opacity:1,offset:.18},{transform:'translateX(-50%) scale(1) rotate(-4deg)',opacity:1,offset:.74},{transform:'translate(-50%,-25%) rotate(-4deg)',opacity:0}],{duration:duration*1000})}
+let seenHints=false
 function start(){
+ tutorial=!get('hintsSeen')&&!best&&!seenHints
+ seenHints=true;save('hintsSeen',1);hintIndex=0;shieldTime=0
  nextSet();runBest=best;afterFlight=alertTime=0;traffic=''
  stopReaction()
  effect(234,680,.24)
@@ -302,28 +344,43 @@ function start(){
  for(const a of particles)a.visible=false
  items=[];lane=x=meters=time=phase=coins=stacks=inv=air=duck=pattern=hit=toastClock=oldZone=0
  magnet=charge=rush=boost=steps=grace=camX=land=lean=queue=0;mark=35;speed=pace(0);player.root.visible=true;player.root.rotation.set(0,0,0)
- $('toast').getAnimations().forEach(a=>a.cancel());$('toast').textContent=''
+ clearToast()
  while(mark<148)row()
  set('run');render();last=performance.now()
 }
 function panel(paused){
  gesture=null
+ resultsTime=0;coinStep=-1
+ $('shareStatus').textContent='';$('scoreCopy').hidden=true
  set(paused?'paused':'end')
+ if(!paused)finishMusic(ac,!mute&&!silentMusic)
  $('toast').getAnimations().forEach(a=>a.pause())
  $('heading').textContent=paused?'PAUSED':'OBAMA CAUGHT YOU!'
  best=Math.max(best,Math.floor(meters));save('best',best)
  $('newBest').hidden=paused||Math.floor(meters)<=runBest
  $('completed').textContent=runStats.completed+'/3 completed'
  missionPanel('resultTasks')
- $('result').textContent=Math.floor(meters)+' m';$('best').textContent=best+' m';$('total').textContent=runStats.earned
+ $('result').textContent=Math.floor(meters)+' m';$('best').textContent=best+' m';$('total').textContent=paused?runStats.earned:0
  $('tip').textContent=paused?'Double-tap or press B to ride a board and absorb a hit. An unprotected hit while Obama is close ends the run.':hitType==='jump'?'Jump over the red barriers.':hitType==='slide'?'Slide under the blue signs.':rail?'Dodge train fronts. Use the teal ramps to reach the roofs.':'Switch lanes to dodge vehicles.'
  $('again').textContent=paused?'RESUME':'PLAY AGAIN'
+}
+function scoreTick(dt){
+ const previous=resultsTime
+ resultsTime+=dt
+ if(previous<2.4&&resultsTime>=2.4)syncMusic()
+ if(previous>=1.38)return
+ const t=Math.min(1,resultsTime/1.38)
+ const n=Math.floor(runStats.earned*(1-(1-t)**3))
+ if(n!==Number($('total').textContent))$('total').textContent=n
+ if(n&&Math.floor(t*12)>coinStep){
+  coinStep=Math.floor(t*12);effect(630+coinStep*48,860+coinStep*52,.06,.017)
+ }
 }
 function pause(){if(mode==='run'&&!hit)panel(true)}
 function resume(){if(mode==='paused'){$('toast').getAnimations().forEach(a=>a.play());if(!mute&&ac?.state==='suspended')ac.resume().catch(()=>{});set('run');last=performance.now()}}
 $('start').onclick=start;$('pause').onclick=pause
 $('again').onclick=()=>mode==='paused'?resume():start()
-$('back').onclick=()=>{stopReaction();set('home');$('toast').textContent=''}
+$('back').onclick=()=>{stopReaction();set('home');clearToast()}
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pause();syncMusic()})
 window.addEventListener('blur',pause)
 function input(action){
@@ -368,17 +425,29 @@ window.addEventListener('pointerup',e=>{
 window.addEventListener('pointercancel',()=>gesture=null)
 function impact(type){
  if(flight||rush||grace||inv||hit)return
- earn('crash',1,toast);jolt=1;duckTheme()
+ buzz(65);earn('crash',1,toast);jolt=1;duckTheme()
  if(board){
   board=0;reload=cooldown;inv=1.35;burst(x,height+.25,0,28)
   toast('BOARD SAVED YOU');cue('break',type);return
  }
  if(stacks===shieldCost){
-  flash=.3;charge=0;stacks=0;inv=1.4;stumble=.43;chase.stumble(true);toast('SHIELD USED');burst(x,height+1,0,24);cue('shield',type)
+  flash=.3;charge=0;stacks=0;shieldTime=0;inv=1.4;stumble=.43;chase.stumble(true);toast('SHIELD USED');burst(x,height+1,0,24);cue('shield',type)
  }else if(!chase.stumble()){
   inv=.79;stumble=.72;charge=0;burst(x,height+1,0,15)
-  toast('OBAMA IS CLOSE!');cue('impact',type)
+  // If the first barrier was missed, finish the two remaining instructions
+  // before the next barrier. The danger meter and impact sound stay live.
+  if(tutorial&&hintIndex===2){
+   clearToast();toast(hints[hintIndex++]);messages.unshift(hints[hintIndex++])
+  }else toast('OBAMA IS CLOSE!')
+  cue('impact',type)
  }else{
+  // Clear the camera corridor, including the nearest pickup trail.
+  items=items.filter(a=>{
+   if(a.d<meters+11||a.d<meters+65&&['magnet','coin','sky','aircoin'].includes(a.type)){scene.remove(a.m);return false}
+   return true
+  })
+  if(rail)line.clearView(meters)
+  clearToast();messages.length=0;alertTime=0;traffic=''
   stopTheme();hit=.001;hitType=type;cue('catch',type);if(!mute)caught(ac);burst(x,height+1,0,23)
  }
 }
@@ -433,7 +502,17 @@ function moveVertical(dt){
 // End a timer exactly on the last substep, even after floating point roundoff.
 function tick(value,dt){return value-dt<1e-9?0:value-dt}
 function update(dt){
- if(hit){hit+=dt;if(hit>.94)panel(false);return}
+ if(hit){
+  const motion=dt*(hit<=.5?.21:1)
+  if(hit<1.06){phase+=motion*14;chase.slow(motion)}
+  hit+=dt
+  if(hit>=1.94)panel(false)
+  return
+ }
+ if(shieldTime){
+  shieldTime=tick(shieldTime,dt)
+  if(!shieldTime)stacks=0
+ }
  time+=dt;flash=tick(flash,dt);alertTime=tick(alertTime,dt)
  if(!flight){
  afterFlight=tick(afterFlight,dt);magnet=tick(magnet,dt)
@@ -475,13 +554,14 @@ function update(dt){
  duck=tick(duck,dt);inv=tick(inv,dt)
  if(queue&&!air){queue=0;input('jump')}
  if(toastClock>0&&(toastClock-=dt)<=0){
-  $('toast').textContent=''
+  clearToast()
   while(messages.length){
    const message=messages.shift()
    if(message==='SHIELD READY'&&stacks!==shieldCost)continue
    toast(message);break
   }
  }
+ if(tutorial&&hintIndex<hints.length&&!toastClock&&time>=[.03,.82,1.7,2.6][hintIndex])toast(hints[hintIndex++])
  const zone=Math.floor((meters+(rail?16:0))/(rail?256:288))
  if(zone!==oldZone){toast(rail?['HUDSON LINE','GRAND CENTRAL','EAST RIVER','MIDTOWN'][zone%4]:['CAPITOL AVENUE','LIBERTY BRIDGE','BLOSSOM PARK'][zone%3]);oldZone=zone}
  while(mark<meters+127)row()
@@ -532,7 +612,7 @@ function update(dt){
    if(Math.abs(z)<.86&&(a.magnetic||(dx<.91&&Math.abs(h-((duck?.52:1.05)+y))<1.22))){
     a.done=true;scene.remove(m);coins++;earn('coin',1,toast);if(type==='aircoin')earn('aircoin',1,toast);chase.reward(.055);burst(m.position.x,m.position.y,z)
     cue('coin',(coins-1)%5)
-    if(!chase.nearby&&stacks<shieldCost&&++stacks===shieldCost){earn('shield',1,toast);flash=.3;toast('SHIELD READY');effect(380,1400,.53,.083,'triangle')}
+    if(!chase.nearby&&stacks<shieldCost&&++stacks===shieldCost){shieldTime=20;buzz(25);earn('shield',1,toast);flash=.3;toast('SHIELD READY');effect(380,1400,.53,.083,'triangle')}
    }
   }else if(flight){continue
   }else if((rush||grace)&&dx<1.28&&Math.abs(z)<(type==='jump'||type==='slide'?.64:2.55)){
@@ -542,7 +622,7 @@ function update(dt){
     if(z>=0&&lastClear!==d){
      lastClear=d;chase.clear();earn('clear',1,toast);earn(type,1,toast)
      if(++charge===3){
-      earn('rush',1,toast);rush=3.2;chase.reward(6);burst(x,1+y,0,23);foley(340,3800,.88,.3);effect(114,792,.48,.096,'triangle')
+      buzz(35);earn('rush',1,toast);rush=3.2;chase.reward(6);burst(x,1+y,0,23);foley(340,3800,.88,.3);effect(114,792,.48,.096,'triangle')
      }else{foley(930,2550,.15,.073);effect(330,690,.113,.042,'triangle')}
     }
     if(z>=0)a.clear=true
@@ -562,11 +642,12 @@ function render(dt=0){
  const narrow=clamp((.99-camera.aspect)*1.9,0,1),slide=Math.min(1,duck*10,(slideSpan-duck)*16)
  const y=height
  const intro=1-T.MathUtils.smoothstep(time,.46,1.11)
- const caught=T.MathUtils.smoothstep(hit,.02,.58)
+ const caught=T.MathUtils.smoothstep(hit,.22,1.05)
  player.root.position.set(x-intro*.52,lift,0)
  player.root.visible=true
- player.pose(phase+hit*4,(y-lift)*(1-caught),slide*(1-caught),lean,stacks===shieldCost,Math.sin(stumble*4.36)*.19,0,board>0||flight>0,air/span,flight>0)
- player.root.rotation.y=Math.PI*(1-T.MathUtils.smoothstep(time,.51,.96))-.72*caught
+ player.pose(phase,(y-lift)*(1-caught),slide*(1-caught),lean,stacks===shieldCost,Math.sin(stumble*4.36)*.19,0,board>0||flight>0,air/span,flight>0)
+ player.root.rotation.y=Math.PI*(1-T.MathUtils.smoothstep(time,.51,.96))
+ if(hit)player.settle(chase.side,caught,hit)
  const solo=1-chase.focus
  const side=(camX*(1-.69*narrow)+x*.69*narrow)*(.55+narrow*.24)
  const jump=height-lift
@@ -574,13 +655,23 @@ function render(dt=0){
  camera.position.set(side+sway,4.11+camLift+.28*jump+1.24*narrow-.105*land+.017*Math.sin(phase*2),8.32+.45*narrow+boost*.48+ride*.38)
  camera.position.y+=-intro*2.31-.28*slide-.58*caught-solo*(.38-.62*narrow)+sway
  camera.position.z-=intro*(5.19-.11*narrow)+2.27*caught+solo*(2.13-.19*narrow)+.61*jolt
- chase.draw(time,meters,x,narrow,hit,camera.position.z)
+ if(hit){
+  // Truck to the side of the pair. Both faces stay in the portrait safe area.
+  const shift=T.MathUtils.smoothstep(hit,.07,1.13)
+  camera.position.lerp(new T.Vector3(x+chase.side*.58,lift+1.93,3.15+1.68*narrow),shift)
+  $('switch').hidden=true
+ }
+ chase.draw(time,meters,x,narrow,hit,camera.position.z,camera.position.x,player)
  const fov=(camera.aspect<.83?65:58)+boost*6+ride*3+jump*1.3-jolt*3+2.2*clamp((speed-24)/14,0,1)
  if(Math.abs(camera.fov-fov)>.012){camera.fov=fov;camera.updateProjectionMatrix()}
  const fp=.5/Math.tan(camera.fov*Math.PI/360)
- const pitch=.265+.064*narrow+.011*jump+.022*Math.min(3,camLift)-.086*intro-.028*slide-(.026+.036*narrow)*solo
+ const pitch=T.MathUtils.lerp(.265+.064*narrow+.011*jump+.022*Math.min(3,camLift)-.086*intro-.028*slide-(.026+.036*narrow)*solo,.2,caught)
  const skyH=rail?Math.max(.54,camera.aspect*.3):Math.min(.59,Math.max(.515,camera.aspect*.272))
- $('sky').style.cssText='width:'+Math.max(camera.aspect*1.07,rail?1.76:1.89)*100+'vh;height:'+skyH*100+'vh;top:'+((.5-fp*Math.tan(pitch)+.045-(rail?.785:.895)*skyH)*100)+'%;margin-left:'+(-camX*.68)+'vh'
+ const sky=$('sky').style
+ sky.width=Math.max(camera.aspect*1.07,rail?1.76:1.89)*100+'vh'
+ sky.height=skyH*100+'vh'
+ const offsetX=-camX*.68+'vh',offsetY=(.5-fp*Math.tan(pitch)+.045-(rail?.785:.895)*skyH)*100
+ sky.transform='translate3d(calc(-50% + '+offsetX+'),'+offsetY+'vh,0)'
  const overWater=rail&&meters%1024>496&&meters%1024<752
  if(overWater!==riverShowing){
   riverShowing=overWater;$('river').style.display=overWater?'block':'none'
@@ -589,7 +680,7 @@ function render(dt=0){
  if(overWater){
   const river=$('river').style
   river.top=((.5-fp*Math.tan(pitch)+.045+.01*skyH)*100)+'%'
-  river.width=$('sky').style.width;river.marginLeft=$('sky').style.marginLeft
+  river.width=$('sky').style.width;river.marginLeft=offsetX
  }
  camera.rotation.x=-pitch
  camera.rotation.z=renderer.software?0:lean*.023
@@ -603,6 +694,7 @@ function render(dt=0){
 }
 function loop(now){
  requestAnimationFrame(loop)
+ if(mode==='end'){scoreTick(Math.max(0,(now-last)/1000));last=now;return}
  if(mode!=='run')return
  let dt=clamp((now-last)/1000,0,.24);last=now
  // If the browser masks its GPU name, sustained slow frames still
@@ -615,11 +707,11 @@ function loop(now){
   last=performance.now();return
  }
  if(dt<.035)stalls=Math.max(0,stalls-1)
- const min=renderer.software?238000:490000
- if(dt>.032&&pixelLimit>min&&++slow>=12){
-   pixelLimit=Math.max(min,Math.min(innerWidth*innerHeight*devicePixelRatio**2,pixelLimit)*.59)
+ const min=renderer.software?104000:490000
+ if(dt>.020&&pixelLimit>min&&++slow>=8){
+   pixelLimit=Math.max(min,Math.min(innerWidth*innerHeight*devicePixelRatio**2,pixelLimit)*.5)
    slow=0;resize()
- }else if(dt<.022)slow=Math.max(0,slow-1)
+ }else if(dt<.016)slow=Math.max(0,slow-1)
  for(let t=dt;t>0&&mode==='run';t-=1/120)update(Math.min(1/120,t))
  render(dt)
 }

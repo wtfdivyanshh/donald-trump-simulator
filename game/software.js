@@ -2,10 +2,24 @@
 // Project the same animated meshes as WebGL, using vertex lighting and a
 // perspective-correct ground scan per row instead of multiple shader passes.
 import * as T from 'three'
+import {lowDetail} from './detail.js'
 export function softwareRenderer(){
  const domElement=document.createElement('canvas'),ctx=domElement.getContext('2d')
  let w,h,frame,pixels,depth,ratio=1,verts=new Float32Array(0),distance=new Float32Array(0)
- let night=0
+ let night=0,overlay
+ // A bounded cache shared by cloned meshes. Retain the JS path on browsers
+ // that block WebAssembly, and for unusually large geometry.
+ let wasm,buffer,base,ptr,matrixData,shading
+ try{
+  const bytes=Uint8Array.from(atob(document.getElementById('raster').textContent),c=>c.charCodeAt(0))
+  const api=new WebAssembly.Instance(new WebAssembly.Module(bytes)).exports
+  api.memory.grow(840)
+  buffer=api.memory.buffer
+  base=Number(api.__heap_base);matrixData=new Float32Array(buffer,base,28)
+  base+=112;ptr=base+8000000
+  shading=new Float32Array(buffer,ptr,5*128);ptr+=shading.byteLength;wasm=api
+ }catch{}
+ const frustum=new T.Frustum()
  const info={render:{triangles:0}},memo=new WeakMap()
  const vp=new T.Matrix4(),mat=new T.Matrix4(),norm=new T.Matrix3(),color=new T.Color()
  const get=(g,m)=>{
@@ -13,16 +27,34 @@ export function softwareRenderer(){
   const pos=g.attributes.position,idx=g.index?g.index.array:null,normal=g.attributes.normal,colors=g.attributes.color
   // Index meshes exported as a triangle soup. Identical position/normal/color
   // tuples can share the expensive lighting and projection calculation.
-  const ind=[],v=[],hash=new Map(),col=color.copy(m.color).convertLinearToSRGB()
+  const ind=idx||new Uint32Array(pos.count),v=new Float32Array(pos.count*9)
+  const hash=idx?null:new Map(),col=color.copy(m.color).convertLinearToSRGB()
+  let count=0,used=0,panel=0,stop=-1,skip=-1
+  const panels=g.panels
   for(let i=0;i<pos.count;i++){
+   if(panels){
+    // Each non-indexed box has twelve vertices per opposing face pair.
+    if(i===panels[panel]){
+     stop=i+36;i+=panels[panel+1]*12;skip=i+12;panel+=2
+    }
+    if(i===skip&&i<stop){i=stop-1;continue}
+   }
    const x=pos.getX(i),y=pos.getY(i),z=pos.getZ(i),nx=normal.getX(i),ny=normal.getY(i),nz=normal.getZ(i)
    if(colors)color.fromBufferAttribute(colors,i).convertLinearToSRGB()
    const k=(((x*10000|0)*173+(y*10000|0))*317+(z*10000|0))*101+((nx*4013+ny*7919+nz*13001+col.r*113+col.g*59+col.b*17)|0)
-   if(!idx&&hash.has(k)){ind.push(hash.get(k));continue}
-   ind.push(v.length/9);hash.set(k,v.length/9)
-   v.push(x,y,z,nx,ny,nz,255*col.r,255*col.g,255*col.b)
+   if(!idx){
+    const ref=hash.get(k)
+    if(ref!==undefined){ind[used++]=ref;continue}
+    ind[used++]=count/9;hash.set(k,count/9)
+   }
+   v[count++]=x;v[count++]=y;v[count++]=z;v[count++]=nx;v[count++]=ny;v[count++]=nz
+   v[count++]=255*col.r;v[count++]=255*col.g;v[count++]=255*col.b
   }
-  const result={v:Float32Array.from(v),ind:idx||Uint32Array.from(ind),colored:!!colors}
+  const result={v:v.subarray(0,count),ind:idx||ind.subarray(0,used),colored:!!colors}
+  if(wasm&&result.v.length<=64000*9&&ptr+result.v.byteLength+result.ind.length*4<=buffer.byteLength){
+   result.vertices=ptr;new Float32Array(buffer,ptr,result.v.length).set(result.v);ptr+=result.v.byteLength
+   result.indices=ptr;new Uint32Array(buffer,ptr,result.ind.length).set(result.ind);ptr+=result.ind.length*4
+  }
   memo.set(g,result);return result
  }
  function triangle(a,b,c){
@@ -74,15 +106,26 @@ export function softwareRenderer(){
  }
  function draw(m){
   const g=m.geometry,material=m.material
-  if(m.userData.front&&m.matrixWorld.elements[10]>.459&&m.matrixWorld.elements[14]<.5)return
+  if(m.userData.front&&m.matrixWorld.elements[10]>.459&&m.matrixWorld.elements[14]<6.5)return
   const litWindow=material.userData.lit
   if(litWindow&&!material.visible)return
-  if((material.transparent&&!litWindow)||(material.map&&!m.userData.portrait)||!g.attributes.normal)return
+  if((material.transparent&&!litWindow&&!m.userData.pursuer)||(material.map&&!m.userData.portrait)||!g.attributes.normal)return
   const mw=m.matrixWorld,dist=-mw.elements[14]
   if(dist>78||dist< -14)return
-  const {v,ind,colored}=get(g,material)
-  const col=color.copy(material.color).convertLinearToSRGB()
+  if(w*h<210000&&dist>56&&!m.userData.coin&&!material.userData.district)return
+  if(!frustum.intersectsObject(m))return
+  const lod=w*h<210000&&!m.userData.portrait&&(!m.userData.coin||dist>1.5)&&!m.userData.pursuer
+  const cached=get((lod||w*h<210000&&m.userData.portrait)&&lowDetail.get(g)||g,material),{v,ind,colored}=cached
+  const col=colored&&!material.userData.district?color.setRGB(1,1,1):color.copy(material.color).convertLinearToSRGB()
   const matrix=mat.multiplyMatrices(vp,mw).elements,n=norm.getNormalMatrix(mw).elements
+  if(cached.vertices&&w*h<=1000000){
+   matrixData.set(matrix);matrixData.set(n,16);col.toArray(matrixData,25)
+   const flags=+colored|(m.userData.coin?2:0)|(m.userData.portrait?4:0)|(litWindow?8:0)|(material.userData.district?16:0)
+   const fog=Math.min(.96,Math.max(0,(dist-8)/79))
+   wasm.render(cached.vertices,v.length/9,cached.indices,ind.length,matrixData.byteOffset,flags,fog*fog,night)
+   info.render.triangles+=ind.length/3
+   return
+  }
   if(verts.length<v.length+12){
    verts=new Float32Array(v.length+12);distance=new Float32Array(verts.length)
   }
@@ -125,7 +168,16 @@ export function softwareRenderer(){
   }
   info.render.triangles+=ind.length/3
  }
- const cache=new WeakMap()
+ const cache=new WeakMap(),addresses=new WeakMap()
+ function upload(src){
+  if(!wasm||w*h>1000000)return 0
+  if(addresses.has(src))return addresses.get(src)
+  if(ptr+src.byteLength>buffer.byteLength)return 0
+  const start=ptr
+  new Uint32Array(buffer,start,src.length).set(src)
+  addresses.set(src,start);ptr+=src.byteLength
+  return start
+ }
  function sample(tex){
   if(!cache.has(tex)){
    const c=tex.image
@@ -142,6 +194,11 @@ export function softwareRenderer(){
    if(far< -3||near>93)continue
    const src=sample(tex),tw=tex.image.width,th=tex.image.height
    if(near>78)continue
+   const addr=upload(src)
+   if(addr&&si>0){
+    wasm.wall(addr,tw,th,x,top,height,near,len,u,slice,pos.x,pos.y,pos.z,f,co,si,night)
+    continue
+   }
    const maxD=(far+pos.z)*co+(pos.y-top+height)*si,minD=(near+pos.z)*co+(pos.y-top)*si
    const r=(x-pos.x)*f,from=w/2+r/maxD,to=w/2+r/Math.max(.01,minD)
    const lo=Math.max(0,Math.floor(Math.min(from,to))),hi=Math.min(w,Math.ceil(Math.max(from,to)))
@@ -175,6 +232,16 @@ export function softwareRenderer(){
   const m=scene.userData.road
   const asphalt=sample(m)
   const pos=camera.position,angle=-camera.rotation.x,f=h*.5*camera.projectionMatrix.elements[5],co=Math.cos(angle),si=Math.sin(angle)
+  const addr=upload(asphalt)
+  if(addr&&shadows.length<=128){
+   let k=0
+   for(const a of shadows){
+    shading[k++]=a.matrixWorld.elements[12];shading[k++]=a.matrixWorld.elements[14]
+    shading[k++]=2/a.scale.y;shading[k++]=a.scale.x*.5;shading[k++]=a.userData.cast?58:149
+   }
+   wasm.ground(addr,pos.x,pos.y,pos.z,f,co,si,scene.userData.meters%16,shading.byteOffset,shadows.length)
+   return
+  }
   for(let j=Math.max(0,Math.floor(h*.5-f*si/co));j<h;j++){
    const q=(j-h*.5)/f,den=si+q*co
    if(den<=0)continue
@@ -243,25 +310,53 @@ export function softwareRenderer(){
   ctx.beginPath();ctx.arc(0,0,.91,3.73,4.13);ctx.stroke()
   ctx.restore()
  }
- return {domElement,software:true,info,setPixelRatio(r){ratio=r},
+ // Index streamed props at route load, before they enter a timed frame.
+ function warm(roots){
+  for(const root of roots)root.traverse(m=>{
+   if(!m.isMesh||!m.geometry.attributes.normal)return
+   if(m.userData.wall){upload(sample(m.material.map));return}
+   if(m.material.map||m.material.transparent&&!m.material.userData.lit)return
+   get(lowDetail.get(m.geometry)||m.geometry,m.material)
+  })
+ }
+ return {domElement,software:true,info,warm,setPixelRatio(r){ratio=r},
  setSize(x,y){
   domElement.width=w=Math.round(x*ratio);domElement.height=h=Math.round(y*ratio)
-  frame=ctx.createImageData(w,h);pixels=new Uint32Array(frame.data.buffer);depth=new Float32Array(w*h)
+  if(wasm&&w*h<=1000000){
+   frame=new ImageData(new Uint8ClampedArray(buffer,base,w*h*4),w,h)
+   pixels=new Uint32Array(buffer,base,w*h);depth=new Float32Array(buffer,base+4000000,w*h)
+   wasm.setup(w,h,pixels.byteOffset,depth.byteOffset)
+  }else{
+   frame=ctx.createImageData(w,h);pixels=new Uint32Array(frame.data.buffer);depth=new Float32Array(w*h)
+  }
  },
  render(scene,camera){
   night=scene.userData.weather?.night||0
   scene.updateMatrixWorld();camera.updateMatrixWorld()
   vp.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse)
+  frustum.setFromProjectionMatrix(vp)
   depth.fill(0);pixels.fill(0);info.render.triangles=0
   const shadows=[]
   let shell
   scene.traverseVisible(m=>{if(m.userData.shield)shell=m
-   if(m.isMesh&&m.material.transparent&&m.material.map)shadows.push(m)})
+   if(m.isMesh&&m.material.transparent&&m.material.map&&!m.userData.portrait)shadows.push(m)})
   if(scene.userData.road)road(camera,scene,shadows)
   if(scene.userData.walls)sides(camera,scene.userData.walls)
-  scene.traverseVisible(m=>{if(m.isMesh)draw(m)})
+  const fade=[]
+  scene.traverseVisible(m=>{if(m.isMesh){
+   if(m.userData.pursuer&&m.material.opacity<1)fade.push(m)
+   else draw(m)
+  }})
+  if(fade.length){
+   ctx.putImageData(frame,0,0)
+   pixels.fill(0)
+   for(const m of fade)draw(m)
+   if(!overlay||overlay.width!==w||overlay.height!==h)overlay=new OffscreenCanvas(w,h)
+   overlay.getContext('2d').putImageData(frame,0,0)
+   ctx.globalAlpha=.4;ctx.drawImage(overlay,0,0);ctx.globalAlpha=1
+  }
   for(const m of shadows)roofContact(camera,m)
-  ctx.putImageData(frame,0,0)
+  if(!fade.length)ctx.putImageData(frame,0,0)
   if(shell)shield(shell,camera)
  }}
 }
