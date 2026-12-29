@@ -9,6 +9,7 @@ if(chunk<0||line.readUInt16LE(22)!==1||line.readUInt32LE(24)!==24000||line.readU
 return line.subarray(chunk+8,chunk+8+line.readUInt32LE(chunk+4)).toString('base64')
 }
 const html=read('index.html').replace('/*CSS*/',()=>read('style.css')).replace('VOICE_PCM',()=>samples('four-no.wav')).replace('THEME_PCM',()=>samples('theme.wav'))
+.replace('MENU_PCM',()=>samples('menu.wav')).replace('CHASE_PCM',()=>samples('danger.wav'))
 .replace('SKYLINE',()=>embed('sky.webp','image/webp'))
 .replace("BRICK_IMG",()=>embed("brick.webp","image/webp")).replace("SUN_IMG",()=>embed("sun.webp","image/webp")).replace("FACE_IMG",()=>embed("portrait.webp","image/webp"))
 .replace('OBAMA_IMG',()=>embed('obama.webp','image/webp'))

@@ -1,3 +1,4 @@
+import {boards,suits,locker} from './wardrobe.js'
 import {portrait} from './head.js'
 import * as T from 'three'
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js'
@@ -45,26 +46,32 @@ export function shadow(p,w,d,x=0,z=0){
  const m=mesh(p,geometry('plane',()=>new T.PlaneGeometry(1,1)),shade,x,.024,z);m.rotation.x=-pi/2;m.scale.set(w,d,1);m.castShadow=m.receiveShadow=false;return m
 }
 const navy='#223655',dark='#131c2f',white='#fffdfa',gold='#ffbc11',red='#ec1934',black='#11182d',brown='#edac7b'
-function skateboard(root){
+function skateboard(root,design=locker.board){
+ const [,paint,accent]=boards[design]
  const p=group(root)
  box(p,'#1c335a',0,0,0,.58,.126,1.73,.064)
  for(const s of [-1,1]){
-  box(p,'#39eeff',s*.29,-.014,0,.046,.063,1.7)
-  box(p,red,0,.064,s*.943,.578,.13,.403,.06).rotation.x=-s*.32
+  box(p,accent,s*.29,-.014,0,.046,.063,1.7)
+  box(p,paint,0,.064,s*.943,.578,.13,.403,.06).rotation.x=-s*.32
   box(p,white,0,.121,s*.884,.574,.044,.097).rotation.x=-s*.32
   tube(p,'#8ea4b2',0,-.087,s*.607,.044,.044,.69).rotation.z=pi/2
   for(const a of [-1,1]){
    tube(p,'#0c1632',a*.298,-.102,s*.607,.122,.122,.122).rotation.z=pi/2
-   tube(p,'#36ecff',a*.364,-.102,s*.607,.078,.078,.018).rotation.z=pi/2
+   tube(p,accent,a*.364,-.102,s*.607,.078,.078,.018).rotation.z=pi/2
   }
  }
- star(p,white,0,.073,.673,.116).rotation.x=-pi/2
+ if(design){
+  box(p,paint,0,.072,0,.56,.022,1.69)
+  for(let i=-2;i<=2;i++)box(p,accent,0,.092,i*.315,.52,.02,.074).rotation.y=design%2?.37:-.37
+  for(const s of [-1,1])box(p,paint,s*.275,-.02,0,.062,.132,1.73)
+ }
+ star(p,white,0,.113,.673,.116).rotation.x=-pi/2
  return weld(p)
 }
 export function runner(scene,rival=false,menu=false){
- const navy=rival?'#303339':'#223655',dark=rival?'#1e2027':'#131c2f'
+ const navy=rival?'#303339':suits[locker.suit][1],dark=rival?'#1e2027':suits[locker.suit][2]
  const brown=rival?'#a75b33':'#edac7b',red=rival?'#2752a0':'#ec1934'
- const jacketBlue=rival?'#464852':'#324d73'
+ const jacketBlue=rival?'#464852':locker.suit?dark:'#324d73'
 
  const root=group(scene),pivot=group(root),body=group(pivot),jacket=group(body)
  // Profile rings give the jacket a tailored waist and curved shoulders.
@@ -140,7 +147,7 @@ export function runner(scene,rival=false,menu=false){
   weld(lower)
   const hip=group(pivot,s*.153,0,0),knee=group(hip,0,-.478,0)
   profile(hip,dark,[[.027,-.562],[.116,-.509],[.13,-.411],[.17,-.085],[.135,.034],[.01,.071]],12).scale.z=1.06
-  profile(knee,rival?'#2a2c35':'#1a263c',[[.015,-.432],[.108,-.409],[.114,-.319],[.132,-.138],[.128,-.021],[.09,.063],[.02,.08]],12)
+  profile(knee,rival?'#2a2c35':locker.suit?dark:'#1a263c',[[.015,-.432],[.108,-.409],[.114,-.319],[.132,-.138],[.128,-.021],[.09,.063],[.02,.08]],12)
   tube(knee,dark,0,-.368,0,.114,.116,.061)
   const shoe=group()
   box(shoe,rival?'#15151b':'#48231b',0,-.439,-.065,.244,.196,.436,.08)
@@ -157,13 +164,13 @@ export function runner(scene,rival=false,menu=false){
   if(rival){arm.scale.x=.88;hip.scale.x=.88}
   limbs.push({s,arm,lower,hip,knee,shoe})
  }
- const bubble=egg(root,new T.MeshBasicMaterial({color:0x67eaff,opacity:.16,transparent:true,depthWrite:false}),0,1.13,0,1.15,1.38,1.15)
+ const bubble=egg(root,new T.MeshBasicMaterial({color:0x67eaff,opacity:.035,transparent:true,depthWrite:false}),0,1.13,0,.8625,1.035,.8625)
  bubble.castShadow=false;bubble.userData.shield=true
- const ring=mesh(root,new T.TorusGeometry(.79,.019,6,48),new T.MeshBasicMaterial({color:0x74faff}),0,.8,0);ring.rotation.x=pi/2;ring.castShadow=false
+ const ring=mesh(root,new T.TorusGeometry(.5925,.01,6,48),new T.MeshBasicMaterial({color:0x74faff,transparent:true,opacity:.18,depthWrite:false}),0,.8,0);ring.rotation.x=pi/2;ring.castShadow=false
  const shade=shadow(root,1.72,1.27)
  const cast=Array.from({length:4},(_,i)=>shadow(root,.79+i*.104,.89,-.148*(i+1),.087*(i+1)))
  for(const m of cast)m.userData.cast=true
- const board=rival?null:skateboard(root)
+ const board=rival?null:skateboard(root),fins=board&&wings(board)
  // Menu-only rig. The slightly delayed forearms follow the shoulder accents.
  function dance(t){
   const beat=t*Math.PI*2*1.94, sway=Math.sin(beat/2),turn=Math.sin(beat/4)
@@ -194,7 +201,7 @@ export function runner(scene,rival=false,menu=false){
    shoe.rotation.set(bend-thigh-(ankle-.167)*3.6,-s*.13,-Math.atan2(dx,dy),'XZY')
   }
  }
- return {root,dance,pose(phase,jump,slide,lean,armor,hit,reach=0,riding=false,flight=0){
+ return {root,dance,pose(phase,jump,slide,lean,armor,hit,reach=0,riding=false,flight=0,flying=false){
   const step=Math.sin(phase),bob=.08*step*step
   pivot.position.set(0,1.02+bob+jump-slide*(.652+bob),-slide*.24)
   body.rotation.x=-.223-.104*jump+slide*1.32;body.rotation.y=step*.216*(1-slide)
@@ -218,7 +225,7 @@ export function runner(scene,rival=false,menu=false){
     knee.rotation.x=-(1-slide)*((1-air)*(.847+.795*s*Math.cos(phase))+air*1.21)-.11
   }
   if(board){
-   board.visible=riding
+   board.visible=riding;fins.visible=flying
    if(riding){
     const flip=T.MathUtils.smoothstep(1-flight,.12,.78)
     const tilt=Math.sin(pi*flip)
@@ -242,7 +249,7 @@ export function runner(scene,rival=false,menu=false){
   }
   bubble.visible=ring.visible=armor;ring.position.y=pivot.position.y+.042
   bubble.position.y=1.2+jump-slide*.54+(riding?.23:0)
-  bubble.scale.y=1.37-.51*slide
+  bubble.scale.y=.75*(1.37-.51*slide)
   for(let i=0;i<cast.length;i++){
    cast[i].position.x=(-.148*(i+1)-jump*.66)*(1-slide*.66)
    cast[i].visible=jump<.4&&i<5-slide*3
@@ -335,4 +342,47 @@ export function magnetModel(){
  star(body,'#ffdf63',0,-.49,.172,.152)
  body.rotation.z=-.41
  return weld(p)
+}
+
+// Articulated luminous fins fold out when the Skyboard takes off.
+export function wings(parent){
+ const g=group(parent)
+ for(const s of [-1,1]){
+  for(let i=0;i<3;i++){
+   const len=1.05-i*.22
+   box(g,['#ffd532','#fff4ae','#5df5ff'][i],s*(.27+len/2),.05*i,i*.22-.25,len,.082,.225,.038).rotation.y=-s*.32
+  }
+  tube(g,'#c8fcff',s*.36,0,.49,.109,.086,.42).rotation.x=pi/2
+ }
+ return weld(g)
+}
+export function skyPickup(){
+ const p=group(),b=skateboard(p,0)
+ b.rotation.x=1.27;b.rotation.z=.35
+ b.scale.setScalar(.76)
+ const w=wings(p);w.rotation.x=1.34;w.scale.setScalar(.8)
+ star(p,gold,0,.14,.42,.34)
+ return p
+}
+export function newObstacle(high){
+ const g=group(),p=group(g)
+ if(high){
+  for(const s of [-1,1]){
+   box(p,'#143655',s*1.08,1.2,0,.14,2.4,.33)
+   for(let j=0;j<3;j++)box(p,'#ffd23d',s*1.08,.3+j*.36,.18,.14,.14,.03)
+  }
+  box(p,'#17243a',0,2.04,0,2.46,.99,.61,.09)
+  box(p,'#037ade',0,2.04,.32,2.25,.84,.05)
+  for(let i=-1;i<=1;i++)for(const s of [-1,1])for(const y of [2,2.28])
+   box(p,'#f1ffff',i*.67+s*.117,y,.36,.33,.093,.04).rotation.z=s*.76
+ }else{
+  for(const s of [-1,1]){
+   tube(p,'#34384e',s*.99,.48,0,.115,.16,.96,8)
+   egg(p,'#ffca13',s*.99,1,0,.144,.144,.144,true)
+  }
+  for(let i=0;i<3;i++)box(p,'#ff3522',0,.3+.26*i,0,2,.13,.17)
+  box(p,'#4f1423',0,.56,.12,.76,.8,.08).rotation.z=.785
+  for(const s of [-1,1])box(p,'#ffef76',s*.13,.62,.2,.45,.115,.05).rotation.z=-s*.78
+ }
+ weld(p);shadow(g,3,1.22);return g
 }

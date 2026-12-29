@@ -16,7 +16,7 @@ window.demo={
  bot(m){let n=0;while(mode==='run'&&meters<m&&n++<60000){
  const section=line.upcoming
  const next=plans.find(a=>a.d>=meters-2.4)
- if(section&&section.d-meters<17){
+ if(flight){input(lane<0?'right':lane>0?'left':null)}else if(section&&section.d-meters<17){
   lane=section.l
   const gap=section.center-meters
   if(section.gap&&gap>0&&gap<speed*.41&&!air)input('jump')
@@ -38,9 +38,9 @@ window.demo={
  await step(2.6);await snap('pose');await step(19);await snap('avenue')
  await step(30);await snap('before');await p.keyboard.press('ArrowUp');await step(34.99);await snap('jump')
  await step(55);assert((await p.evaluate(()=>demo.status())).magnet>7);await verifyChase(false,false);await snap('solo');await step(62);await p.keyboard.press('ArrowDown');let s=await step(67)
- assert.equal(s[0],'run');assert.equal(s[3],15);await snap('slide')
+ assert.equal(s[0],'run');assert.equal(s[3],6);await snap('slide')
  await p.keyboard.press('p');assert.equal(await p.getAttribute('body','data-view'),'paused')
- await p.click('#again');s=await step(103);assert(s[3]<5);assert.equal(s[0],'run')
+ await p.click('#again');const chargeAtCrash=(await step(99))[3];s=await step(103);assert.equal(s[3],chargeAtCrash);assert.equal(s[0],'run')
  await verifyChase(true,true);await snap('shieldReturn');await p.keyboard.press('ArrowRight');s=await step(108);assert.equal(s[5],1)
  await p.mouse.move(550,350);await p.mouse.down();await p.mouse.move(350,350);await p.mouse.up();s=await step(111);assert.equal(s[5],0)
  await p.setViewportSize({width:390,height:844})

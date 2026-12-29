@@ -1,4 +1,5 @@
 // Camera-space effects are composited once, on top of either renderer.
+import {finishWeather} from './weather.js'
 import * as T from 'three'
 const pos=new T.Vector3()
 function halo(color){
@@ -13,7 +14,7 @@ export function effects(){
  const rays=Array.from({length:46},(_,i)=>({angle:i*2.39996,p:(i*.763)%1,length:.07+.14*Math.random()}))
  const leaves=Array.from({length:42},()=>({x:(Math.random()-.5)*13,y:Math.random()*6.5,z:Math.random()*31,a:Math.random()*10}))
  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
- function draw(camera,items,meters,time,x,y,boost,hit,land,inv,world,board,magnet,beatClock){
+ function draw(camera,items,meters,time,x,y,boost,hit,land,inv,world,board,magnet,beatClock,flash){
   const w=canvas.width,h=canvas.height,cx=w*.5,cy=h*(.5+camera.projectionMatrix.elements[5]*.5*Math.tan(camera.rotation.x))
   g.clearRect(0,0,w,h)
   function project(xx,yy,zz){
@@ -39,6 +40,7 @@ export function effects(){
    }
    g.globalAlpha=1;g.globalCompositeOperation='source-over'
   }
+  finishWeather(g,w,h,time,world.weather,reduced)
   if(world.night){
    g.globalAlpha=.34*world.night;g.fillStyle='#0b0927';g.fillRect(0,0,w,h)
   }
@@ -47,22 +49,27 @@ export function effects(){
    if(zz>2||zz< -55)continue
    const r=project(xx,yy,zz)
    if(pos.x< -r*size||pos.x>w+r*size)continue
-   g.globalAlpha=yy>0?.52:.78;flare(yy>0?warm:lamp,pos.x,pos.y,size*r)
+   g.globalAlpha=yy>0?.52+.28*world.weather.night:.78;flare(yy>0?warm:lamp,pos.x,pos.y,size*r)
   }
   if(world.rail&&!world.night){
-   g.globalAlpha=.24;flare(warm,cx+w*.179,cy-h*.092,h*.53)
+   g.globalAlpha=.24*(1-world.weather.night);flare(warm,cx+w*.179,cy-h*.092,h*.53)
   }
 
   for(const a of items){
    const z=meters-a.d
    if(z>1||z< -42||a.done||!a.m.visible)continue
    const xx=a.m.position.x
-   if(a.type==='magnet'){
+   if(a.type==='magnet'||a.type==='sky'){
     const r=project(xx,a.m.position.y,z)
+    if(a.type==='sky'){
+     g.globalAlpha=.65;flare(warm,pos.x,pos.y,r*2.05)
+     g.globalAlpha=.85;g.strokeStyle='#ffec80';g.lineWidth=Math.max(1,r*.06)
+     g.beginPath();g.arc(pos.x,pos.y,r*1.25,time*3,time*3+4.8);g.stroke()
+    }
     g.globalAlpha=.53+.23*pulse;flare(blue,pos.x,pos.y,r*1.55)
     g.strokeStyle='#b0ffff';g.lineWidth=Math.max(1,r*.04)
     g.beginPath();g.arc(pos.x,pos.y,r*(.86+.13*pulse),0,2*Math.PI);g.stroke()
-   }else if(a.type==='coin'){
+   }else if(a.type==='coin'||a.type==='aircoin'){
     const r=project(xx,a.m.position.y,z)
     if(Math.abs(heroX-pos.x)<radius*.51&&Math.abs(heroY-pos.y)<radius*1.23)continue
     if(a.magnetic&&magnet){
@@ -121,6 +128,11 @@ export function effects(){
     g.fillStyle=boost>.25?'#ffecac':'#fffcf5'
     g.beginPath();g.moveTo(cx+dist*u,cy+dist*v);g.lineTo(cx+end*u-v*.004,cy+end*v+u*.004);g.lineTo(cx+end*u,cy+end*v);g.fill()
    }
+  }
+  if(flash>0){
+   g.globalAlpha=flash/.3;g.strokeStyle='#97ffff';g.lineWidth=radius*.055*flash/.3
+   g.beginPath();g.arc(heroX,heroY+radius*.36,radius*(1.65-flash*2.7),0,Math.PI*2);g.stroke()
+   g.globalAlpha=.62*flash/.3;flare(blue,heroX,heroY,radius*2.1)
   }
   if(boost>0||inv>1.04||hit>0){
    g.globalAlpha=hit?Math.max(0,.95-hit*2):Math.max(boost*.72,Math.max(0,inv-1)*1.9)

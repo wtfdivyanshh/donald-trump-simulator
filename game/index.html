@@ -13,7 +13,7 @@
 <path id="up" d="M12 20V4M5 11L12 4 19 11"/>
 </defs></svg>
 <img hidden id="brick" src="BRICK_IMG"><img hidden id="sun" src="SUN_IMG"><img hidden id="portrait" src="FACE_IMG">
-<main id="world"><div id="river"></div><img id="sky" src="SKYLINE" alt=""></main>
+<main id="world"><div id="river"></div><img id="sky" src="SKYLINE" alt=""><div id="tint"></div><div id="starscape"></div></main>
 <section id="home">
 <div id="panorama"></div>
 <div id="stage" aria-hidden="true"><canvas id="platform"></canvas><div id="performer"></div></div>
@@ -48,6 +48,13 @@
 </div>
 <div class="guide touch">Swipe to run · Double-tap to skate</div>
 </div></section>
+<button id="shop" aria-label="Missions and shop"><svg viewBox="0 0 28 28"><path fill="#fff" d="M4 12H24V25H4Z"/><path fill="#1e4781" d="M8 16H13V25H8ZM16 16H21V21H16Z"/><path fill="#ff4055" d="M5 3H23L27 11Q24 17 20 12Q17 16 14 12Q10 16 8 12Q4 17 1 11Z"/><path stroke="white" stroke-width="3" d="M11 3L8 12M17 3L20 12"/></svg>SHOP <span>★ <b id="balance">0</b></span></button>
+<dialog id="store" aria-label="Missions and shop">
+<header><h2>RUN SHOP</h2><strong>★ <b id="funds"></b></strong><button id="leave" aria-label="Close shop">×</button></header>
+<h3>Missions <small>New set after all three</small></h3><div id="tasks"></div>
+<h3>Skateboards</h3><div id="boards" class="rack"></div>
+<h3>Suit colors</h3><div id="suits" class="rack"></div>
+<p id="receipt" role="status"></p></dialog>
 <section id="hud">
 <button id="board" aria-label="Activate skateboard" title="Skateboard · B or double-tap">
 <svg viewBox="0 0 76 42" aria-hidden="true"><g transform="rotate(-19 38 22)">
@@ -59,8 +66,8 @@
 <div id="pursuit"><div id="avatar"><img alt="" id="obama" src="OBAMA_IMG"></div>
 <div id="gapText"><strong>OBAMA</strong><span id="gap">3.0 m</span><div id="lead"><div></div></div></div></div>
 <div id="stats"><div id="meter"><b id="distance">0</b> M</div><div id="wallet"><svg viewBox="-32 -32 64 64"><circle r="29" fill="#ffac00" stroke="#fff488" stroke-width="4"/><use href="#star" fill="#fff791" transform="scale(.8)"/></svg><b id="coins">0</b></div></div>
-<div id="power"><svg viewBox="0 0 24 24"><use href="#shield"/></svg><div id="track"><div id="fill"></div></div></div>
-<div id="speed" aria-label="Boost charge"><i></i><i></i><i></i></div><div id="rush" hidden>STAR RUSH<div id="rushTime"></div></div><div id="toast"></div>
+<div id="power"><svg viewBox="0 0 24 24"><use href="#shield"/></svg><div id="track"><div id="fill"></div></div><span id="shieldCount"></span></div>
+<div id="speed" aria-label="Boost charge"><i></i><i></i><i></i></div><div id="rush" hidden>STAR RUSH<div id="rushTime"></div></div><div id="flight" hidden></div><div id="switch" hidden></div><div id="toast"></div>
 </section>
 <section id="overlay">
 <div id="card"><div id="stars">★ <em>★</em> ★</div>
@@ -74,6 +81,6 @@
 <button id="full" aria-label="Full screen" class="round"><svg viewBox="0 0 24 24"><use href="#expand"/></svg></button>
 <button id="pause" aria-label="Pause" class="round"><svg viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M5 4h5v16H5zm9 0h5v16h-5z"/></svg></button>
 </nav>
-<span hidden id="theme">THEME_PCM</span>
+<span hidden id="band">MENU_PCM</span><span hidden id="drums">CHASE_PCM</span><span hidden id="theme">THEME_PCM</span>
 <span hidden id="reaction">VOICE_PCM</span>
 <script>/*GAME*/</script><!--LICENSES--></body></html>

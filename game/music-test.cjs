@@ -42,7 +42,7 @@ const {chromium}=require('playwright'),fs=require('fs'),assert=require('node:ass
    tap('again',11.4)
    return events
   })
-  assert.deepEqual(actions,[['start',8,0],['stop',8,0],['start',8,1.5],['stop',8,0],['start',8,0],['stop',8,0]])
+  assert.deepEqual(actions,[['start',8,0],['stop',8,0],['start',8,1.5],['stop',8,0],['start',16,0],['start',8,0],['stop',16,0],['stop',8,0]])
   assert.deepEqual(errors,[])
   console.log('Music loop length, pause offset, mute, music switch and restart passed.')
  }finally{await browser.close()}

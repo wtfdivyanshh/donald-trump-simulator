@@ -90,4 +90,8 @@ export function showcase(active){
  })
  new ResizeObserver(resize).observe(target)
  reduced.addEventListener('change',()=>{last=-100})
+ return ()=>{
+  if(!actor)return
+  scene.remove(actor.root);actor=runner(scene,false,true);last=-100
+ }
 }

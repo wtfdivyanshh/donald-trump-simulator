@@ -11,18 +11,22 @@ Open Trump-Simulator.html in a current browser. The artwork, fonts, sound effect
 - On Skyline Express, take the teal arrow ramps to reach the roofs. Jump just before a roof ends to follow an arch of coins, or move sideways to a parallel roof. A horn warns of an approaching train. Trains on the two lower tracks are scenery.
 - Press B, double-tap the play area or use the Board button for a skateboard. It adds 8.5% of base speed and absorbs one crash before your coin shield is used. A board save keeps the chase from restarting. The board lasts up to 12 seconds and recharges in 9 seconds. The button shows the time remaining.
 - On a touchscreen, swipe in the matching direction. Tap the pause icon or press P or Escape to pause and resume.
-- Both runners appear at the start. Once Trump pulls ahead, the camera moves closer and Obama leaves the frame. Obama only returns when an obstacle slows Trump down.
+- Both runners appear at the start. Once Trump pulls ahead, the camera moves closer and Obama leaves the frame. A stumble brings him back. He also sprints for five seconds every 500–700 m. A countdown starts 55 m before each sprint. Clear two obstacles to end the sprint early.
 - The red meter in the lower left shows the gap during danger. An unshielded hit while it is red ends the run. Clear the danger and the meter disappears.
-- A clean stretch gives you the lead again. Coins and successful jumps or slides shorten the recovery time. A boost gets you out of danger immediately.
+- A clean stretch gives you the lead again. Coins and successful jumps or slides shorten the recovery time. Star Rush clears ordinary danger. Periodic sprints have their own clock.
 - Grab the red magnet at 50 m and along later coin trails. It pulls in coins from all lanes for eight seconds. The timer above the board button shows how much time remains.
 - Use the music note on the title or pause screen to control the track separately. The speaker mutes all sound.
-- Collect 15 coins for a one-hit shield. The shield prevents a catch and shortens the slowdown and chase. Collect another 15 to recharge it.
-- Both routes are endless. There are no missions or finish lines.
+- Collect 40 coins while clear of Obama for a one-hit shield. All pickups count toward the wallet. The smaller, faint bubble flashes when it charges and when it breaks.
+- Grab the glowing Skyboard near 600 m for seven seconds of flight. Steer through coins, then let the automatic approach choose a lane. Touchdown starts 1.5 seconds of protection.
+- Both routes are endless. Complete the three optional missions in Shop to earn bonus coins for boards and suits. After all three rewards, a new set starts on the next run.
+- Watch the train direction warning on Skyline Express. The opposite outside lane stays clear while a train moves into the center. Jump the red fence and slide under the blue gate.
 - Fill the three chevrons by clearing barriers or signs with jumps and slides. Star Rush lasts 3.2 seconds, adds up to 34% speed, pulls in coins and smashes obstacles. A shield hit resets the chevrons.
 
 Base speed begins at 24 m/s and rises to 38 m/s. A jump on flat ground lasts 0.76 seconds and a slide lasts 0.65 seconds. Skyline Express cycles through a New York-inspired elevated railway, station, suspension bridge and Midtown every 1,024 meters. Capitol Run passes through Capitol Avenue, Liberty Bridge and Blossom Park every 864 meters. The first three rows are consistent, with randomized patterns after that.
 
-## Running theme
+## Music
+
+The original menu track in `menu.wav` starts after a menu gesture, such as opening Shop. The close chase brings in an eight-second layer from `danger.wav` synchronized to the running track. Both were generated for the game with Sound and prepared as looping 24 kHz mono audio.
 
 The eight-second loop in `theme.wav` uses audio from the supplied video. The source includes a few effects mixed into the beat. A 100 ms crossfade joins the ends on a 16-beat boundary. The loop starts with the run, ducks on impacts, pauses at the current playback position and fades out at capture. The game embeds the PCM data for offline playback.
 
@@ -32,9 +36,9 @@ To change the music, use a loop you have permission to share. Convert it to mono
 
 Use Node.js 22 or newer. In the game folder, run `npm ci` and `npm run build`. The standalone HTML appears in the parent folder. The file index.html in the game folder is a build template.
 
-Use `npm test` to check the mechanics with a controlled clock, including phone and desktop layouts and a 2,450-meter elevated run and a 1,600-meter street run. On Linux, `GPU=1 npm test` forces the WebGL path for testing even in Chromium's software emulation. Set CHROME to a Chromium executable if it is installed somewhere other than /usr/bin/chromium. Snapshots go to /tmp.
+Use `npm test` to check the mechanics with a controlled clock, including phone and desktop layouts and a 2,450-meter elevated run and a 1,600-meter street run. The suite includes both software and WebGL paths, a complete shop transaction test and a dry run of the 60-second recording. Set CHROME to a Chromium executable if it is installed somewhere other than /usr/bin/chromium. Snapshots go to /tmp.
 
-Run `node spec-test.cjs` for 38 checks of route patterns, jumps, saves, timers and chase rules. Run `node controls-test.cjs` to test swipes, keyboard controls, both orientations, reduced motion and saved preferences.
+Run `node spec-test.cjs` for 74 checks of route patterns, jumps, saves, timers and chase rules. Run `node controls-test.cjs` to test swipes, keyboard controls, both orientations, reduced motion and saved preferences.
 
 Run `node touch-test.cjs` to check the packaged HTML with network access disabled and touch input enabled.
 
@@ -48,7 +52,8 @@ For a real-time benchmark run `node bench.cjs ../Trump-Simulator.html` from the 
 
 - main.js controls the game clock, input, obstacle placement, boosts, rendering and camera.
 - chase.js follows the player’s route by distance, matches the timing of jumps and slides, and handles the pursuit gap and recovery.
-- music.js loads the two embedded PCM clips and manages the running loop.
+- music.js controls the embedded menu, running and chase loops.
+- wardrobe.js manages missions, saves and cosmetics. weather.js draws and blends the four sky stages.
 - showcase.js draws the menu stage and animates the dancer. reaction.js plays the catch line.
 - models.js and head.js build both articulated runners, vehicles, barriers and collectibles.
 - express.js builds the elevated tracks, lower railway, bridge, station and facades.
@@ -63,9 +68,9 @@ The skylines, brick facade and the portrait textures were generated for this pro
 
 ## One-minute recording
 
-After building, run `node capture.cjs` in the game folder with Chromium and FFmpeg installed. The script writes Gameplay-master.mp4 in the parent folder, replacing any earlier recording with that name. The player starts on Capitol Run. After Obama catches Trump, the script waits for the reaction and result screen, returns to the title screen and selects Skyline Express for the second run. Near the end of each run, it stops dodging and lets the normal collision rules decide the outcome. The game runs on a fixed simulation clock with a seeded random sequence. The software renderer gets a 720 × 1280 capture budget. The game logic, collisions, HUD and scoring are unchanged.
+After building, run `node capture.cjs` in the game folder with Chromium and FFmpeg installed. The script writes Gameplay-master.mp4 in the parent folder, replacing any earlier recording with that name. The player starts on Skyline Express, rides the Skyboard through the first sprint, reaches night and rain, pauses and returns to the menu to buy a board and a suit. The game runs on a fixed simulation clock with a seeded random sequence. The software renderer gets a 720 × 1280 capture budget. The game logic, collisions, HUD and scoring are unchanged.
 
-The script records every other 60 Hz game tick at 30 fps. All 1,800 frames are consecutive. It schedules the theme and in-game effects against the same clock in a Web Audio offline context, then muxes the audio with the original video stream. The recording uses the game mix and shows the live menu between attempts. Set `CHECK=1` to verify both catches and their voice cue timings without encoding. Run `npm run preview-video` to compress the finished master for the website.
+The script records every other 60 Hz game tick at 30 fps. All 1,800 frames are consecutive. It schedules the theme and in-game effects against the same clock in a Web Audio offline context, then muxes the audio with the original video stream. The recording uses the game mix and shows the live shop after the run. Set `CHECK=1` to verify that all six recording events occur without encoding. Run `npm run preview-video` to compress the finished master for the website.
 
 ## Menu dance and catch reaction
 

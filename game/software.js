@@ -221,7 +221,7 @@ export function softwareRenderer(){
   const x=(center.x+1)*w*.5,y=(1-center.y)*h*.5
   const rx=Math.abs(edge.x-center.x)*w*.5,ry=rx*m.scale.y/m.scale.x
   if(rx<1||ry<1)return
-  ctx.save();ctx.translate(x,y);ctx.scale(rx,ry)
+  ctx.save();ctx.globalAlpha=.15;ctx.translate(x,y);ctx.scale(rx,ry)
   const rim=ctx.createRadialGradient(0,0,.2,0,0,1)
   rim.addColorStop(0,'#6efaff0a');rim.addColorStop(.73,'#36ceff19')
   rim.addColorStop(.96,'#5aeaff51');rim.addColorStop(1,'#cbffffb3')

@@ -4,7 +4,7 @@ const deck=2.62,ramp=12,car=18,span=2.64
 const night='#162039',steel='#a9bacb',cream='#fff5da',red='#df2439',sides=[-1,1]
 
 // The front bumper is at +9. Share geometry for every car in the endless stream.
-function coach(color,top){
+function coach(color,top,trim=0){
  const p=group(),g=group(p)
  box(g,night,0,.33,0,2.16,.55,17.75)
  box(g,color,0,1.43,0,2.43,2.18,17.89,.18)
@@ -41,6 +41,17 @@ function coach(color,top){
   tube(g,'#fff5ab',s*.807,.81,9,.17,.17,.062,12).rotation.x=Math.PI/2
   box(g,red,s*.871,2.29,9.01,.25,.097,.033)
  }
+ if(trim){
+  const stripe=['', '#ffbb19','#42fff2','#fff2b1'][trim]
+  for(const s of sides){
+   box(g,stripe,s*1.23,.91,0,.045,.17,17.64)
+   if(trim===1)for(let i=0;i<4;i++)box(g,night,s*.71,.56+i*.12,9.065,.76,.063,.05)
+   if(trim===2)for(let i=0;i<2;i++)box(g,stripe,s*.51,.61+i*.24,9.075,1.04,.1,.064).rotation.z=s*.36
+   if(trim===3)for(let i=-2;i<=2;i++)star(g,cream,s*1.258,.63,i*3.35,.275).rotation.y=s*Math.PI/2
+   if(trim===3)star(g,stripe,s*.65,2.3,9.08,.16)
+  }
+  box(g,stripe,0,2.49,8.984,2.12,.082,.14)
+ }
  weld(g);shadow(p,3.5,22);return p
 }
 function incline(){
@@ -59,13 +70,13 @@ function incline(){
 }
 
 export function railway(scene,add,cue){
- const models=[coach('#be2435','#e6494a'),coach('#184e92','#628ab9'),coach('#168483','#5ac4c0')],slope=incline()
+ const models=[coach('#be2435','#e6494a'),coach('#184e92','#628ab9'),coach('#168483','#5ac4c0'),coach('#f59112','#243348',1),coach('#5d37bd','#a685ff',2),coach('#1c2c48','#c43e52',3)],slope=incline()
  let trains=[],sections=[],id=0,lastHorn=-Infinity
  function reset(){
   for(const t of trains)scene.remove(t.root)
   sections=[];trains=[];id=0;lastHorn=-Infinity
  }
- function train(l,d,n,drive=0,access=false,color=0){
+ function train(l,d,n,drive=0,access=false,color=0,from=l){
   const root=group(scene,l*span)
   if(access)root.add(slope.clone())
   const start=access?ramp:0
@@ -73,7 +84,7 @@ export function railway(scene,add,cue){
    const body=models[color].clone()
    body.position.z=-start-(i+.5)*car;root.add(body)
   }
-  trains.push({l,d,drive,root,start,length:start+n*car})
+  trains.push({l,from,d,drive,root,start,length:start+n*car})
  }
  function section(d){
   // Overlapping roofs allow a lateral crossing instead of jumping the gap.
@@ -82,9 +93,9 @@ export function railway(scene,add,cue){
   const gap=id%3===1?0:6
   const first=d+ramp+car,second=first+gap,end=second+car*2
   train(l,d,1,0,true,2)
-  train(l,second,2,0,false,id%2)
+  train(l,second,2,0,false,[0,1,3,4,5][id%5])
   train(neighbor,d+(id%2?6:12),3,0,id%2===1,1)
-  train(other,d+13,2,.62)
+  train(other,d+13,2,.62,false,3+id%3)
   if(id%2===0)train(other,d+49,1,.46,false,1)
   const center=first+gap/2
   for(let a=d-10;a<end;a+=2.58){
@@ -96,12 +107,30 @@ export function railway(scene,add,cue){
   sections.push({d,end,l,neighbor,center,gap});id++
   return end
  }
+ let warning=''
+ function reserve(l,d){
+  for(const t of trains)if(t.l===l&&t.d<=d+20&&t.d+t.length/(1+t.drive)>=d-10){
+   scene.remove(t.root);t.done=true
+  }
+  trains=trains.filter(t=>!t.done)
+ }
  function advance(m,x,y,impact){
+  warning=''
   sections=sections.filter(s=>m<s.end)
   let floor=0
   for(const t of trains){
    const z=(m-t.d)*(1+t.drive)
-   t.root.position.z=z;t.root.visible=z> -85
+   if(t.from!==t.l){
+    const gap=t.d-m
+    const u=MathUtils.smoothstep(gap,5,36)
+    t.root.position.x=span*(t.l+(t.from-t.l)*u)
+    t.root.rotation.y=(t.from-t.l)*.083*Math.sin(Math.PI*u)
+    if(gap>0&&gap<62){
+     warning='TRAIN '+(t.from<t.l?'→ ':'← ')+['LEFT','CENTER','RIGHT'][t.l+1]
+     if(!t.warned){t.warned=true;cue('horn');lastHorn=m;t.horn=true}
+    }
+   }
+   t.root.position.z=z;t.root.visible=z> -100
    if(z>t.length+12){scene.remove(t.root);t.done=true;continue}
    if(t.drive){
     if(!t.horn&&z> -34){
@@ -125,7 +154,7 @@ export function railway(scene,add,cue){
   return floor
  }
  function lights(list){
-  for(const t of trains)if(!t.start)for(const s of sides)list.push([t.root.position.x+s*.807,.81,t.root.position.z,1.07])
+  for(const t of trains)if(!t.start)for(const s of sides)list.push([t.root.position.x+s*.807+Math.sin(t.root.rotation.y)*9,.81,t.root.position.z,1.07])
  }
- return {train,section,advance,lights,reset,get upcoming(){return sections[0]}}
+ return {train,section,advance,lights,reset,reserve,get warning(){return warning},get latest(){return sections.at(-1)},get upcoming(){return sections[0]}}
 }

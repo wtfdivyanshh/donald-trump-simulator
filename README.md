@@ -1,18 +1,26 @@
 # Donald Trump Simulator
 
-[**Play in your browser**](https://wtfdivyanshh.github.io/donald-trump-simulator/) · [**Watch both runs**](https://wtfdivyanshh.github.io/donald-trump-simulator/gameplay.mp4) · [**Play offline**](#play) · [**Build your own**](#make-your-own-runner)
+[**Play in your browser**](https://wtfdivyanshh.github.io/donald-trump-simulator/) · [**Watch 60 seconds**](https://wtfdivyanshh.github.io/donald-trump-simulator/gameplay.mp4) · [**Play offline**](#play) · [**Build your own**](#make-your-own-runner)
 
 ![Donald Trump Simulator title screen with the dancing runner and the US Capitol](media/title.jpg)
 
-A fictional 3D endless runner built with Three.js. Play as Donald Trump and try to outrun Barack Obama. One mistake brings the chase back. A second unprotected hit while the gap is red ends the run.
+A fictional 3D endless runner built with Three.js. Play as Donald Trump and try to outrun Barack Obama. Obama closes in after a mistake and sprints every 500–700 meters. An unprotected hit while the meter is red ends the run. Clear two obstacles to escape a sprint early.
 
 ## Gameplay
 
-[![Obama closes the gap on Capitol Run. Select to watch both runs with sound.](media/capitol-chase.gif)](https://wtfdivyanshh.github.io/donald-trump-simulator/gameplay.mp4)
+[![Catch the glowing Skyboard and fly over the trains. Select to watch the full minute with sound.](media/skyboard.gif)](https://wtfdivyanshh.github.io/donald-trump-simulator/gameplay.mp4)
 
-**Two runs, two catches, one uncut minute.** In the [gameplay video](site/gameplay.mp4), Obama catches Trump after a missed slide on Capitol Run. The player returns to the menu, switches to Skyline Express and tries the train roofs. Watch the gap meter turn red before the final catch.
+**One continuous minute on Skyline Express.** The [gameplay video](site/gameplay.mp4) follows a run from the first jump to the shop.
 
-The game itself is endless. The recording script sends keyboard and menu inputs on a fixed clock. The game handles movement, protection, scoring and both catches.
+| Time | What to watch for |
+| --- | --- |
+| 0:18 | Obama sprints into view. The red meter counts down from five seconds. |
+| 0:20 | The Skyboard carries Trump over the trains for seven seconds. |
+| 0:29 | Night falls as the express changes lanes. |
+| 0:48 | Rain streaks across the track. |
+| 0:56 | The shop shows the missions, Comet board and Merlot suit. |
+
+The game itself is endless. The recording script sends keyboard and menu inputs on a fixed clock. The game handles movement, collisions, scoring and purchases.
 
 ## Play
 
@@ -30,9 +38,13 @@ Download the repository ZIP, extract it, and open [site/index.html](site/index.h
 
 The run starts at 24 m/s and builds to 38 m/s before boosts. Follow the gold coins through the first jump, then grab the red magnet near 50 m. For eight seconds, coins fly to you from all three lanes. The countdown is just above the board button.
 
-Use the **music note** on the title or pause screen to switch the running theme on or off. The speaker controls all sound.
+Tap a route or open the shop to hear the menu music. A percussion layer joins the running track during danger. Use the **music note** on the title or pause screen to toggle music. The speaker controls all sound.
 
-A board absorbs one hit. Fifteen coins charge a shield. Clear three barriers or signs with timed jumps and slides to trigger Star Rush.
+A board absorbs one hit. **40 coins** charge a shield. During a chase, coins still go into your wallet while the shield meter stays frozen. Clear three obstacles with timed jumps and slides to trigger Star Rush.
+
+Look for the glowing **Skyboard** near 600 m. Steer along the airborne coins. The board picks a safe landing lane and gives you 1.5 seconds of protection. Watch for a horn and an arrow before a train changes lanes. Jump the red fences and slide under the blue gates. The sky cycles from sunset through night, rain and morning every four kilometers.
+
+Open **Shop** on the title screen to see all three missions. Collect 50 coins for 25 extra, clear four obstacles for 40 and run 500 m for 50. Completing a set unlocks a new set on the next run. Your wallet buys four boards and three suit colors, with no real-money purchases. Progress and purchases stay in this browser when local storage is available. Offline files and the website can have separate saves.
 
 ## Make your own runner
 
@@ -63,6 +75,8 @@ Your runner will start at 16 meters per second and reach 26 after 1,000 meters. 
 | Train sequences | Adjust the ramp and roof sections in [rail.js](game/rail.js). Keep one accessible lane and leave time for a jump between roofs. |
 | City and route | Edit [express.js](game/express.js) for the railway or [course.js](game/course.js) for the streets. |
 | Pursuit | Change the recovery timers in [chase.js](game/chase.js). Test a clean escape and two consecutive hits. |
+| Shop and missions | Edit the prices, rewards and color palettes in [wardrobe.js](game/wardrobe.js). |
+| Weather | Set transition distances in [weather.js](game/weather.js). |
 | Running theme | Replace `game/theme.wav` with your own loop in mono 16-bit PCM at 24 kHz. Adjust the level in [music.js](game/music.js) and the light pulse in [effects.js](game/effects.js) to match your recording. |
 | Sound effects | Edit [sound.js](game/sound.js). For your own catch line, use a 24 kHz mono 16-bit PCM WAV named `four-no.wav` and adjust [reaction.js](game/reaction.js) if needed. |
 

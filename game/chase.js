@@ -2,15 +2,26 @@ import {MathUtils} from 'three'
 import {runner} from './models.js'
 const {clamp,smoothstep,lerp}=MathUtils
 
-// The opening chase and a real collision are the only ways to bring the
-// follower into view. Once he's offscreen, changing speed or lanes can't
-// summon him. Keep a short history so he can rejoin the correct lane.
+// Keep periodic sprints independent of ordinary collision recovery.
+// The follower samples the player's recent motion by distance.
 export function pursuit(scene){
  const actor=runner(scene,true)
  const trail=[]
  const chip=document.getElementById('pursuit'),gap=document.getElementById('gap'),bar=document.querySelector('#lead div')
+ let sprint=0,clears=0,next=0,warned=false
+ function schedule(meters,notify){
+  if(!warned&&meters>=next-55){warned=true;notify('SPRINT INCOMING')}
+  if(meters<next)return
+  sprint=5;clears=0;warned=false;returning=true;opening=0
+  next+=500+Math.floor(Math.random()*201)
+ }
+ function clear(){
+  reward(.79)
+  if(sprint&&++clears>=2){sprint=0;close=0}
+ }
  let returning=false,side,lead,close,phase,offset,previous,opening,presence
  function reset(){
+  sprint=clears=0;next=520;warned=false
   returning=false;trail.length=0;lead=2.65;close=0;phase=1.9;side=1;offset=1.04;previous=''
   opening=1.14;presence=1;actor.root.visible=true
   chip.style.display='none';chip.classList.remove('close')
@@ -20,27 +31,34 @@ export function pursuit(scene){
   while(trail.length>2&&trail[1].m<meters-8)trail.shift()
   opening=Math.max(0,opening-dt)
   close=Math.max(0,close-dt)
-  if(close)presence=Math.min(1,presence+dt/.42)
+  sprint=sprint-dt<1e-9?0:sprint-dt
+  if(close||sprint)presence=Math.min(1,presence+dt/.42)
   else if(!opening)presence=Math.max(0,presence-dt*(1+boost*.9)/.94)
   if(x>2.02)side=-1
   if(x< -2.02)side=1
-  offset=lerp(offset,side*(close?.83:1.02),1-Math.exp(-dt*11))
+  offset=lerp(offset,side*((close||sprint)?.83:1.02),1-Math.exp(-dt*11))
   if(!presence)return
-  phase+=dt*(10.64+.183*speed+(close?.95:0))
-  lead=lerp(lead,close?1.19:2.61,1-Math.exp(-dt*(close?6.4:2.5)))
+  phase+=dt*(10.64+.183*speed+(sprint?2:close?.95:0))
+  lead=lerp(lead,sprint?1.48:close?1.19:2.61,1-Math.exp(-dt*((close||sprint)?6.4:2.5)))
  }
  function reward(n){
   close=Math.max(0,close-n)
  }
  function stumble(shield=false){
-  if(close>0&&!shield)return true
+  if((close>0||sprint>0)&&!shield)return true
   opening=0;returning=true
   close=shield?2.8:4.8
   return false
  }
  function draw(time,meters,x,narrow,hit,cameraZ){
   actor.root.visible=presence>0||!!hit
-  if(!actor.root.visible){
+  if(warned&&!hit){
+   // The countdown uses the pursuit meter, so pickups cannot delay it.
+   gap.textContent='SPRINT IN '+Math.ceil(next-meters)+' m';previous=''
+   chip.classList.remove('close');chip.style.display='flex';chip.style.opacity='1'
+   bar.style.transform='scaleX('+clamp((next-meters)/55,0,1)+')'
+   if(!actor.root.visible)return
+  }else if(!actor.root.visible){
    chip.style.display='none';chip.classList.remove('close')
    return
   }
@@ -61,20 +79,21 @@ export function pursuit(scene){
   actor.root.rotation.y=Math.PI*(1-smoothstep(time,.59,1.06))+turn*(.12*offset+sample('tilt')*.07)
   const reach=close?(.67+.24*Math.sin(time*7))*(1-sample('slide')):0
   actor.pose(phase+hit*5,sample('y')*(1-caught)*weight,sample('slide')*(1-caught),sample('tilt'),false,0,Math.max(reach,caught))
+  if(warned&&!hit)return
   const value=Math.max(0,z*(1-caught))
-  const label=value.toFixed(1)+' m'
+  const label=sprint&&!hit?'SPRINT '+Math.ceil(sprint)+'s · '+clears+'/2':value.toFixed(1)+' m'
   if(label!==previous){gap.textContent=label;previous=label}
-  chip.classList.toggle('close',!!close||!!hit)
-  bar.style.transform='scaleX('+Math.min(1,value/4)+')'
-  chip.style.display=close||hit?'flex':'none'
+  chip.classList.toggle('close',!!close||!!sprint||!!hit)
+  bar.style.transform='scaleX('+(sprint?sprint/5:Math.min(1,value/4))+')'
+  chip.style.display=close||sprint||hit?'flex':'none'
   chip.style.opacity=String(smoothstep(presence,.08,.48))
  }
  // Play the escape cue once after a real pursuit, including a very early hit.
  function escaped(){
-  if(!returning||presence||close)return false
+  if(!returning||presence||close||sprint)return false
   returning=false
   return true
  }
- return {advance,reset,draw,reward,stumble,escaped,get focus(){return smoothstep(presence,0,1)},
-  get visible(){return actor.root.visible},get danger(){return close}}
+ return {advance,reset,draw,reward,stumble,escaped,schedule,clear,get sprint(){return sprint},get next(){return next},get nearby(){return !!(close||sprint||presence)},get focus(){return smoothstep(presence,0,1)},
+  get visible(){return actor.root.visible},get danger(){return Math.max(close,sprint)}}
 }

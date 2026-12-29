@@ -1,4 +1,4 @@
-// Two runs in one continuous minute, including both catches. No splicing, time jumps, HUD
+// One minute from Play to the shop, using actual game inputs. No splicing, time jumps, HUD
 // overrides, score changes, invulnerability, or changes to the game rules.
 const fs=require('fs'),{chromium}=require('playwright'),{spawn}=require('node:child_process'),{once}=require('node:events'),assert=require('node:assert/strict')
 ;(async()=>{
@@ -9,14 +9,15 @@ const fs=require('fs'),{chromium}=require('playwright'),{spawn}=require('node:ch
  page.on('console',m=>{if(m.type()==='log')console.log(m.text())})
  // Preserve every 60 Hz update and render the even ticks at 30 fps.
  // Reserve the full portrait resolution when capturing on a software GPU.
+ const sample=!!process.env.SAMPLES
  const code=fs.readFileSync('main.js','utf8')
  .replace('const d=mark','const d=mark;plans.push({d,path,action:r[path+1],r})')
  .replace('while(mark<148)','plans=[];while(mark<148)')
- .replace('hud();renderer.render(scene,camera)',process.env.CHECK?'return;':'if(ticks%2)return;hud();renderer.render(scene,camera)')
+ .replace('hud();renderer.render(scene,camera)',process.env.CHECK?'return;':sample?'if(!window.snaps.includes(ticks))return;hud();renderer.render(scene,camera)':'if(ticks%2)return;hud();renderer.render(scene,camera)')
  .replaceAll('pixelLimit=480000','pixelLimit=921600')
  .replaceAll('requestAnimationFrame(loop)\n','')+`
- let plans=[],ticks=0,runStart=0,firstEnd=0,scares=0
- const catches=[]
+ let plans=[],ticks=0,runStart=0,scares=0
+ const events={}
  function begin(){
   $('start').click()
   runStart=ticks
@@ -27,32 +28,31 @@ const fs=require('fs'),{chromium}=require('playwright'),{spawn}=require('node:ch
  window.go=()=>{
   let seed=${Number(process.env.SEED||20260815)}
   Math.random=()=>((seed=(Math.imul(1664525,seed)+1013904223)>>>0)/4294967296)
-  $('street').click();begin()
+  $('rail').click();begin()
   return ac instanceof OfflineAudioContext
  }
  function press(key){window.dispatchEvent(new KeyboardEvent('keydown',{key}))}
  function drive(){
   const elapsed=(ticks-runStart)/60
-  // Stop dodging near the end of each run. Shields and pursuit still apply.
-  const late=elapsed>(rail?${Number(process.env.RAIL||23)}:${Number(process.env.STREET||22)})
   const section=line.upcoming
   const next=plans.find(a=>a.d>=meters-2.4)
   const steer=goal=>{if(lane!==goal)press(goal<lane?'ArrowLeft':'ArrowRight')}
-  if(!board&&!reload&&!late&&elapsed<10&&(rail?section&&meters>112&&section.d-meters<17:elapsed>5))press('b')
+  if(!board&&!reload&&section&&meters>112&&section.d-meters<17)press('b')
+  if(flight){steer(0);return}
+  const pickup=items.find(a=>a.type==='sky'&&a.d>meters&&a.d-meters<13)
+  if(pickup)steer(pickup.l)
   if(section&&section.d-meters<17){
    const gap=section.center-meters
    const cross=Math.round(section.d/50)%3===0
-   if(late)steer(-section.l-section.neighbor)
-   else{
+   if(!pickup){
     steer(cross&&gap<9&&gap> -14?section.neighbor:section.l)
     if(!cross&&section.gap&&gap>0&&gap<speed*.41&&!air)press('ArrowUp')
    }
-  }else if(next&&next.d-meters<16){
+  }else if(next&&next.d-meters<23){
    const remain=next.d-meters
-   const risk=late||(rail&&next.d===99)
-   const goal=risk?next.r.findIndex(v=>v)-1:next.path
+   const goal=next.path
    if(remain>2.65)steer(goal)
-   if(!risk&&remain<speed*.36&&remain>0&&!air&&!duck){
+   if(remain<speed*.36&&remain>0&&!air&&!duck){
     if(next.action==='jump')press('ArrowUp')
     if(next.action==='slide')press('ArrowDown')
    }
@@ -61,31 +61,30 @@ const fs=require('fs'),{chromium}=require('playwright'),{spawn}=require('node:ch
  window.frame=()=>{
   for(let j=0;j<2;j++){
    window.soundTime=ticks/60
-   // After the first catch, use the actual menu to switch routes.
-   if(firstEnd){
-    const since=ticks-firstEnd
-    if(since===144)$('back').click()
-    if(since===237)$('rail').click()
-    if(since===312)begin()
-   }
+   if(ticks===3270)$('pause').click()
+   if(ticks===3318)$('back').click()
+   if(ticks===3372)$('shop').click()
+   if(ticks===3456)$('board2').click()
+   if(ticks===3522)$('suit1').click()
    if(mode==='run'&&!hit)drive()
-   const was=chase.danger,wasHit=hit
    loop(++ticks*1000/60)
    for(const f of window.menuFrames.splice(0))f(ticks*1000/60)
-   if(!was&&chase.danger){scares++;console.log('Danger',ticks/60,Math.floor(meters),stacks)}
-   if(!wasHit&&hit){
-    if(!firstEnd)firstEnd=ticks
-    catches.push([ticks/60,rail,Math.floor(meters),coins,hitType])
-    console.log('Catch',JSON.stringify(catches.at(-1)))
-   }
+   if(hit)throw Error('Caught at '+meters+'m ('+hitType+')')
+   function mark(key){if(!events[key]){events[key]=ticks/60;console.log(key,ticks/60,meters)}}
+   if(chase.sprint)mark('sprint')
+   if(flight)mark('skyboard')
+   if(scene.userData.weather.night>.9)mark('night')
+   if(scene.userData.weather.rain>.55)mark('rain')
+   if($('store').open)mark('shop')
+   if(outfit()==='2:1')mark('purchase')
   }
   for(const anim of document.getAnimations()){
    anim.pause()
    anim.currentTime=anim.effect.target===$('toast')?(1.13-toastClock)*1000:ticks*1000/60
   }
-  return [ticks,meters,coins,scares,mode,!!hit]
+  return [ticks,meters,coins,flight,mode,chase.sprint]
  }
- window.outcome=()=>({catches,voices:window.voices,mode})
+ window.outcome=()=>({events,mode,meters,coins})
  window.finishAudio=async()=>{
   const output=await ac.startRendering()
   let data=output.getChannelData(0)
@@ -95,6 +94,7 @@ const fs=require('fs'),{chromium}=require('playwright'),{spawn}=require('node:ch
  `
  const clock=`
  window.soundTime=0
+ window.snaps=[2,600,980,1090,1210,1320,1440,1740,1960,2190,2440,2680,2930,3170,3260,3300,3350,3420,3480,3598]
  window.menuFrames=[]
  window.voices=[]
  window.requestAnimationFrame=f=>window.menuFrames.push(f)
@@ -123,14 +123,15 @@ const fs=require('fs'),{chromium}=require('playwright'),{spawn}=require('node:ch
  assert(await page.evaluate(()=>window.go()))
  function verifySession(outcome){
   console.log(outcome)
-  assert.equal(outcome.mode,'end')
-  assert.deepEqual(outcome.catches.map(c=>c[1]),[false,true])
-  assert.equal(outcome.voices.length,2)
-  for(const [i,start] of outcome.voices.entries()){
-   const delay=start-outcome.catches[i][0]
-   assert(delay>.1&&delay<.14,'Catch voice must follow impact')
+  for(const key of ['sprint','skyboard','night','rain','shop','purchase'])assert(outcome.events[key],key+' missing')
+ }
+ if(sample){
+  for(const t of await page.evaluate(()=>window.snaps)){
+   await page.evaluate(t=>{while(soundTime*60<t-1.5)window.frame()},t)
+   await page.screenshot({path:'/tmp/up-'+t+'.jpg'})
   }
-  assert(outcome.voices[1]+1.513<=60,'Leave time for the complete last line')
+  verifySession(await page.evaluate(()=>window.outcome()))
+  return
  }
  const check=process.env.CHECK
  if(check){
@@ -150,7 +151,7 @@ const fs=require('fs'),{chromium}=require('playwright'),{spawn}=require('node:ch
   const status=await page.evaluate(()=>window.frame())
   assert.equal(status[0],(i+1)*2)
   const bytes=Buffer.from((await cdp.send('Page.captureScreenshot',{format:'jpeg',quality:96,fromSurface:true})).data,'base64')
-  if(i%150===0||i===1799||status[5]&&i%10===0||status[4]!=='run'&&i%15===0){
+  if(i%150===0||i===1799||i===1720||i===560){
    console.log(i,status)
    fs.writeFileSync(base+'/frame'+i+'.jpg',bytes)
   }

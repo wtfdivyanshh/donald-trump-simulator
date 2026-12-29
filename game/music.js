@@ -48,3 +48,24 @@ export function stopTheme(paused=false){
  }
  if(!paused)offset=0
 }
+
+const layers={},buffers={}
+export function layer(ac,name,enabled){
+ const old=layers[name]
+ if(!!old===!!enabled||!ac)return
+ const t=ac.currentTime
+ if(old){
+  old.gain.gain.cancelScheduledValues(t)
+  old.gain.gain.setTargetAtTime(0,t,.034)
+  old.src.stop(t+.17)
+  delete layers[name];return
+ }
+ const src=ac.createBufferSource(),gain=ac.createGain()
+ src.buffer=buffers[name]??=pcmBuffer(ac,name)
+ src.loop=true
+ src.connect(gain).connect(ac.destination)
+ gain.gain.setValueAtTime(0,t)
+ gain.gain.linearRampToValueAtTime(name==='band'?.54:.57,t+.16)
+ src.start(t,name==='band'?0:themeTime(0)%src.buffer.duration)
+ layers[name]={src,gain}
+}

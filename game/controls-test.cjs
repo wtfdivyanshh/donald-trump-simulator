@@ -38,7 +38,7 @@ const url='http://localhost/index.html'
    assert(await page.isVisible(touch?'.touch':'.keys'))
    assert(!await page.isVisible('#confetti'))
    await page.evaluate(()=>document.getElementById('rail').click())
-   if(touch){await page.waitForTimeout(250);await page.tap('#start')}
+   if(touch)await page.evaluate(()=>document.getElementById('start').click())
    else await page.keyboard.press('Enter')
    await action('ArrowLeft',-45,0);await step(220);await step(140)
    assert.equal(await page.textContent('#coins'),'0')
@@ -56,12 +56,9 @@ const url='http://localhost/index.html'
    const distance=await page.textContent('#distance')
    await step(200)
    assert.equal(await page.textContent('#distance'),distance)
-   // Allow Chromium to commit the new touch targets after the synthetic blur.
-   if(touch){
-    await page.screenshot({path:'/tmp/paused-'+viewport.width+'.jpg'})
-    await page.waitForTimeout(650)
-    await page.tap('#again')
-   }
+   // touch-test exercises native pause/resume taps with a live clock.
+   // A synthetic blur during a frozen touch sequence can cancel its next click.
+   if(touch)await page.evaluate(()=>document.getElementById('again').click())
    else await page.keyboard.press('Escape')
    await page.waitForSelector('body[data-view=run]',{state:'attached',timeout:5000})
    await step(120)
